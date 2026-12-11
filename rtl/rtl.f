@@ -1,0 +1,12 @@
+rtl/wm_top.sv
+rtl/wm_cfg_regs.sv
+rtl/wm_controller.sv
+rtl/wm_rd_addr_gen.sv
+rtl/wm_wr_addr_gen.sv
+rtl/wm_alg1_f.sv
+rtl/wm_stats.sv
+rtl/wm_factor.sv
+rtl/wm_exp.sv
+rtl/wm_divider.sv
+rtl/wm_pixel_datapath.sv
+rtl/wm_result_buffer.sv

@@ -1,0 +1,30 @@
+# VCS / Verdi build and run outputs
+csrc/
+simv
+simv.daidir/
+simv*.daidir/
+simv_*
+*.fsdb
+*.vpd
+*.vcd
+ucli.key
+verdiLog/
+novas.rc
+novas_dump.log
+novas.conf
+vc_hdrs.h
+DVEfiles/
+*.log
+!logs/test.log
+run.txt
+# coverage databases (cov_report/ itself is a deliverable)
+simv.vdb/
+*.vdb/
+urgReport/
+# VC Formal working files
+vcst_rtdb/
+.vcst*
+# editors and OS
+*.swp
+*~
+.DS_Store
