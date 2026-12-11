@@ -1,0 +1,233 @@
+// wm_sva.sv - Protocol checker for wm_top (Section 4.2 of the spec)
+//
+// Uses only the ports of wm_top (B.1, B.3). In simulation, tb_top instantiates it next to
+// the DUT and connects it to the same signals. In VC Formal it is bound to wm_top
+// (formal/wm_sva_bind.sv). The assumptions about the environment are compiled only when
+// WM_FORMAL is defined, because in simulation the testbench itself drives the inputs.
+//
+// Each property has a comment saying, in plain words, which rule it checks.
+
+module wm_sva (
+	input logic        clk,
+	input logic        rst_n,
+	// configuration inputs
+	input logic        start,
+	input logic        mode,
+	input logic [5:0]  blk_w,
+	input logic [5:0]  blk_h,
+	input logic [7:0]  alpha_i,
+	input logic [7:0]  alpha_min,
+	input logic [7:0]  alpha_max,
+	input logic [7:0]  beta_min,
+	input logic [7:0]  beta_max,
+	input logic [7:0]  edge_thr,
+	// status outputs
+	input logic        busy,
+	input logic        done,
+	input logic        cfg_err,
+	// read port
+	input logic        rd_req,
+	input logic [15:0] rd_addr,
+	input logic        rd_gnt,
+	input logic        rd_valid,
+	input logic [7:0]  rd_host,
+	input logic [7:0]  rd_wm,
+	// write port
+	input logic        wr_req,
+	input logic [15:0] wr_addr,
+	input logic [7:0]  wr_data,
+	input logic        wr_gnt
+);
+
+	// ------------------------------------------------------------------------------------
+	// Helper logic (ports only)
+	// ------------------------------------------------------------------------------------
+
+	// Rule 2: a configuration is legal when 1 <= blk_w, blk_h <= 32,
+	// alpha_min <= alpha_max and beta_min <= beta_max (in both modes).
+	logic cfg_legal;
+	assign cfg_legal = (blk_w >= 6'd1) && (blk_w <= 6'd32) &&
+	                   (blk_h >= 6'd1) && (blk_h <= 6'd32) &&
+	                   (alpha_min <= alpha_max) && (beta_min <= beta_max);
+
+	// A start is looked at only when busy = 0.
+	logic start_ok, start_bad;
+	assign start_ok  = start && !busy &&  cfg_legal;   // accepted start
+	assign start_bad = start && !busy && !cfg_legal;   // refused start
+
+	// Number of pixels of the current image (W * H = 64 * blk_w * blk_h, up to 65,536),
+	// captured from the inputs when a start is accepted, because the inputs may change later.
+	logic [16:0] npix_q;
+	// Mode of the current run, captured the same way (for the cover properties).
+	logic        mode_q;
+	// Accepted writes since the accepted start.
+	logic [16:0] wr_cnt_q;
+
+	always_ff @(posedge clk or negedge rst_n) begin
+		if (!rst_n) begin
+			npix_q   <= '0;
+			mode_q   <= 1'b0;
+			wr_cnt_q <= '0;
+		end else if (start_ok) begin
+			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+			mode_q   <= mode;
+			wr_cnt_q <= '0;
+		end else if (wr_req && wr_gnt) begin
+			wr_cnt_q <= wr_cnt_q + 17'd1;
+		end
+	end
+
+	// The write being accepted in this cycle is the last pixel of the image.
+	logic last_wr;
+	assign last_wr = wr_req && wr_gnt && (wr_cnt_q + 17'd1 == npix_q);
+
+	// ------------------------------------------------------------------------------------
+	// Rule 1: while rst_n = 0, all outputs are 0
+	// ------------------------------------------------------------------------------------
+
+	p_reset_outputs_zero: assert property (@(posedge clk)
+		!rst_n |-> (!busy && !done && !cfg_err && !rd_req && rd_addr == '0 &&
+		            !wr_req && wr_addr == '0 && wr_data == '0))
+		else $error("SVA rule 1: an output is not 0 during reset");
+
+	// ------------------------------------------------------------------------------------
+	// Rule 2: start
+	// ------------------------------------------------------------------------------------
+
+	// 2.1 A legal start with busy = 0 makes busy rise in the next cycle.
+	p_legal_start_busy: assert property (@(posedge clk) disable iff (!rst_n)
+		start_ok |=> busy)
+		else $error("SVA rule 2.1: busy did not rise after a legal start");
+
+	// busy rises only in the cycle after an accepted start.
+	p_busy_rise_only_after_start: assert property (@(posedge clk) disable iff (!rst_n)
+		$rose(busy) |-> $past(start_ok))
+		else $error("SVA rule 2.1: busy rose without an accepted start");
+
+	// 2.2 An illegal start makes cfg_err pulse within 2 cycles.
+	p_illegal_start_err: assert property (@(posedge clk) disable iff (!rst_n)
+		start_bad |-> ##[1:2] cfg_err)
+		else $error("SVA rule 2.2: no cfg_err within 2 cycles of an illegal start");
+
+	// 2.2 After an illegal start busy stays 0 and no request is made.
+	p_illegal_no_busy_no_req: assert property (@(posedge clk) disable iff (!rst_n)
+		start_bad |=> (!busy && !rd_req && !wr_req))
+		else $error("SVA rule 2.2: busy or a request after an illegal start");
+
+	// cfg_err comes only 1 or 2 cycles after an illegal start, never during a run.
+	p_cfg_err_only_after_bad_start: assert property (@(posedge clk) disable iff (!rst_n)
+		cfg_err |-> (!busy && ($past(start_bad, 1) || $past(start_bad, 2))))
+		else $error("SVA rule 2.2: cfg_err without an illegal start");
+
+	// 2.3 A start while busy = 1 is ignored: no cfg_err, and the run goes on.
+	p_start_while_busy_ignored: assert property (@(posedge clk) disable iff (!rst_n)
+		(start && busy && !done) |=> (busy && !cfg_err))
+		else $error("SVA rule 2.3: a start while busy was not ignored");
+
+	// ------------------------------------------------------------------------------------
+	// Rule 3: every address is inside the image (pixel (X, Y) at Y*W + X < W*H)
+	// ------------------------------------------------------------------------------------
+
+	p_rd_addr_in_image: assert property (@(posedge clk) disable iff (!rst_n)
+		rd_req |-> (17'(rd_addr) < npix_q))
+		else $error("SVA rule 3: read address outside the image");
+
+	p_wr_addr_in_image: assert property (@(posedge clk) disable iff (!rst_n)
+		wr_req |-> (17'(wr_addr) < npix_q))
+		else $error("SVA rule 3/5: write address outside the image");
+
+	// ------------------------------------------------------------------------------------
+	// Rule 4: reads
+	// ------------------------------------------------------------------------------------
+
+	// Once rd_req is 1, rd_req and rd_addr stay unchanged until the read is accepted.
+	p_rd_hold: assert property (@(posedge clk) disable iff (!rst_n)
+		(rd_req && !rd_gnt) |=> (rd_req && $stable(rd_addr)))
+		else $error("SVA rule 4: rd_req or rd_addr changed before the read was accepted");
+
+	// ------------------------------------------------------------------------------------
+	// Rule 5: writes
+	// ------------------------------------------------------------------------------------
+
+	// Once wr_req is 1, wr_req, wr_addr and wr_data stay unchanged until accepted.
+	p_wr_hold: assert property (@(posedge clk) disable iff (!rst_n)
+		(wr_req && !wr_gnt) |=> (wr_req && $stable(wr_addr) && $stable(wr_data)))
+		else $error("SVA rule 5: a write changed before it was accepted");
+
+	// Never more writes than pixels in the image.
+	p_no_extra_write: assert property (@(posedge clk) disable iff (!rst_n)
+		(wr_req && wr_gnt) |-> (wr_cnt_q < npix_q))
+		else $error("SVA rule 5: more writes than pixels");
+
+	// When done comes, exactly W*H writes were accepted.
+	p_write_count_at_done: assert property (@(posedge clk) disable iff (!rst_n)
+		done |-> (wr_cnt_q == npix_q))
+		else $error("SVA rule 5: done came before every pixel was written");
+
+	// ------------------------------------------------------------------------------------
+	// Rule 6: done
+	// ------------------------------------------------------------------------------------
+
+	// done is a one-cycle pulse.
+	p_done_pulse: assert property (@(posedge clk) disable iff (!rst_n)
+		done |=> !done)
+		else $error("SVA rule 6: done longer than one cycle");
+
+	// busy is 1 in the done cycle and 0 in the next.
+	p_busy_at_done: assert property (@(posedge clk) disable iff (!rst_n)
+		done |-> busy ##1 !busy)
+		else $error("SVA rule 6: busy is wrong around done");
+
+	// busy falls only right after done.
+	p_busy_fall_only_after_done: assert property (@(posedge clk) disable iff (!rst_n)
+		$fell(busy) |-> $past(done))
+		else $error("SVA rule 6: busy fell without done");
+
+	// No request while busy = 0 (so none after done, and none after an illegal start).
+	p_no_req_when_idle: assert property (@(posedge clk) disable iff (!rst_n)
+		!busy |-> (!rd_req && !wr_req))
+		else $error("SVA rule 6: a request while busy = 0");
+
+	// done comes at most 16 cycles after the last write is accepted.
+	p_done_within_16: assert property (@(posedge clk) disable iff (!rst_n)
+		last_wr |-> ##[1:16] done)
+		else $error("SVA rule 6: no done within 16 cycles of the last write");
+
+`ifdef WM_FORMAL
+	// Liveness (B.3): every accepted start ends with done. Proven in VC Formal under the
+	// fairness assumptions below; a strong property, so it is left out of simulation.
+	p_liveness_start_done: assert property (@(posedge clk) disable iff (!rst_n)
+		start_ok |-> s_eventually done);
+
+	// ------------------------------------------------------------------------------------
+	// Assumptions about the environment (formal only)
+	// ------------------------------------------------------------------------------------
+
+	// The memory returns rd_valid exactly one cycle after each accepted read (rule 4).
+	a_rd_valid: assume property (@(posedge clk) disable iff (!rst_n)
+		rd_valid == $past(rd_req && rd_gnt));
+
+	// start is a one-cycle pulse (port list).
+	a_start_pulse: assume property (@(posedge clk) disable iff (!rst_n)
+		start |=> !start);
+
+	// Fairness: the grants come eventually; without this no run could be proven to end.
+	a_rd_gnt_fair: assume property (@(posedge clk) disable iff (!rst_n)
+		s_eventually rd_gnt);
+	a_wr_gnt_fair: assume property (@(posedge clk) disable iff (!rst_n)
+		s_eventually wr_gnt);
+`endif
+
+	// ------------------------------------------------------------------------------------
+	// Cover properties: show that each interesting case really happens
+	// ------------------------------------------------------------------------------------
+
+	c_legal_start:       cover property (@(posedge clk) disable iff (!rst_n) start_ok);
+	c_illegal_start:     cover property (@(posedge clk) disable iff (!rst_n) start_bad);
+	c_start_while_busy:  cover property (@(posedge clk) disable iff (!rst_n) start && busy);
+	c_rd_stall:          cover property (@(posedge clk) disable iff (!rst_n) rd_req && !rd_gnt);
+	c_wr_stall:          cover property (@(posedge clk) disable iff (!rst_n) wr_req && !wr_gnt);
+	c_done_alg1:         cover property (@(posedge clk) disable iff (!rst_n) done && !mode_q);
+	c_done_alg2:         cover property (@(posedge clk) disable iff (!rst_n) done &&  mode_q);
+
+endmodule
