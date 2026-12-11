@@ -1,0 +1,24 @@
+{
+  "files.associations": {
+    "*.sv": "systemverilog",
+    "*.svh": "systemverilog",
+    "*.f": "plaintext"
+  },
+  "files.exclude": {
+    "**/csrc": true,
+    "**/simv*": true,
+    "**/*.daidir": true,
+    "**/verdiLog": true,
+    "**/*.fsdb": true,
+    "**/ucli.key": true,
+    "**/novas*": true
+  },
+  "search.exclude": {
+    "**/csrc": true,
+    "**/*.daidir": true
+  },
+  "editor.tabSize": 4,
+  "editor.insertSpaces": false,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}
