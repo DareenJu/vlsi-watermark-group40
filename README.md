@@ -27,3 +27,5 @@ Team: Noor Mahameed (213534613), Dareen Jubran (207110891). Variant 7.
 Compile and run through qrsh (VCS will not get a licence on the login machine), for example:
 
     qrsh -V -cwd -b y -q normal make test
+
+Dareen's server clone: /project/verif/users/dareenjubran/ws/vlsi-watermark-group40
