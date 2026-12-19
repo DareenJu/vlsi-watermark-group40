@@ -90,8 +90,8 @@ module wm_cov (
 		option.per_instance = 1;
 		option.name = "C1_C11_configuration";
 		cp_mode:     coverpoint m  { bins alg1 = {0}; bins alg2 = {1}; }
-		cp_blk_w:    coverpoint bw { bins one = {1}; bins small = {[2:15]}; bins large = {[16:31]}; bins max = {32}; }
-		cp_blk_h:    coverpoint bh { bins one = {1}; bins small = {[2:15]}; bins large = {[16:31]}; bins max = {32}; }
+		cp_blk_w:    coverpoint bw { bins one = {1}; bins b2_15 = {[2:15]}; bins b16_31 = {[16:31]}; bins max = {32}; }
+		cp_blk_h:    coverpoint bh { bins one = {1}; bins b2_15 = {[2:15]}; bins b16_31 = {[16:31]}; bins max = {32}; }
 		cp_w_corner: coverpoint bw { bins one = {1}; bins max = {32}; }
 		cp_h_corner: coverpoint bh { bins one = {1}; bins max = {32}; }
 		x_shape:     cross cp_mode, cp_w_corner, cp_h_corner;
@@ -134,7 +134,7 @@ module wm_cov (
 	covergroup cg_runs with function sample(bit after_done, int gap, bit mode_changed, bit after_bad);
 		option.per_instance = 1;
 		option.name = "C14_C15_back_to_back";
-		cp_gap:          coverpoint gap iff (after_done) { bins next_cycle = {1}; bins short = {[2:10]}; bins long = {[11:$]}; }
+		cp_gap:          coverpoint gap iff (after_done) { bins next_cycle = {1}; bins few = {[2:10]}; bins many = {[11:$]}; }
 		cp_mode_changed: coverpoint mode_changed iff (after_done) { bins changed = {1}; }
 		cp_after_bad:    coverpoint after_bad { bins refused_then_legal = {1}; }
 	endgroup
@@ -143,14 +143,14 @@ module wm_cov (
 	covergroup cg_rd_stall with function sample(int n);
 		option.per_instance = 1;
 		option.name = "C16_read_stall";
-		cp_len: coverpoint n { bins none = {0}; bins one = {1}; bins short = {[2:7]}; bins medium = {[8:63]}; bins long = {[64:$]}; }
+		cp_len: coverpoint n { bins none = {0}; bins one = {1}; bins few = {[2:7]}; bins mid = {[8:63]}; bins many = {[64:$]}; }
 	endgroup
 
 	// C17: stall cycles before each accepted write
 	covergroup cg_wr_stall with function sample(int n);
 		option.per_instance = 1;
 		option.name = "C17_write_stall";
-		cp_len: coverpoint n { bins none = {0}; bins one = {1}; bins short = {[2:7]}; bins medium = {[8:63]}; bins long = {[64:$]}; }
+		cp_len: coverpoint n { bins none = {0}; bins one = {1}; bins few = {[2:7]}; bins mid = {[8:63]}; bins many = {[64:$]}; }
 	endgroup
 
 	// C18, C19: what the two ports do in each busy cycle
