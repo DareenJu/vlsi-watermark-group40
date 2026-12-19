@@ -119,9 +119,17 @@ module wm_sva (
 		cfg_err |-> (!busy && ($past(start_bad, 1) || $past(start_bad, 2))))
 		else $error("SVA rule 2.2: cfg_err without an illegal start");
 
-	// 2.3 A start while busy = 1 is ignored: no cfg_err, and the run goes on.
+	// cfg_err is a one-cycle pulse: one pulse per refused start. It may be 1 again in the
+	// next cycle only if another refused start came in this cycle.
+	p_cfg_err_pulse: assert property (@(posedge clk) disable iff (!rst_n)
+		cfg_err |=> (!cfg_err || $past(start_bad)))
+		else $error("SVA rule 2.2: cfg_err longer than one cycle");
+
+	// 2.3 A start while busy = 1 is ignored: no cfg_err, and the run goes on. The one
+	// exception is the done cycle: there busy falls next as usual (rule 6), and the start
+	// must not begin a new run (p_busy_rise_only_after_start catches that).
 	p_start_while_busy_ignored: assert property (@(posedge clk) disable iff (!rst_n)
-		(start && busy && !done) |=> (busy && !cfg_err))
+		(start && busy) |=> (!cfg_err && (busy || $past(done))))
 		else $error("SVA rule 2.3: a start while busy was not ignored");
 
 	// ------------------------------------------------------------------------------------
@@ -193,6 +201,16 @@ module wm_sva (
 		last_wr |-> ##[1:16] done)
 		else $error("SVA rule 6: no done within 16 cycles of the last write");
 
+`ifndef WM_FORMAL
+	// Simulation only (formal has no X): after reset, the control outputs are never X/Z,
+	// and the address and data of a request are known. Catches a register with no reset.
+	p_no_x_outputs: assert property (@(posedge clk) disable iff (!rst_n)
+		!$isunknown({busy, done, cfg_err, rd_req, wr_req}) &&
+		(!rd_req || !$isunknown(rd_addr)) &&
+		(!wr_req || !$isunknown({wr_addr, wr_data})))
+		else $error("SVA rules 1-5: an output is X or Z");
+`endif
+
 `ifdef WM_FORMAL
 	// Liveness (B.3): every accepted start ends with done. Proven in VC Formal under the
 	// fairness assumptions below; a strong property, so it is left out of simulation.
@@ -225,6 +243,9 @@ module wm_sva (
 	c_legal_start:       cover property (@(posedge clk) disable iff (!rst_n) start_ok);
 	c_illegal_start:     cover property (@(posedge clk) disable iff (!rst_n) start_bad);
 	c_start_while_busy:  cover property (@(posedge clk) disable iff (!rst_n) start && busy);
+	c_start_at_done:     cover property (@(posedge clk) disable iff (!rst_n) start && done);
+	c_bad_then_good:     cover property (@(posedge clk) disable iff (!rst_n)
+	                                     start_bad ##[1:$] start_ok);
 	c_rd_stall:          cover property (@(posedge clk) disable iff (!rst_n) rd_req && !rd_gnt);
 	c_wr_stall:          cover property (@(posedge clk) disable iff (!rst_n) wr_req && !wr_gnt);
 	c_done_alg1:         cover property (@(posedge clk) disable iff (!rst_n) done && !mode_q);
