@@ -19,7 +19,7 @@ submit() {   # submit <tag> <env assignments...>
 	local dir="$ws/wm_fv_$tag"
 	rm -rf "$dir"
 	cp -r "$repo" "$dir"
-	rm -rf "$dir/vcst_rtdb"
+	rm -rf "$dir/vcst_rtdb" "$dir"/formal/results/report_* "$dir"/formal/results/vcf_*.log
 	(cd "$dir" && env "$@" qsub -V -cwd -q normal -b y -j y \
 		-o "formal/results/vcf_$tag.log" vcf -f formal/run_fpv.tcl)
 	echo "  results: $dir/formal/results/report_$tag.txt"
