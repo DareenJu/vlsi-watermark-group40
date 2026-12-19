@@ -16,7 +16,9 @@ qstat | awk 'NR > 2 && $3 == "vcf" {print $1, $5, $6, $7}' | while read -r job s
 	run=$(basename "$dir")
 	tag=${run#wm_fv_}
 	[ "$run" = "vlsi-watermark-group40" ] && tag=""
-	log=$(ls "$dir"/formal/results/vcf_*.log 2>/dev/null | head -1)
+	# This run's own log (older logs copied along with the repo may sit next to it)
+	log="$dir/formal/results/vcf_$tag.log"
+	[ -f "$log" ] || log=$(ls -t "$dir"/formal/results/vcf_*.log 2>/dev/null | head -1)
 
 	# Time limit from the line run_fpv.tcl prints at the start, e.g. "limit=2H"
 	limit=$(grep -o 'limit=[0-9]*[HM]' "$log" 2>/dev/null | head -1 | cut -d= -f2)
