@@ -28,3 +28,4 @@ vcst_rtdb/
 *.swp
 *~
 .DS_Store
+!formal/results/*.log

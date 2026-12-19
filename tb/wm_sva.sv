@@ -234,6 +234,14 @@ module wm_sva (
 		s_eventually rd_gnt);
 	a_wr_gnt_fair: assume property (@(posedge clk) disable iff (!rst_n)
 		s_eventually wr_gnt);
+
+`ifdef WM_FORMAL_SMALL
+	// Second formal run only: legal images up to 16 x 16 pixels (1-2 blocks per side), so
+	// the tool can reach "done" and close full proofs, including liveness. Illegal sizes
+	// (0 and > 32) stay free, so the cfg_err rules are still checked on every reason.
+	a_small_image: assume property (@(posedge clk) disable iff (!rst_n)
+		start |-> ((blk_w <= 6'd2 || blk_w > 6'd32) && (blk_h <= 6'd2 || blk_h > 6'd32)));
+`endif
 `endif
 
 	// ------------------------------------------------------------------------------------
