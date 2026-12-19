@@ -22,7 +22,7 @@ first (the RTL is frozen as submitted in Stage A unless we both agree).
    - the driver changes all nine config inputs on every busy cycle (the DUT must use its
      latched copy), and drives random data on `rd_host`/`rd_wm` when `rd_valid = 0`;
    - grant patterns on `rd_gnt` and `wr_gnt`: always 1, random, and long low bursts (≥ 64 cycles);
-   - directed tests: every illegal start, start while busy (incl. the done cycle), back-to-back
+   - directed tests: every illegal start (incl. blk_w = 33 and blk_h = 33 exactly), start while busy (incl. the done cycle), back-to-back
      runs, reset while busy, flat all-128 / all-0 / all-255 blocks, a checkerboard;
    - the reference model exposes per block `edge`, `floor(G_mu)`, gh-sum vs gv-sum,
      `sigma == 0`, `R < 1`, and per pixel the exact value before clamping;

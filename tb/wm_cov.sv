@@ -114,12 +114,15 @@ module wm_cov (
 	endgroup
 
 	// C12: refused starts, one bin per reason
-	covergroup cg_bad_start with function sample(int reason);
+	covergroup cg_bad_start with function sample(int reason, bit [5:0] bw, bit [5:0] bh);
 		option.per_instance = 1;
 		option.name = "C12_refused_start";
 		cp_reason: coverpoint reason {
 			bins blk_w_zero = {0}; bins blk_w_big = {1}; bins blk_h_zero = {2}; bins blk_h_big = {3};
 			bins alpha_order = {4}; bins beta_order = {5}; bins several = {6}; }
+		// The value just above the limit (33) is where an off-by-one in the legality check hides.
+		cp_blk_w_bad: coverpoint bw iff (bw == 0 || bw > 32) { bins zero = {0}; bins just_above = {33}; bins far = {[34:63]}; }
+		cp_blk_h_bad: coverpoint bh iff (bh == 0 || bh > 32) { bins zero = {0}; bins just_above = {33}; bins far = {[34:63]}; }
 	endgroup
 
 	// C13: start while busy, by phase of the run
@@ -302,7 +305,7 @@ module wm_cov (
 				u_cg_runs.sample(seen_done, gap_n, mode != prev_mode, prev_bad);
 			end
 			if (start_bad)
-				u_cg_bad_start.sample(bad_reason());
+				u_cg_bad_start.sample(bad_reason(), blk_w, blk_h);
 			if (start && busy)
 				u_cg_busy_start.sample(done ? 2 : rd_req ? 0 : wr_req ? 1 : 3);
 

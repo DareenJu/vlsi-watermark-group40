@@ -31,7 +31,7 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 
 | # | Function | Event | Coverage point | Bins | Scenario | Collected in |
 |---|---|---|---|---|---|---|
-| C12 | Refused start | `start && !busy && !legal` | reason | blk_w = 0, blk_w > 32, blk_h = 0, blk_h > 32, α_min > α_max, β_min > β_max, two or more at once | every illegal combination of 4.2 rule 2 | `wm_cov` |
+| C12 | Refused start | `start && !busy && !legal` | reason; illegal blk_w / blk_h value | reason: blk_w = 0, blk_w > 32, blk_h = 0, blk_h > 32, α_min > α_max, β_min > β_max, two or more at once; value: 0, 33 (just above the limit), 34–63 | every illegal combination of 4.2 rule 2, and the first illegal value | `wm_cov` |
 | C13 | Start while busy | `start && busy` | run phase | while reads are pending, while writes are pending, in the done cycle | rule 2.3: start ignored, the run keeps its configuration | `wm_cov` |
 | C14 | Back-to-back runs | accepted start after a done | idle gap (cycles) | 1, 2–10, > 10 | second run without reset; mode changed between runs | `wm_cov` |
 | C15 | Refused then legal | accepted start | previous start was refused | hit | a cfg_err must leave the chip ready for the next start | `wm_cov` |
@@ -103,7 +103,7 @@ These are the hooks the rows above depend on. To agree before coding:
 
 1. **Driver:** randomizes all nine config inputs on every cycle while busy (K8), and drives random data on `rd_host`/`rd_wm` when `rd_valid` = 0 (K11).
 2. **Grant patterns** for both `rd_gnt` and `wr_gnt`: always 1, random with a set probability, and long low bursts of 64 cycles or more (C16, C17, C19).
-3. **Directed tests:** every C12 illegal reason, start while busy in each phase (C13), back-to-back runs (C14), reset while busy (C20, K22), a flat all-128 block, flat black/white blocks, a checkerboard (C25–C27).
+3. **Directed tests:** every C12 illegal reason (including blk_w = 33 and blk_h = 33 exactly), start while busy in each phase (C13), back-to-back runs (C14), reset while busy (C20, K22), a flat all-128 block, flat black/white blocks, a checkerboard (C25–C27).
 4. **Reference model:** per block, expose `edge`, `gmu_floor`, `gh_sum` vs `gv_sum`, `sigma_is_zero`, `R_lt_1`; per pixel, the exact value before clamping. Coverage samples these (C23–C27).
 5. **Scoreboard:** reports \|got − exact\| per write (C28) and keeps the W·H written-bitmap (K14, K15).
 6. **Watchdog:** fails a test that runs too long without done (K21 in simulation).

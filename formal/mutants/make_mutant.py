@@ -24,7 +24,7 @@ MUTANTS = [
     ("cfg_err_when_busy", "formal", "wm_controller.sv",
      "cfg_err_q <= (state_q == Init) && start && !cfg_valid;",
      "cfg_err_q <= start && !cfg_valid;",
-     "an illegal start while busy raises cfg_err (must be ignored)", "p_start_while_busy_ignored"),
+     "an illegal start while busy raises cfg_err (must be ignored)", "p_cfg_err_only_after_bad_start"),
     ("cfg_err_2cyc", "formal", "wm_controller.sv",
      "assign cfg_err = cfg_err_q;",
      "logic cfg_err_q2; always_ff @(posedge clk or negedge rst_n) if (!rst_n) cfg_err_q2 <= 1'b0; "
