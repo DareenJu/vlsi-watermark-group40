@@ -11,6 +11,8 @@
 #     qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_full.log vcf -f formal/run_fpv.tcl
 #   One 8 x 8 block, all properties (2 h):
 #     setenv WM_FV_SMALL 1   ... qsub ... -o formal/results/vcf_small.log ...
+#   Other small sizes in blocks, optional fixed algorithm (2 h), e.g. 32 x 1 blocks, alg 1:
+#     setenv WM_FV_SMALL 32x1 ; setenv WM_FV_MODE 0 ... qsub ...
 #   Liveness alone, unbounded, request fairness (4 h):
 #     setenv WM_FV_LIVE fair ... qsub ... -o formal/results/vcf_live_fair.log ...
 #   Bounded liveness, grants within K cycles (4 h), e.g. K = 2:
@@ -35,8 +37,18 @@ if {[info exists ::env(WM_FV_LIVE)]} {
 		set extra "+define+WM_LIVE_BOUNDED +define+WM_LIVE_K=$live"
 	}
 } elseif {[info exists ::env(WM_FV_SMALL)]} {
+	# WM_FV_SMALL = 1 (one block) or WxH in blocks, e.g. 2x2, 32x1, 1x32
 	set tag   small
 	set extra "$extra +define+WM_FORMAL_SMALL"
+	if {[regexp {^([0-9]+)x([0-9]+)$} $::env(WM_FV_SMALL) -> mw mh]} {
+		set tag   small_${mw}x${mh}
+		set extra "$extra +define+WM_FV_MAX_W=$mw +define+WM_FV_MAX_H=$mh"
+	}
+	# WM_FV_MODE = 0 or 1 fixes the algorithm
+	if {[info exists ::env(WM_FV_MODE)]} {
+		set tag   ${tag}_m$::env(WM_FV_MODE)
+		set extra "$extra +define+WM_FV_MODE=$::env(WM_FV_MODE)"
+	}
 	set limit 2H
 } else {
 	set tag   full

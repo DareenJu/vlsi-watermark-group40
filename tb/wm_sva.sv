@@ -241,12 +241,25 @@ module wm_sva (
 		s_eventually wr_gnt);
 
 `ifdef WM_FORMAL_SMALL
-	// Second formal run only: legal images of one 8 x 8 block. A whole run then takes about
-	// 71 cycles (alg 1) or 143 cycles (alg 2), within the depth the tool reaches, so the
-	// counter and address properties and the liveness can close. Illegal sizes (0 and > 32)
-	// stay free, so the cfg_err rules are still checked on every reason.
+	// Smaller formal runs. Legal images of at most WM_FV_MAX_W x WM_FV_MAX_H blocks (default
+	// one 8 x 8 block: a whole run is 71 cycles in alg 1 or 143 in alg 2, within the depth the
+	// tool reaches, so the counter and address properties can close). 32 x 1 and 1 x 32 take
+	// the address counters to their maximum width or height with 2048 pixels instead of 65536.
+	// Illegal sizes (0 and > 32) stay free, so the cfg_err rules are still checked on every
+	// reason. WM_FV_MODE, if defined, fixes the algorithm of every start.
+`ifndef WM_FV_MAX_W
+	`define WM_FV_MAX_W 1
+`endif
+`ifndef WM_FV_MAX_H
+	`define WM_FV_MAX_H 1
+`endif
 	a_small_image: assume property (@(posedge clk) disable iff (!rst_n)
-		start |-> ((blk_w <= 6'd1 || blk_w > 6'd32) && (blk_h <= 6'd1 || blk_h > 6'd32)));
+		start |-> ((blk_w <= 6'd`WM_FV_MAX_W || blk_w > 6'd32) &&
+		           (blk_h <= 6'd`WM_FV_MAX_H || blk_h > 6'd32)));
+`ifdef WM_FV_MODE
+	a_one_mode: assume property (@(posedge clk) disable iff (!rst_n)
+		start |-> (mode == 1'b`WM_FV_MODE));
+`endif
 `endif
 `endif
 

@@ -5,6 +5,8 @@
 #   bash formal/launch.sh live        unbounded liveness + bounded liveness (K = 2)
 #   bash formal/launch.sh full        all properties, full size (6 h)
 #   bash formal/launch.sh small       all properties, one 8 x 8 block (2 h)
+#   bash formal/launch.sh sizes       the size sweep: 2x2, 32x1, 1x32 blocks, each algorithm
+#                                     on its own (6 runs, 2 h each)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -30,6 +32,11 @@ case "${1:-}" in
 	       submit live_k2   WM_FV_LIVE=2 ;;
 	full)  submit full      WM_FV_TIME=6H ;;
 	small) submit small     WM_FV_SMALL=1 ;;
-	*)     echo "usage: bash formal/launch.sh live|full|small"; exit 1 ;;
+	sizes) for sz in 2x2 32x1 1x32; do
+	           for m in 0 1; do
+	               submit "small_${sz}_m$m" WM_FV_SMALL=$sz WM_FV_MODE=$m
+	           done
+	       done ;;
+	*)     echo "usage: bash formal/launch.sh live|full|small|sizes"; exit 1 ;;
 esac
 qstat
