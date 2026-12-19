@@ -24,6 +24,10 @@ if {$small} {
 	set extra ""
 	set limit 1H
 }
+# Optional longer limit, e.g. setenv WM_FV_TIME 6H before qsub
+if {[info exists ::env(WM_FV_TIME)]} {
+	set limit $::env(WM_FV_TIME)
+}
 
 # Formal property verification mode, time limit per run
 set_fml_appmode FPV
