@@ -5,23 +5,29 @@
 # and sees only the ports of wm_top.
 #
 # Run from the repo root on the course server (after `verif`):
-#   qrsh -V -cwd -b y -q normal vcf -f formal/run_fpv.tcl
-# Small-image run (images up to 16 x 16, so full proofs and liveness can close):
-#   setenv WM_FV_SMALL 1 ; qrsh -V -cwd -b y -q normal vcf -f formal/run_fpv.tcl ; unsetenv WM_FV_SMALL
+#   qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_full.log vcf -f formal/run_fpv.tcl
+# Small-image run (one 8 x 8 block, so the deep properties and liveness can close):
+#   setenv WM_FV_SMALL 1
+#   qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_small.log vcf -f formal/run_fpv.tcl
+#   unsetenv WM_FV_SMALL
+# (qsub, not qrsh: the job keeps running if the connection drops. Delete vcst_rtdb/ first
+#  if an earlier run was interrupted.)
 # Results go to formal/results/.
 
 set small [info exists ::env(WM_FV_SMALL)]
 if {$small} {
 	set tag   small
 	set extra "+define+WM_FORMAL_SMALL"
+	set limit 2H
 } else {
 	set tag   full
 	set extra ""
+	set limit 1H
 }
 
 # Formal property verification mode, time limit per run
 set_fml_appmode FPV
-set_fml_var fml_max_time 1H
+set_fml_var fml_max_time $limit
 
 # Read the RTL, the checker and the bind file. WM_FORMAL compiles the assumptions and the
 # liveness property; -assert svaext allows s_eventually.

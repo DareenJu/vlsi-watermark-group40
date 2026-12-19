@@ -85,10 +85,15 @@ module wm_sva (
 	// Rule 1: while rst_n = 0, all outputs are 0
 	// ------------------------------------------------------------------------------------
 
+	// Simulation only: VC Formal holds rst_n = 1 after its reset state (sim_save_reset), so
+	// in formal this property could never trigger and would be reported vacuous. In formal,
+	// every proof starts from the reset state itself.
+`ifndef WM_FORMAL
 	p_reset_outputs_zero: assert property (@(posedge clk)
 		!rst_n |-> (!busy && !done && !cfg_err && !rd_req && rd_addr == '0 &&
 		            !wr_req && wr_addr == '0 && wr_data == '0))
 		else $error("SVA rule 1: an output is not 0 during reset");
+`endif
 
 	// ------------------------------------------------------------------------------------
 	// Rule 2: start
@@ -236,11 +241,12 @@ module wm_sva (
 		s_eventually wr_gnt);
 
 `ifdef WM_FORMAL_SMALL
-	// Second formal run only: legal images up to 16 x 16 pixels (1-2 blocks per side), so
-	// the tool can reach "done" and close full proofs, including liveness. Illegal sizes
-	// (0 and > 32) stay free, so the cfg_err rules are still checked on every reason.
+	// Second formal run only: legal images of one 8 x 8 block. A whole run then takes about
+	// 71 cycles (alg 1) or 143 cycles (alg 2), within the depth the tool reaches, so the
+	// counter and address properties and the liveness can close. Illegal sizes (0 and > 32)
+	// stay free, so the cfg_err rules are still checked on every reason.
 	a_small_image: assume property (@(posedge clk) disable iff (!rst_n)
-		start |-> ((blk_w <= 6'd2 || blk_w > 6'd32) && (blk_h <= 6'd2 || blk_h > 6'd32)));
+		start |-> ((blk_w <= 6'd1 || blk_w > 6'd32) && (blk_h <= 6'd1 || blk_h > 6'd32)));
 `endif
 `endif
 
