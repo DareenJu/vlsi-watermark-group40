@@ -1,42 +1,63 @@
 # run_fpv.tcl - VC Formal property verification of wm_top (Stage B, B.3)
 #
-# Proves the Section 4.2 protocol properties of tb/wm_sva.sv on the RTL, plus the liveness
-# "every accepted start ends with done". The checker is attached with formal/wm_sva_bind.sv
-# and sees only the ports of wm_top.
+# Proves the Section 4.2 protocol properties of tb/wm_sva.sv on the RTL, and the liveness
+# "every accepted start ends with done". The checkers see only the ports of wm_top.
 #
-# Run from the repo root on the course server (after `verif`):
-#   qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_full.log vcf -f formal/run_fpv.tcl
-# Small-image run (one 8 x 8 block, so the deep properties and liveness can close):
-#   setenv WM_FV_SMALL 1
-#   qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_small.log vcf -f formal/run_fpv.tcl
-#   unsetenv WM_FV_SMALL
-# (qsub, not qrsh: the job keeps running if the connection drops. Delete vcst_rtdb/ first
-#  if an earlier run was interrupted.)
-# Results go to formal/results/.
+# Run from the repo root on the course server (after `verif`). Use qsub, not qrsh: the job
+# keeps running if the connection drops. Delete vcst_rtdb/ first if an earlier run in the
+# same folder was interrupted. Two runs at the same time need two folders (one vcst_rtdb each).
+#
+#   Full size, all properties (1 h):
+#     qsub -V -cwd -q normal -b y -j y -o formal/results/vcf_full.log vcf -f formal/run_fpv.tcl
+#   One 8 x 8 block, all properties (2 h):
+#     setenv WM_FV_SMALL 1   ... qsub ... -o formal/results/vcf_small.log ...
+#   Liveness alone, unbounded, request fairness (4 h):
+#     setenv WM_FV_LIVE fair ... qsub ... -o formal/results/vcf_live_fair.log ...
+#   Bounded liveness, grants within K cycles (4 h), e.g. K = 2:
+#     setenv WM_FV_LIVE 2    ... qsub ... -o formal/results/vcf_live_k2.log ...
+#   Any run: setenv WM_FV_TIME 6H overrides the time limit.
+#   unsetenv the variables after qsub (qsub -V copies them into the job).
+#
+# Results go to formal/results/report_<tag>.txt and report_<tag>_verbose.txt.
 
-set small [info exists ::env(WM_FV_SMALL)]
-if {$small} {
+set files "tb/wm_sva.sv formal/wm_sva_bind.sv"
+set extra "+define+WM_FORMAL"
+
+if {[info exists ::env(WM_FV_LIVE)]} {
+	set live  $::env(WM_FV_LIVE)
+	set files "formal/wm_live.sv formal/wm_live_bind.sv"
+	set limit 4H
+	if {$live eq "fair"} {
+		set tag   live_fair
+		set extra ""
+	} else {
+		set tag   live_k$live
+		set extra "+define+WM_LIVE_BOUNDED +define+WM_LIVE_K=$live"
+	}
+} elseif {[info exists ::env(WM_FV_SMALL)]} {
 	set tag   small
-	set extra "+define+WM_FORMAL_SMALL"
+	set extra "$extra +define+WM_FORMAL_SMALL"
 	set limit 2H
 } else {
 	set tag   full
-	set extra ""
 	set limit 1H
 }
-# Optional longer limit, e.g. setenv WM_FV_TIME 6H before qsub
 if {[info exists ::env(WM_FV_TIME)]} {
 	set limit $::env(WM_FV_TIME)
 }
+puts "run_fpv: tag=$tag limit=$limit files=$files defines=$extra"
 
-# Formal property verification mode, time limit per run
+# Formal property verification mode, time limit
 set_fml_appmode FPV
 set_fml_var fml_max_time $limit
+# Higher solver effort where this version supports it (ignored otherwise)
+if {[catch {set_fml_var fml_effort high} msg]} {
+	puts "run_fpv: fml_effort not set ($msg)"
+}
 
-# Read the RTL, the checker and the bind file. WM_FORMAL compiles the assumptions and the
-# liveness property; -assert svaext allows s_eventually.
+# Read the RTL and the checker with its bind file; -assert svaext allows s_eventually.
 read_file -top wm_top -format sverilog -sva \
-	-vcs "-assert svaext +define+WM_FORMAL $extra +incdir+. -f rtl/rtl.f tb/wm_sva.sv formal/wm_sva_bind.sv"
+	-vcs "-assert svaext $extra +incdir+. -f rtl/rtl.f $files"
 
 # One clock, asynchronous active-low reset (spec 6.4)
 create_clock clk -period 100
