@@ -12,7 +12,7 @@ printf '%-8s %-22s %-5s %8s %6s %10s  %s\n' JOB RUN STATE RUNNING LIMIT "MAX LEF
 printf '%s\n' "------------------------------------------------------------------------------------------"
 
 qstat | awk 'NR > 2 && $3 == "vcf" {print $1, $5, $6, $7}' | while read -r job state day clock; do
-	dir=$(qstat -j "$job" 2>/dev/null | awk '/^sge_o_workdir:/ {print $2}')
+	dir=$(qstat -j "$job" 2>/dev/null </dev/null | awk '/^sge_o_workdir:/ {print $2}')
 	run=$(basename "$dir")
 	tag=${run#wm_fv_}
 	[ "$run" = "vlsi-watermark-group40" ] && tag=""
@@ -21,7 +21,8 @@ qstat | awk 'NR > 2 && $3 == "vcf" {print $1, $5, $6, $7}' | while read -r job s
 	[ -f "$log" ] || log=$(ls -t "$dir"/formal/results/vcf_*.log 2>/dev/null | head -1)
 
 	# Time limit from the line run_fpv.tcl prints at the start, e.g. "limit=2H"
-	limit=$(grep -o 'limit=[0-9]*[HM]' "$log" 2>/dev/null | head -1 | cut -d= -f2)
+	limit=""
+	[ -f "$log" ] && limit=$(grep -o 'limit=[0-9]*[HM]' "$log" 2>/dev/null </dev/null | head -1 | cut -d= -f2)
 	case "$limit" in
 		*H) limit_s=$(( ${limit%H} * 3600 )) ;;
 		*M) limit_s=$(( ${limit%M} * 60 )) ;;
@@ -42,8 +43,10 @@ qstat | awk 'NR > 2 && $3 == "vcf" {print $1, $5, $6, $7}' | while read -r job s
 		running="waiting"; maxleft="-"
 	fi
 
-	# Last result of each property in the log so far
-	sofar=$(awk '/PROP_I_RESULT/ {
+	# Last result of each property in the log so far (none yet if the log does not exist;
+	# awk must never read stdin here, it would eat the rest of the job list)
+	sofar="no log yet"
+	[ -f "$log" ] && sofar=$(awk '/PROP_I_RESULT/ {
 			p = ""; r = ""
 			for (i = 1; i <= NF; i++) {
 				if ($i ~ /^wm_top\./) p = $i
@@ -57,7 +60,7 @@ qstat | awk 'NR > 2 && $3 == "vcf" {print $1, $5, $6, $7}' | while read -r job s
 				if (r == "proven" || r == "covered" || r == "falsified" || r == "checking" || r == "inconclusive") n[r]++
 			}
 			printf "%d proven, %d falsified, %d checking", n["proven"], n["falsified"], n["checking"]
-		}' "$log" 2>/dev/null)
+		}' "$log" 2>/dev/null </dev/null)
 
 	printf '%-8s %-22s %-5s %8s %6s %10s  %s\n' "$job" "${tag:-main}" "$state" "$running" "${limit:-?}" "$maxleft" "$sofar"
 done
