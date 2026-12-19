@@ -259,11 +259,15 @@ module wm_sva (
 `ifndef WM_FV_MAX_H
 	`define WM_FV_MAX_H 1
 `endif
+	localparam int FV_MAX_W = `WM_FV_MAX_W;
+	localparam int FV_MAX_H = `WM_FV_MAX_H;
 	a_small_image: assume property (@(posedge clk) disable iff (!rst_n)
-		start_ok |-> (blk_w <= 6'd`WM_FV_MAX_W && blk_h <= 6'd`WM_FV_MAX_H));
+		start_ok |-> (blk_w <= FV_MAX_W && blk_h <= FV_MAX_H));
 `ifdef WM_FV_MODE
+	// (With one algorithm fixed, the other algorithm's done cover is unreachable: expected.)
+	localparam logic FV_MODE = `WM_FV_MODE;
 	a_one_mode: assume property (@(posedge clk) disable iff (!rst_n)
-		start |-> (mode == 1'b`WM_FV_MODE));
+		start_ok |-> (mode == FV_MODE));
 `endif
 `endif
 `endif
