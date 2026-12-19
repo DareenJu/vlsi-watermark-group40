@@ -64,9 +64,9 @@ module wm_live (
 	a_start_pulse: assume property (@(posedge clk) disable iff (!rst_n)
 		start |=> !start);
 
-	// Legal images of one 8 x 8 block (illegal sizes stay free).
+	// Accepted starts use images of one 8 x 8 block (illegal starts stay free).
 	a_one_block: assume property (@(posedge clk) disable iff (!rst_n)
-		start |-> ((blk_w <= 6'd1 || blk_w > 6'd32) && (blk_h <= 6'd1 || blk_h > 6'd32)));
+		start_ok |-> (blk_w == 6'd1 && blk_h == 6'd1));
 
 `ifdef WM_LIVE_BOUNDED
 	// ------------------------------------------------------------------------------------
@@ -75,9 +75,10 @@ module wm_live (
 
 	localparam int K = `WM_LIVE_K;
 
-	// Without stalls a one-block run takes 71 cycles (alg 1) or 143 (alg 2), both seen in
-	// formal. Alg 2 makes 128 reads + 64 writes per block (two read passes), alg 1 64 + 64;
-	// each can wait up to K cycles. N = 150 + K * 192 + 16 covers both with a margin.
+	// Without stalls a one-block run takes 71 cycles (alg 1) or 143 (alg 2, the shortest path
+	// formal found); with the division of the factor unit (dark or bright blocks) about 155.
+	// Alg 2 makes 128 reads + 64 writes per block (two read passes), alg 1 64 + 64; each can
+	// wait up to K cycles: 155 + 192 * K. N = 150 + K * 192 + 16 covers it (550 for K = 2).
 	localparam int N = 150 + K * 192 + 16;
 
 	a_rd_gnt_within_k: assume property (@(posedge clk) disable iff (!rst_n)

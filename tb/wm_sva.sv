@@ -206,6 +206,19 @@ module wm_sva (
 		last_wr |-> ##[1:16] done)
 		else $error("SVA rule 6: no done within 16 cycles of the last write");
 
+	// No request in the done cycle itself: the run is over when done pulses.
+	p_no_req_at_done: assert property (@(posedge clk) disable iff (!rst_n)
+		done |-> (!rd_req && !wr_req))
+		else $error("SVA rule 6: a request in the done cycle");
+
+	// No internal deadlock: a busy chip that requests nothing (computing the block factors,
+	// draining the pipeline) must request again or finish within 32 cycles. The longest such
+	// gap is the factor computation with a division, about 22 cycles. Together with the
+	// handshake properties and fair grants this makes a run end (liveness, compositionally).
+	p_no_long_quiescence: assert property (@(posedge clk) disable iff (!rst_n)
+		(busy && !done && !rd_req && !wr_req) |-> ##[1:32] (done || rd_req || wr_req))
+		else $error("SVA rule 6: busy for more than 32 cycles with no request and no done");
+
 `ifndef WM_FORMAL
 	// Simulation only (formal has no X): after reset, the control outputs are never X/Z,
 	// and the address and data of a request are known. Catches a register with no reset.
@@ -217,13 +230,11 @@ module wm_sva (
 `endif
 
 `ifdef WM_FORMAL
-	// Liveness (B.3): every accepted start ends with done. Proven in VC Formal under the
-	// fairness assumptions below; a strong property, so it is left out of simulation.
-	p_liveness_start_done: assert property (@(posedge clk) disable iff (!rst_n)
-		start_ok |-> s_eventually done);
-
 	// ------------------------------------------------------------------------------------
-	// Assumptions about the environment (formal only)
+	// Assumptions about the environment (formal only). This file is the SAFETY task: no
+	// fairness here, so every property above is proven even for a memory that never grants.
+	// The liveness of a run (every accepted start ends with done) is its own task, with the
+	// fairness it needs: formal/wm_live.sv.
 	// ------------------------------------------------------------------------------------
 
 	// The memory returns rd_valid exactly one cycle after each accepted read (rule 4).
@@ -234,19 +245,14 @@ module wm_sva (
 	a_start_pulse: assume property (@(posedge clk) disable iff (!rst_n)
 		start |=> !start);
 
-	// Fairness: the grants come eventually; without this no run could be proven to end.
-	a_rd_gnt_fair: assume property (@(posedge clk) disable iff (!rst_n)
-		s_eventually rd_gnt);
-	a_wr_gnt_fair: assume property (@(posedge clk) disable iff (!rst_n)
-		s_eventually wr_gnt);
-
 `ifdef WM_FORMAL_SMALL
-	// Smaller formal runs. Legal images of at most WM_FV_MAX_W x WM_FV_MAX_H blocks (default
-	// one 8 x 8 block: a whole run is 71 cycles in alg 1 or 143 in alg 2, within the depth the
-	// tool reaches, so the counter and address properties can close). 32 x 1 and 1 x 32 take
-	// the address counters to their maximum width or height with 2048 pixels instead of 65536.
-	// Illegal sizes (0 and > 32) stay free, so the cfg_err rules are still checked on every
-	// reason. WM_FV_MODE, if defined, fixes the algorithm of every start.
+	// Smaller formal runs. Accepted starts use images of at most WM_FV_MAX_W x WM_FV_MAX_H
+	// blocks (default one 8 x 8 block: a whole run is 71 cycles in alg 1 or 143-155 in alg 2,
+	// within the depth the tool reaches, so the counter and address properties can close).
+	// 32 x 1 and 1 x 32 take the address counters to their maximum width or height with 2048
+	// pixels instead of 65536. Only ACCEPTED starts are limited: illegal starts and starts
+	// while busy stay completely free, so the cfg_err and start rules are checked on every
+	// configuration. WM_FV_MODE, if defined, fixes the algorithm of every start.
 `ifndef WM_FV_MAX_W
 	`define WM_FV_MAX_W 1
 `endif
@@ -254,8 +260,7 @@ module wm_sva (
 	`define WM_FV_MAX_H 1
 `endif
 	a_small_image: assume property (@(posedge clk) disable iff (!rst_n)
-		start |-> ((blk_w <= 6'd`WM_FV_MAX_W || blk_w > 6'd32) &&
-		           (blk_h <= 6'd`WM_FV_MAX_H || blk_h > 6'd32)));
+		start_ok |-> (blk_w <= 6'd`WM_FV_MAX_W && blk_h <= 6'd`WM_FV_MAX_H));
 `ifdef WM_FV_MODE
 	a_one_mode: assume property (@(posedge clk) disable iff (!rst_n)
 		start |-> (mode == 1'b`WM_FV_MODE));

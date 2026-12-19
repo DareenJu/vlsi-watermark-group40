@@ -89,8 +89,10 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 | K17 | Done is a pulse | `done` = 1 | `done` = 0 next cycle | every run | SVA `p_done_pulse` |
 | K18 | Busy around done | `done` = 1 | `busy` = 1 in that cycle and 0 in the next; busy falls only after done | every run | SVA `p_busy_at_done`, `p_busy_fall_only_after_done` |
 | K19 | Done latency | last write accepted | `done` within 1–16 cycles | every run | SVA `p_done_within_16` |
+| K19b | No request at done | `done` = 1 | `rd_req` = `wr_req` = 0 in that cycle | every run | SVA `p_no_req_at_done` |
 | K20 | Quiet when idle | `busy` = 0 | no `rd_req`, no `wr_req` (so none after done) | between runs, after cfg_err | SVA `p_no_req_when_idle` |
-| K21 | Liveness | accepted start | `done` eventually (fair grants assumed) | every run | formal `p_liveness_start_done`; in simulation a watchdog timeout |
+| K20b | No internal deadlock | busy, not done, no request | a request or done within 32 cycles (longest legal gap: factor unit with division, about 22) | every run, flat dark/bright blocks for the division | SVA `p_no_long_quiescence` |
+| K21 | Liveness | accepted start | `done` eventually (fair grants assumed) | every run | formal task `formal/wm_live.sv`: `p_liveness_start_done` (unbounded) and `p_done_bounded` (grants within K); in simulation a watchdog timeout |
 | K22 | Recovery after reset | reset while busy | the next run passes K1–K21 | C20 | scoreboard drops the aborted run |
 
 ---
