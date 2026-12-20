@@ -9,7 +9,7 @@ reports of the final formal runs. The verification plan tables are in
 ## 1. Verification plan
 
 The plan has two tables (B.2): the functional coverage plan (rows C1-C27) and the checker plan
-(rows K1-K22). Every row says where it lives in the environment: a covergroup of `wm_cov`, a
+(rows K1-K22, K19b, K20b). Every row says where it lives in the environment: a covergroup of `wm_cov`, a
 property of `wm_sva`, or the scoreboard. The plan was written first, and the checkers and the
 coverage were built from it.
 
@@ -76,52 +76,56 @@ followed by a legal one, read and write stalls, and a complete run in each algor
 
 ## 3. Formal verification (VC Formal)
 
-**Setup.** `formal/run_fpv.tcl` reads the RTL with the checker and its bind file, defines the
-clock and the active-low reset, simulates out of reset and starts every proof from that state.
-The environment is described by assumptions that are rules of the spec, nothing more:
+**Setup.** `formal/run_fpv.tcl` loads the RTL with the checker and its bind file, defines the
+clock and the active-low reset, and starts every proof from the reset state. All properties
+use only the ports of `wm_top` (B.3). The environment assumptions are rules of the spec:
 
-- `rd_valid` comes exactly one cycle after each accepted read (rule 4);
+- `rd_valid` is 1 exactly one cycle after each accepted read (rule 4);
 - `start` is a one-cycle pulse;
-- for the liveness task only: every request is eventually granted (6.3).
+- liveness task only: every pending read or write request is eventually granted (6.3).
 
-The safety task has no fairness assumption, so its proofs hold even for a memory that never
-grants. Liveness is a task of its own (`formal/wm_live.sv`), because it needs fairness and
-because it is the hardest property for the tool.
+Safety and liveness are separate tasks. The safety task (`tb/wm_sva.sv`, 20 properties in
+formal) has no fairness assumption, so its results hold for any grant behaviour. The liveness
+task (`formal/wm_live.sv`) adds the fairness it needs. Further runs restrict the accepted image
+size or the algorithm to study proof convergence; illegal starts stay unrestricted in all runs.
 
-**Runs.**
+**Results.** "Yes" under Formal in the table of Section 2 means the property was checked in
+formal; the result of each run is below.
 
-| Run | Images | Properties | Proven | Inconclusive | Falsified |
+| Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
-| Full size | up to 256×256 | safety | 13 | 6 (bounded, depth 54-110) | 0 |
-| One block | 8×8 (accepted starts) | safety | **[final run]** | | 0 |
-| Size sweep | 2×2, 32×1, 1×32 blocks, each algorithm | safety | **[final run]** | | |
-| Liveness | 8×8, requests granted eventually | liveness + progress | **[final run]** | | |
-| Bounded liveness | 8×8, grants within K = 2 | done within 550 cycles | **[final run]** | | |
+| Safety | all legal sizes | 20 | **[final run]** | | |
+| Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
+| Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
+| Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
+| Liveness, unbounded | one block, fair grants | 2 | 0 | 2 | 0 |
+| Liveness, bounded | one block, grants within 2 cycles | 1 | 0 | 1 (550) | 0 |
 
-**Why some properties are inconclusive at full size.** The six properties that depend on the
-address counters, the write count or the end of a run cannot be closed on 256×256 images: a
-run is 65,536 writes long, far beyond the depth the tool can search, and the proof by
-induction would need facts about the design's internal counters, which B.3 does not allow
-(ports only). Inconclusive is not a failure: the tool found no violation in any input
-sequence up to the reported depth. Three things cover the rest:
+No property was falsified in any run.
 
-1. On small images the same properties are **proven** (one block; the size sweep takes the
-   address counters to the maximum width and height with 32×1 and 1×32 blocks).
-2. The same properties ran in simulation on every image size including 256×256, 256×8 and
-   8×256, with and without stalls, and never fired.
-3. The cover properties and the vacuity check show that the proofs are not empty: every
-   property was really triggered (non-vacuous), and a full run was reached in each algorithm
-   (71 cycles in Algorithm 1, 143 in Algorithm 2).
+**Proof convergence.** The properties that depend on address progression, on counting the
+writes, or on the end of a run did not converge at full size within the time given. A
+maximum-size image has 65,536 pixels, so a run is far longer than the depth the tool reaches,
+and the ports-only rule rules out the internal invariants that usually help induction. On one
+block they are proven. The size sweep reaches deeper on larger images (the address counters at
+maximum width and height with 32×1 and 1×32 blocks) without violations, but does not prove them.
+In simulation, the same properties were checked on the 50 Stage A tests, which include the
+maximum sizes 256×256, 256×8 and 8×256, both algorithms, and tests with grant stalls; no
+assertion violation was observed. This adds confidence but is not an exhaustive proof.
+Covers and vacuity checks show that the properties are really triggered (all non-vacuous) and
+that a complete run is reachable in each algorithm.
 
-**Liveness.** "Every accepted start ends with done" is checked in two ways. The unbounded form
-(`s_eventually done`) under request fairness, which is sound here because the design holds its
-requests until they are granted (proven: p_rd_hold, p_wr_hold). And a bounded form: if every
-request is granted within K = 2 cycles, done comes within N = 550 cycles. The bound comes from
-the design: about 155 cycles for a block without stalls (the longest path is the factor unit
-with a division), plus 128 reads and 64 writes that can each wait K cycles. The bounded form is
-a supplement, not a replacement: it says nothing about longer stalls. Together with
-p_no_long_quiescence (no internal deadlock) and the hold properties, liveness also follows step
-by step: the chip never stops by itself, every request is held until granted, and grants come.
+**Liveness.** "Every accepted start ends with done" is checked as an unbounded property
+(`s_eventually done`) under request fairness. The fairness is sound because the design holds
+each request until it is granted (p_rd_hold, p_wr_hold, proven). A bounded version checks that
+one block completes within N = 550 cycles when every request is granted within K = 2 cycles.
+The deadline is chosen from the design: about 155 cycles without stalls (longest path: the
+factor unit with a division) plus (128 reads + 64 writes) × 2 cycles of grant wait = 539,
+rounded up to 550. Both stayed inconclusive with no violation; the bounded one was explored to
+the full 550-cycle depth. The bounded form would not replace the unbounded requirement: it
+says nothing about longer stalls. Separately, p_no_long_quiescence checks bounded progress
+when the chip has no request pending (a run cannot stop silently for more than 32 cycles); it
+is a check of internal progress, not a proof of liveness on its own.
 
 ---
 
