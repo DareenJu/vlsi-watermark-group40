@@ -1,0 +1,47 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 2
+     - # inconclusive : 2
+
+   > Vacuity
+     - # found        : 6
+     - # non_vacuous  : 6
+
+   > Cover
+     - # found        : 5
+     - # covered      : 5
+
+   > Constraint
+     - # found        : 6
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 2
+     [  10] inconclusive             (non_vacuous)  -  wm_top.u_live.p_busy_progress
+     [  11] inconclusive             (non_vacuous)  -  wm_top.u_live.p_liveness_start_done
+
+   > Cover
+     # Cover: 5
+     [   5] covered     (depth=143)                 -  wm_top.u_live.c_complete
+     [   6] covered     (depth=3)                   -  wm_top.u_live.c_rd_stall
+     [   7] covered     (depth=2)                   -  wm_top.u_live.c_read
+     [   8] covered     (depth=758)                 -  wm_top.u_live.c_wr_stall
+     [   9] covered     (depth=79)                  -  wm_top.u_live.c_write
+
+   > Constraint
+     # Constraint: 6
+     [   0] constrained              (non_vacuous)  -  wm_top.u_live.a_one_block
+     [   1] constrained              (non_vacuous)  -  wm_top.u_live.a_rd_gnt_fair
+     [   2] constrained                             -  wm_top.u_live.a_rd_valid
+     [   3] constrained              (non_vacuous)  -  wm_top.u_live.a_start_pulse
+     [   4] constrained              (non_vacuous)  -  wm_top.u_live.a_wr_gnt_fair
+     [  12] constrained                             -  constant_12 - rst_n==1
+
+
+

@@ -1,0 +1,331 @@
+Unloading SNPSLIC/base <aL>
+  Unloading dependent: FC/V-2023.12-SP3
+[01m[31mNote:[0m DISPLAY is not set, GUI view commands are disabled.
+
+                                   VC Static 
+
+               Version X-2025.06-SP2 for linux64 - Dec 03, 2025
+
+                    Copyright (c) 2010 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+#MasterSourceFile formal/run_fpv.tcl
+
+PROGRESS_UPDATE: Running: (2026-12-19 05:50:18)   4.62s (Session active)
+[1;34mvcf> [0m[J[0m[1;34mvcf> [0m[J[0m# run_fpv.tcl - VC Formal property verification of wm_top (Stage B, B.3)
+#
+# Proves the Section 4.2 protocol properties of tb/wm_sva.sv on the RTL, plus the liveness
+# "every accepted start ends with done". The checker is attached with formal/wm_sva_bind.sv
+# and sees only the ports of wm_top.
+#
+# Run from the repo root on the course server (after `verif`):
+#   qrsh -V -cwd -b y -q normal vcf -f formal/run_fpv.tcl
+# Small-image run (images up to 16 x 16, so full proofs and liveness can close):
+#   setenv WM_FV_SMALL 1 ; qrsh -V -cwd -b y -q normal vcf -f formal/run_fpv.tcl ; unsetenv WM_FV_SMALL
+# Results go to formal/results/.
+set small [info exists ::env(WM_FV_SMALL)]
+0
+if {$small} {
+	set tag   small
+	set extra "+define+WM_FORMAL_SMALL"
+} else {
+	set tag   full
+	set extra ""
+}
+# Formal property verification mode, time limit per run
+set_fml_appmode FPV
+1
+set_fml_var fml_max_time 1H
+1H
+# Read the RTL, the checker and the bind file. WM_FORMAL compiles the assumptions and the
+# liveness property; -assert svaext allows s_eventually.
+read_file -top wm_top -format sverilog -sva \
+	-vcs "-assert svaext +define+WM_FORMAL $extra +incdir+. -f rtl/rtl.f tb/wm_sva.sv formal/wm_sva_bind.sv"
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 91
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 100
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 105
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 110
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 115
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 120
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 126
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 133
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 141
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 145
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 154
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 163
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 168
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 173
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 182
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 187
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 192
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 197
+  Unsupported system task '$error' will be ignored for synthesis
+
+Warning-[SM_UST] Unsupported System Task
+tb/wm_sva.sv, 202
+  Unsupported system task '$error' will be ignored for synthesis
+
+=======================================================
+VCS CPU Time(s)     :0.60
+SIMON CPU Time(s)   :0.61
+SIMON Total Time(s) :0.23
+Peak Memory(MB)     :419
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated: 0 error(s), 0 warning(s)
+[Info] DB_COPT045: Vcs analyzer task has finished.
+[Info] PROP_I_COLLECT: Collecting Source Properties from the view:wm_top.
+# Gate Counts 
+Number of Flat Instances = 3638
+Number of Operator = 3638
+Number of Libcells = 0
+Number of Black-Box Instances = 0
+Number of FlipFlop BitWise = 802
+Number of Latch Bitwise = 0
+Number of Nand BitWise = 23
+Number of Comb logic = 2224
+
+1
+# One clock, asynchronous active-low reset (spec 6.4)
+create_clock clk -period 100
+1
+create_reset rst_n -sense low
+1
+# Bring the design out of reset and use that state as the start of every proof
+sim_run -stable
+[Info] SIM_I_CREATE: Create Simulation Model.
+1
+sim_save_reset
+[Info] SIM_NEW_RESET_GENERATED: The 'sim_save_reset' command has been issued resulting in a new initial state with sim id: '0' being generated for the current task: 'FPV'.
+	Any subsequent simulation commands applied to this task will not affect the already generated initial state of the other tasks.
+1
+# Prove every assertion and try every cover property
+check_fv -block
+[Warning] DISKSPACE_UTILIZATION_ALERT: Available disk space is low.
+	Around 98% of disk space is occupied (available: 43 GB) in the current disk partition. Please make more space available to avoid impacting the run. To turn off this alert use 'set_app_var fml_disk_alert_threshold 0'.
+[Info] FORMAL_I_CREATE: Create Formal Model:wm_top.
+[Info] FORMAL_I_RUN: Starting formal verification for check_fv
+	  Id: 0  Goals: 50  Constraints: 4  Block Mode: true
+[Info] LIC_UNUSED_WORKERS: 8 unused worker(s) based 1 licenses needed to support 4 workers requested.
+	Use 'set_grid_usage' to maximize worker usage and improve performance, if there are sufficient compute resources to support more workers.
+	Each runtime license supports 12 workers.
+[Info] LIC_RT_CHECKOUT: VC Formal run time license checkout. Base:1  FPV:1.
+[Info] RETRIEVE_LEARN_DATA: Retrieved learned data from (local directory) wm_top_learn_dir.
+[Info] PERF_DIAGNOSTICS_ALERTS_START
+Run configuration:
+[Info] FV_RUN_CONFIG_INFO:  Task : FPV, cmd : check_fv
+[Info] Configuration Details
+[Info] Orchestration/Effort : default
+[Info] Run time limit : 1H
+[Info] Memory limit : 8GB
+[Info] Number of workers requested : 4
+[Info] FPV flow ver : v8 
+[Info] PERF_DIAGNOSTICS_ALERTS_END
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.a_start_pulse  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_legal_start  rf1  covered:1  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_rd_stall  rf1  covered:3  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_start_while_busy  rf1  covered:3  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_rise_only_after_start  rf1  non_vacuous:2  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_legal_start_busy  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_liveness_start_done  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_no_extra_write  rf1  non_vacuous:7  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_no_req_when_idle  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_rd_addr_in_image  rf1  non_vacuous:2  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_rd_hold  rf1  non_vacuous:3  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_start_while_busy_ignored  rf1  non_vacuous:3  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_wr_addr_in_image  rf1  non_vacuous:7  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_wr_stall  rf1  covered:7  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_wr_hold  rf1  non_vacuous:7  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_bad_then_good  rf1  covered:3  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_illegal_start  rf1  covered:1  property  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_only_after_bad_start  rf1  non_vacuous:2  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_pulse  rf1  non_vacuous:2  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_no_busy_no_req  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_start_err  rf1  non_vacuous:1  vacuity  00:00:01
+[Info] BITLEVEL_MODEL_STATS: Generated model with 13225 gates, 103 inputs, 744 registers, 0 initial constraints, 4 constraints.
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_reset_outputs_zero  t1  vacuous  vacuity  00:00:02
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_reset_outputs_zero  t1  vacuous  property  00:00:02
+[Info] BITLEVEL_MODEL_STATS: Generated model with 12229 gates, 103 inputs, 712 registers, 0 initial constraints, 4 constraints.
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_done_alg1  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_done_alg2  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_start_at_done  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_at_done  checking  vacuity  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_at_done  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_fall_only_after_done  checking  vacuity  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_fall_only_after_done  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_rise_only_after_start  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_only_after_bad_start  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_pulse  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_pulse  checking  vacuity  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_pulse  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_within_16  checking  vacuity  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_within_16  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_no_busy_no_req  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_start_err  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_legal_start_busy  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_no_extra_write  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_no_req_when_idle  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_rd_addr_in_image  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_rd_hold  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_start_while_busy_ignored  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_wr_addr_in_image  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_wr_hold  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_write_count_at_done  checking  vacuity  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_write_count_at_done  checking  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_no_req_when_idle  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_at_done  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_fall_only_after_done  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_rise_only_after_start  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_only_after_bad_start  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_cfg_err_pulse  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_pulse  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_no_busy_no_req  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_legal_start_busy  rp1  proven  property  00:00:03
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_start_while_busy_ignored  rp1  proven  property  00:00:03
+[Info] WORKER_STAT: [14s] Worker Allocated/Requested : 1/4
+[Info] WORKER_STAT: [14s] Worker Allocated/Requested : 2/4
+[Info] WORKER_STAT: [14s] Worker Allocated/Requested : 3/4
+[Info] WORKER_STAT: [14s] Worker Allocated/Requested : 4/4
+[Info] ALL_WORKERS_ALLOCATED: Task : FPV, All requested workers have been successfully allocated.
+	4/4 workers allocated in 14s.
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_illegal_start_err  e2  proven  property  00:00:06
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_done_alg1  b1  covered:71  property  00:00:18
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_start_at_done  b1  covered:71  property  00:00:18
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_at_done  b1  non_vacuous:71  vacuity  00:00:20
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_pulse  b1  non_vacuous:71  vacuity  00:00:20
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_busy_fall_only_after_done  b1  non_vacuous:72  vacuity  00:00:20
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_done_within_16  s6  non_vacuous:71  vacuity  00:00:20
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_write_count_at_done  s6  non_vacuous:71  vacuity  00:00:20
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_rd_hold  e16  proven  property  00:02:01
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_liveness_start_done  checking  property  00:02:50
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.p_wr_hold  e15  proven  property  00:05:49
+[Info] PROP_I_RESULT: FPV  wm_top.u_sva.c_done_alg2  b1  covered:143  property  00:07:35
+PROGRESS_UPDATE: Running: (2026-12-19 06:05:18)  14.61s (Session active)
+PROGRESS_UPDATE: Running: (2026-12-19 06:20:18)  15.75s (Session active)
+PROGRESS_UPDATE: Running: (2026-12-19 06:35:18)  16.88s (Session active)
+PROGRESS_UPDATE: Running: (2026-12-19 06:50:18)  18.13s (Session active)
+[Info] FV_TASK_TIMEOUT: FPV : 0 : Max time limit of '1H' reached. Now, running jobs to be terminated using grid command (like bkill) and workers/licenses to be released.
+[Warning] FV_MAX_TIME: Reached the specified max time limit of 'fml_max_time' with 1H.
+	Please specify a higher time limit and rerun any inconclusive properties.
+[Info] PERF_DIAGNOSTICS_ALERTS_START
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 20
+     - # proven       : 13
+     - # vacuous      : 1
+     - # inconclusive : 6
+
+   > Vacuity
+     - # found        : 21
+     - # non_vacuous  : 20
+     - # vacuous      : 1
+
+   > Cover
+     - # found        : 9
+     - # covered      : 9
+
+   > Constraint
+     - # found        : 5
+
+Solver jobs summary for verification task FPV (142 solver jobs)
+    #scheduled     :     0 
+    #running       :     0 
+    #completed     :   142 
+        #normal        :    44 
+        #timeout       :    92 
+        #memout        :     0 
+        #orc_killed    :     6 
+        #sig_killed    :     0 
+        #crash         :     0 
+        #start_fail    :     0 
+        #misc_error    :     0 
+[Info] PERF_DIAGNOSTICS_ALERTS_END
+1
+# Results
+file mkdir formal/results
+report_fv -list    > formal/results/report_${tag}.txt
+report_fv -verbose > formal/results/report_${tag}_verbose.txt
+quit
+=======================================================
+Total Time(S)  :3612.19
+CPU Time(S)    :15.54
+Peak Memory(MB):1736
+========================Formal=========================
+Engine Wall Time(S)    :3601.39
+Engine Peak Memory(MB) :4680
+=======================================================
