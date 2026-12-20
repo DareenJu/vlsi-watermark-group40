@@ -1,0 +1,61 @@
+# STATE - Stage B, group 40 (updated 20 Dec 2026, 02:40)
+
+Read this first in a new chat. Details live in the files it points to.
+
+## Deadlines
+- Stage B due **28 Dec 2026**, we submit **27 Dec**. Stage C (synthesis) due 11 Jan.
+- Submission = repo root as a tar: team.txt, stageB.pdf, rtl/, tb/, logs/test.log, cov_report/, formal/.
+
+## Split (agreed)
+- **Dareen:** SVA, formal, coverage, verification plan, coverage report.
+- **Nour:** interface, driver, monitor, SV reference model, scoreboard, tb_top, tb/tb.f, regression.
+- **Together:** planted bugs, bugs found, stageB.pdf (shared Google Doc
+  "Stage B – Verification – Group 40 (shared draft)").
+- Nour: GitHub invite **still pending** (username Noormahamid); his TB **not started**. Main risk.
+  He gets everything he needs from CLAUDE.md and docs/verification_plan.md section 3.
+
+## Done (Dareen's part)
+- `docs/verification_plan.md` - coverage plan C1-C28, checker plan K1-K22 (+K19b, K20b),
+  section 3 = what Nour's TB must do.
+- `tb/wm_sva.sv` - 22 safety properties + covers, ports only, sim + formal. Safety only in
+  formal (no fairness). Compiles in VCS.
+- `tb/wm_cov.sv` - covergroups for C1-C27, ports only, rebuilds images and block stats
+  (matches golden blocks.txt on 128/128 blocks). Compiles in VCS. Needs Nour's tb_top to run.
+- `formal/` - run_fpv.tcl (modes: full, small=WxH, mode, live fair / live K), wm_live.sv
+  (liveness task), launch.sh, status.sh, mutants/ (16 planted bugs + run_formal.sh).
+- `docs/planted_bugs.md` - simulation preview: SVA catches 11/13 protocol bugs on the old
+  Stage A tests; the 2 misses are untested illegal starts (blk_w=33, beta order).
+- `docs/stageB_report_draft.md` - draft of Dareen's report sections; **[final run]** gaps.
+
+## Formal results (final version of the checkers)
+| Run | Proven | Inconclusive | Falsified |
+|---|---|---|---|
+| One 8x8 block | 19/20 | p_no_long_quiescence (depth 215) | 0 |
+| 2x2 alg 1 | 16 | 4 | 0 |
+| 2x2 alg 2, 32x1, 1x32 (each alg) | 14 | 6 (depth 77-471) | 0 |
+| Liveness unbounded (wm_live) | - | liveness, busy_progress | 0 |
+| Bounded liveness K=2, N=550 | - | p_done_bounded, depth 550 | 0 |
+| Full size (OLD version, 19 props) | 13 | 6 (depth 54-110) | 0 |
+
+Reports are in `/project/verif/users/dareenjubran/ws/wm_fv_<run>/formal/results/report_<run>.txt`.
+(Other report files copied into those folders are old copies: ignore.)
+
+## Running now (launched 20 Dec 02:31)
+- `wm_fv_full` - full size, final version, 6 h.
+- `wm_mut_<name>` x13 - formal on each planted protocol bug, 30 min each.
+- Check: `bash formal/status.sh`; results: `bash formal/mutants/run_formal.sh summary`.
+
+## Next
+1. Read the full-size and mutant results; fill docs/planted_bugs.md and the report draft.
+2. Copy final reports into repo `formal/results/` (the deliverable) and push.
+3. Send Nour the WhatsApp with the invite link (draft is in the chat; her colloquial Arabic).
+4. When Nour's TB exists: hook wm_sva + wm_cov in tb_top, run regression with coverage
+   (`-cm line+cond+fsm+tgl+branch+assert`), urg report into cov_report/, explain every hole.
+5. Planted bugs in simulation with his TB (same mutants, `make_mutant.py`).
+6. Paste Dareen's sections into the Google Doc; export stageB.pdf; tar; submit 27 Dec.
+
+## Server notes
+- Every terminal: `verif`. Shell is tcsh (`>&`; for bash loops use `bash -c '...'`).
+- Long jobs: **qsub**, never qrsh (VPN drops). Runs need separate folders (vcst_rtdb lock).
+- Work inside the VNC (micron-x04:1) or ssh; PowerShell prompt `PS C:\...` = laptop, not micron.
+- RTL is frozen (Stage A); changes only if both agree.
