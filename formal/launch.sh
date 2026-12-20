@@ -9,6 +9,8 @@
 #                                     on its own (6 runs, 2 h each)
 #   bash formal/launch.sh addr        p_rd_addr_in_image and p_wr_addr_in_image, full size, each
 #                                     alone with all the time (2 runs, 6 h each)
+#   bash formal/launch.sh helpers     helper invariant: prove h_inv; and with h_inv assumed,
+#                                     the two address properties (2 runs, 6 h each)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -42,6 +44,8 @@ case "${1:-}" in
 	addr)  for p in p_rd_addr_in_image p_wr_addr_in_image; do
 	           submit "full_only_$p" WM_FV_TIME=6H WM_FV_ONLY=$p
 	       done ;;
-	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr"; exit 1 ;;
+	helpers) submit helpers_prove WM_FV_HELPERS=prove
+	       submit full_hlp      WM_FV_HELPERS=assume ;;
+	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers"; exit 1 ;;
 esac
 qstat

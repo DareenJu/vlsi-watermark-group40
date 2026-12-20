@@ -22,6 +22,12 @@
 #     separated), covers off, so the solver spends the whole time on them. Tag gets _only_<name>.
 #   unsetenv the variables after qsub (qsub -V copies them into the job).
 #
+#   Helper invariant for the address properties (formal/wm_helpers.sv), two steps, full size:
+#     setenv WM_FV_HELPERS prove   ... tag helpers_prove: proves only h_inv. Must be PROVEN.
+#     setenv WM_FV_HELPERS assume  ... tag full_hlp: h_inv assumed, proves only the two
+#                                      address properties (or the WM_FV_ONLY list).
+#   Or simply: bash formal/launch.sh helpers   (both at once; step 2 counts only if step 1 is proven)
+#
 # Results go to formal/results/report_<tag>.txt and report_<tag>_verbose.txt.
 
 set files "tb/wm_sva.sv formal/wm_sva_bind.sv"
@@ -56,10 +62,24 @@ if {[info exists ::env(WM_FV_LIVE)]} {
 	set tag   full
 	set limit 1H
 }
+set only ""
+if {[info exists ::env(WM_FV_HELPERS)]} {
+	set files "$files formal/wm_helpers.sv"
+	set limit 6H
+	if {$::env(WM_FV_HELPERS) eq "assume"} {
+		set tag   full_hlp
+		set extra "$extra +define+WM_HLP_ASSUME"
+		set only  "p_rd_addr_in_image p_wr_addr_in_image"
+	} else {
+		set tag   helpers_prove
+		set only  "h_inv"
+	}
+}
 if {[info exists ::env(WM_FV_TIME)]} {
 	set limit $::env(WM_FV_TIME)
 }
 if {[info exists ::env(WM_FV_ONLY)]} {
+	set only $::env(WM_FV_ONLY)
 	set tag "${tag}_only_[join $::env(WM_FV_ONLY) _]"
 }
 puts "run_fpv: tag=$tag limit=$limit files=$files defines=$extra"
@@ -86,11 +106,11 @@ sim_save_reset
 
 # Optional: only the named assertions (assumptions stay on). Stop if the commands fail, so a
 # failed filter never silently becomes an all-property run under the _only tag.
-if {[info exists ::env(WM_FV_ONLY)]} {
+if {$only ne ""} {
 	if {[catch {
 		fvdisable -usage assert {*}
 		fvdisable -usage cover  {*}
-		foreach p $::env(WM_FV_ONLY) { fvenable "*u_sva.$p" }
+		foreach p $only { fvenable "*.$p" }
 	} msg]} {
 		puts "run_fpv: ERROR selecting properties: $msg"
 		quit

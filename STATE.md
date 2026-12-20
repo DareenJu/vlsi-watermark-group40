@@ -47,6 +47,10 @@ Updated Stage B/spec/starter on Moodle are identical to ours.
 ## Next
 1. `bash formal/launch.sh addr` (20 Dec): rd/wr addr-in-image alone at full size, 6 h each;
    at depth 80 in the all-property run they did not cover even one full run (needs ~143).
+   Plan B ready: `formal/wm_helpers.sv` (exact address invariant h_inv, formal only, RTL
+   untouched). `bash formal/launch.sh helpers` = prove h_inv + assume it for the addr props.
+   h_inv checked locally in random sim (Verilator, 3M cycles, 351 runs): 0 failures; a wrong
+   invariant fails, so the check is live. Not yet run in VC Formal.
 3. Send Nour the WhatsApp with the invite link (draft is in the chat; her colloquial Arabic).
 4. When Nour's TB exists: hook wm_sva + wm_cov in tb_top, run regression with coverage
    (`-cm line+cond+fsm+tgl+branch+assert`), urg report into cov_report/, explain every hole.
