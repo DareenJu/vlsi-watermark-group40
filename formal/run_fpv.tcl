@@ -18,6 +18,8 @@
 #   Bounded liveness, grants within K cycles (4 h), e.g. K = 2:
 #     setenv WM_FV_LIVE 2    ... qsub ... -o formal/results/vcf_live_k2.log ...
 #   Any run: setenv WM_FV_TIME 6H overrides the time limit.
+#   Any run: setenv WM_FV_ONLY "p_rd_addr_in_image" proves only the named assertions (space-
+#     separated), covers off, so the solver spends the whole time on them. Tag gets _only_<name>.
 #   unsetenv the variables after qsub (qsub -V copies them into the job).
 #
 # Results go to formal/results/report_<tag>.txt and report_<tag>_verbose.txt.
@@ -57,6 +59,9 @@ if {[info exists ::env(WM_FV_LIVE)]} {
 if {[info exists ::env(WM_FV_TIME)]} {
 	set limit $::env(WM_FV_TIME)
 }
+if {[info exists ::env(WM_FV_ONLY)]} {
+	set tag "${tag}_only_[join $::env(WM_FV_ONLY) _]"
+}
 puts "run_fpv: tag=$tag limit=$limit files=$files defines=$extra"
 
 # Formal property verification mode, time limit
@@ -79,7 +84,20 @@ create_reset rst_n -sense low
 sim_run -stable
 sim_save_reset
 
-# Prove every assertion and try every cover property
+# Optional: only the named assertions (assumptions stay on). Stop if the commands fail, so a
+# failed filter never silently becomes an all-property run under the _only tag.
+if {[info exists ::env(WM_FV_ONLY)]} {
+	if {[catch {
+		fvdisable -usage assert {*}
+		fvdisable -usage cover  {*}
+		foreach p $::env(WM_FV_ONLY) { fvenable "*u_sva.$p" }
+	} msg]} {
+		puts "run_fpv: ERROR selecting properties: $msg"
+		quit
+	}
+}
+
+# Prove the enabled assertions and try the enabled cover properties
 check_fv -block
 
 # Results

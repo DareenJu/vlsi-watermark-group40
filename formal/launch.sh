@@ -7,6 +7,8 @@
 #   bash formal/launch.sh small       all properties, one 8 x 8 block (2 h)
 #   bash formal/launch.sh sizes       the size sweep: 2x2, 32x1, 1x32 blocks, each algorithm
 #                                     on its own (6 runs, 2 h each)
+#   bash formal/launch.sh addr        p_rd_addr_in_image and p_wr_addr_in_image, full size, each
+#                                     alone with all the time (2 runs, 6 h each)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -37,6 +39,9 @@ case "${1:-}" in
 	               submit "small_${sz}_m$m" WM_FV_SMALL=$sz WM_FV_MODE=$m
 	           done
 	       done ;;
-	*)     echo "usage: bash formal/launch.sh live|full|small|sizes"; exit 1 ;;
+	addr)  for p in p_rd_addr_in_image p_wr_addr_in_image; do
+	           submit "full_only_$p" WM_FV_TIME=6H WM_FV_ONLY=$p
+	       done ;;
+	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr"; exit 1 ;;
 esac
 qstat
