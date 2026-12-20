@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 20 Dec 2026, 02:40)
+# STATE - Stage B, group 40 (updated 20 Dec 2026, 12:30)
 
 Read this first in a new chat. Details live in the files it points to.
 
@@ -37,8 +37,7 @@ Read this first in a new chat. Details live in the files it points to.
 | Bounded liveness K=2, N=550 | - | p_done_bounded, depth 550 | 0 |
 | Full size (final, 20 props) | 14 | 6 (depth 80-22148) | 0 |
 
-Reports are in `/project/verif/users/dareenjubran/ws/wm_fv_<run>/formal/results/report_<run>.txt`.
-(Other report files copied into those folders are old copies: ignore.)
+Final reports are in the repo: `formal/results/` (report_*.txt, mut_*.txt). **Formal part complete.**
 
 ## Planted bugs in formal (20 Dec): 13/13 protocol bugs caught (docs/planted_bugs.md).
 Nothing running. Nour got docs/TB_TASK.md (exact TB spec for his AI).
@@ -46,7 +45,6 @@ Majd (20 Dec): add `module load VCFORMAL` after `verif`; contact by email only (
 Updated Stage B/spec/starter on Moodle are identical to ours.
 
 ## Next
-2. Copy final reports into repo `formal/results/` (the deliverable) and push.
 3. Send Nour the WhatsApp with the invite link (draft is in the chat; her colloquial Arabic).
 4. When Nour's TB exists: hook wm_sva + wm_cov in tb_top, run regression with coverage
    (`-cm line+cond+fsm+tgl+branch+assert`), urg report into cov_report/, explain every hole.
