@@ -45,5 +45,25 @@ What this shows:
 
 ## Formal (VC Formal, full size, 30 min per bug)
 
-Run with `bash formal/mutants/run_formal.sh`, then `bash formal/mutants/run_formal.sh summary`.
-Results: to be filled in.
+Run with `bash formal/mutants/run_formal.sh`, then `bash formal/mutants/run_formal.sh summary`
+(20 Dec 2026). **All 13 protocol bugs caught**, including the two the old simulation tests
+missed, because formal tries every illegal start.
+
+| Bug | Falsified properties |
+|---|---|
+| no_cfg_err | p_illegal_start_err |
+| cfg_err_when_busy | p_cfg_err_only_after_bad_start, p_start_while_busy_ignored |
+| cfg_err_2cyc | p_cfg_err_pulse |
+| accept_blk_w_33 | p_illegal_start_err, p_illegal_no_busy_no_req, p_busy_rise_only_after_start, p_rd/wr_addr_in_image, p_no_extra_write |
+| refuse_blk_h_32 | p_legal_start_busy, p_cfg_err_only_after_bad_start |
+| no_beta_check | p_illegal_start_err, p_illegal_no_busy_no_req, p_busy_rise_only_after_start, p_rd/wr_addr_in_image, p_no_extra_write, p_write_count_at_done |
+| rd_req_idle | p_no_req_when_idle, p_illegal_no_busy_no_req, p_no_req_at_done, p_rd_hold, and 5 more |
+| rd_addr_no_wait | p_rd_hold, p_no_long_quiescence |
+| wr_pop_no_wait | p_wr_hold, p_no_long_quiescence |
+| busy_low_at_done | p_busy_at_done, p_busy_fall_only_after_done, p_legal_start_busy, p_illegal_start_err |
+| no_done | p_busy_fall_only_after_done, p_done_within_16, p_start_while_busy_ignored |
+| done_after_first_write | p_write_count_at_done, p_done_within_16 |
+| factor_deadlock | p_no_long_quiescence |
+
+The 3 data bugs are not formal targets (the properties check the protocol, not pixel values);
+the scoreboard catches them in simulation.

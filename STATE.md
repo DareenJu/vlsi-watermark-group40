@@ -35,18 +35,17 @@ Read this first in a new chat. Details live in the files it points to.
 | 2x2 alg 2, 32x1, 1x32 (each alg) | 14 | 6 (depth 77-471) | 0 |
 | Liveness unbounded (wm_live) | - | liveness, busy_progress | 0 |
 | Bounded liveness K=2, N=550 | - | p_done_bounded, depth 550 | 0 |
-| Full size (OLD version, 19 props) | 13 | 6 (depth 54-110) | 0 |
+| Full size (final, 20 props) | 14 | 6 (depth 80-22148) | 0 |
 
 Reports are in `/project/verif/users/dareenjubran/ws/wm_fv_<run>/formal/results/report_<run>.txt`.
 (Other report files copied into those folders are old copies: ignore.)
 
-## Running now (launched 20 Dec 02:31)
-- `wm_fv_full` - full size, final version, 6 h.
-- `wm_mut_<name>` x13 - formal on each planted protocol bug, 30 min each.
-- Check: `bash formal/status.sh`; results: `bash formal/mutants/run_formal.sh summary`.
+## Planted bugs in formal (20 Dec): 13/13 protocol bugs caught (docs/planted_bugs.md).
+Nothing running. Nour got docs/TB_TASK.md (exact TB spec for his AI).
+Majd (20 Dec): add `module load VCFORMAL` after `verif`; contact by email only (majdf@tauex.tau.ac.il).
+Updated Stage B/spec/starter on Moodle are identical to ours.
 
 ## Next
-1. Read the full-size and mutant results; fill docs/planted_bugs.md and the report draft.
 2. Copy final reports into repo `formal/results/` (the deliverable) and push.
 3. Send Nour the WhatsApp with the invite link (draft is in the chat; her colloquial Arabic).
 4. When Nour's TB exists: hook wm_sva + wm_cov in tb_top, run regression with coverage

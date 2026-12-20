@@ -94,7 +94,7 @@ formal; the result of each run is below.
 
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
-| Safety | all legal sizes | 20 | **[final run]** | | |
+| Safety | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
 | Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
 | Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
 | Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
@@ -131,4 +131,5 @@ is a check of internal progress, not a proof of liveness on its own.
 
 ## 4. Planted bugs
 
-[from docs/planted_bugs.md: the table, plus the formal results when they are in]
+[from docs/planted_bugs.md] Formal: 13/13 protocol bugs caught. Simulation (old Stage A tests
++ SVA): 11/13; the 2 misses are untested illegal starts, now in the test plan (C12, value 33).
