@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 20 Dec 2026, 12:30)
+# STATE - Stage B, group 40 (updated 22 Dec 2026, 16:30)
 
 Read this first in a new chat. Details live in the files it points to.
 
@@ -11,7 +11,8 @@ Read this first in a new chat. Details live in the files it points to.
 - **Nour:** interface, driver, monitor, SV reference model, scoreboard, tb_top, tb/tb.f, regression.
 - **Together:** planted bugs, bugs found, stageB.pdf (shared Google Doc
   "Stage B – Verification – Group 40 (shared draft)").
-- Nour: GitHub invite **still pending** (username Noormahamid); his TB **not started**. Main risk.
+- Nour: GitHub invite **still pending** (username Noormahamid); his TB **not started**, no reply
+  (22 Dec). Main risk. Backup TB being built by Dareen in `tb/fallback/` (started 22 Dec).
   He gets everything he needs from CLAUDE.md and docs/verification_plan.md section 3.
 
 ## Done (Dareen's part)
@@ -45,8 +46,9 @@ Majd (20 Dec): add `module load VCFORMAL` after `verif`; contact by email only (
 Updated Stage B/spec/starter on Moodle are identical to ours.
 
 ## Next
-1. `bash formal/launch.sh addr` (20 Dec): rd/wr addr-in-image alone at full size, 6 h each;
-   at depth 80 in the all-property run they did not cover even one full run (needs ~143).
+1. Address properties alone, full size, 6 h (done 20 Dec): rd inconclusive depth 174 (covers a
+   full 1x1 run, >= 143), wr inconclusive depth 126 (< 143). Reports in formal/results/.
+   Helper runs launched 22 Dec 16:25 (jobs fv_helpers_prove, fv_full_hlp, 6 h each).
    Plan B ready: `formal/wm_helpers.sv` (exact address invariant h_inv, formal only, RTL
    untouched). `bash formal/launch.sh helpers` = prove h_inv + assume it for the addr props.
    h_inv checked locally in random sim (Verilator, 3M cycles, 351 runs): 0 failures; a wrong
