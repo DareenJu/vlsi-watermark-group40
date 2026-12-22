@@ -23,10 +23,15 @@ ws="$(dirname "$repo")"
 submit() {   # submit <tag> <env assignments...>
 	local tag="$1"; shift
 	local dir="$ws/wm_fv_$tag"
+	# Never start a run twice: a second launch would delete the folder of the running job.
+	if qstat -j "fv_$tag" >/dev/null 2>&1; then
+		echo "  fv_$tag is already queued or running: not started again (qdel it first to restart)"
+		return
+	fi
 	rm -rf "$dir"
 	cp -r "$repo" "$dir"
 	rm -rf "$dir/vcst_rtdb" "$dir"/formal/results/report_* "$dir"/formal/results/vcf_*.log
-	(cd "$dir" && env "$@" qsub -V -cwd -q normal -b y -j y \
+	(cd "$dir" && env "$@" qsub -N "fv_$tag" -V -cwd -q normal -b y -j y \
 		-o "formal/results/vcf_$tag.log" vcf -f formal/run_fpv.tcl)
 	echo "  results: $dir/formal/results/report_$tag.txt"
 }
