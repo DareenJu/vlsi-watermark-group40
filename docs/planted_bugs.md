@@ -67,3 +67,31 @@ missed, because formal tries every illegal start.
 
 The 3 data bugs are not formal targets (the properties check the protocol, not pixel values);
 the scoreboard catches them in simulation.
+
+## Simulation with the class-based testbench (tb/fallback, 22 Dec, Verilator 5.054)
+
+Each bug in a copy of the RTL, full regression (`+TEST=all +SEED=1`), stop after 30 errors.
+Correct RTL: 11/11 tests PASS, 0 errors. **16 of 16 bugs caught.**
+
+| Bug | Result | Scoreboard msgs | SVA msgs |
+|---|---|---|---|
+| no_cfg_err | CAUGHT | 15 | 15 |
+| cfg_err_when_busy | CAUGHT | 10 | 20 |
+| cfg_err_2cyc | CAUGHT | 15 | 15 |
+| accept_blk_w_33 | CAUGHT | 7 | 23 |
+| refuse_blk_h_32 | CAUGHT | 13 | 12 |
+| no_beta_check | CAUGHT | 7 | 23 |
+| rd_req_idle | CAUGHT | 18 | 11 |
+| rd_addr_no_wait | CAUGHT | 21 | 9 |
+| wr_pop_no_wait | CAUGHT | 23 | 7 |
+| busy_low_at_done | CAUGHT | 0 | 30 |
+| no_done | CAUGHT | 7 | 23 |
+| done_after_first_write | CAUGHT | 29 | 1 |
+| factor_deadlock | CAUGHT | 0 | 30 |
+| edge_sum | CAUGHT | 30 | 0 |
+| edge_ge | CAUGHT | 30 | 0 |
+| alpha_i_not_latched | CAUGHT | 30 | 0 |
+
+The 3 data bugs (edge_sum, edge_ge, alpha_i_not_latched) keep the protocol correct, so only the
+scoreboard against the SV reference model catches them. cfg_err_when_busy was missed until the
+driver also sent *illegal* starts while busy (fixed 22 Dec). To be repeated with VCS on micron.

@@ -433,9 +433,14 @@ package wm_tb_pkg;
 					pending  = null;
 				end else if (spam_start && vif.cb.busy && !vif.cb.done && !start_q) begin
 					// busy now and no done: the next cycle is busy too, so this start is ignored
+					// half legal (must not restart the run), half illegal (must not raise cfg_err)
 					wm_cfg c = new();
-					c.set($urandom, $urandom_range(32, 1), $urandom_range(32, 1), $urandom, 0, 255,
-					      0, 255, $urandom);
+					if ($urandom_range(1))
+						c.set($urandom, $urandom_range(32, 1), $urandom_range(32, 1), $urandom, 0, 255,
+						      0, 255, $urandom);
+					else
+						c.set($urandom, ($urandom_range(1) ? 0 : $urandom_range(63, 33)),
+						      $urandom_range(32, 1), $urandom, 200, 100, 0, 255, $urandom);
 					drive_cfg(c);
 					vif.cb.start <= 1'b1;
 					start_q = 1;

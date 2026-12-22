@@ -12,7 +12,9 @@ Read this first in a new chat. Details live in the files it points to.
 - **Together:** planted bugs, bugs found, stageB.pdf (shared Google Doc
   "Stage B – Verification – Group 40 (shared draft)").
 - Nour: GitHub invite **still pending** (username Noormahamid); his TB **not started**, no reply
-  (22 Dec). Main risk. Backup TB being built by Dareen in `tb/fallback/` (started 22 Dec).
+  (22 Dec). Main risk. **Backup TB done: `tb/fallback/`** (class-based, ref model bit-identical to
+  the golden on the starter images; Verilator: 11/11 tests PASS, 16/16 planted bugs caught).
+  Run on micron: `bash tb/fallback/run.sh` -> logs/test.log, cov_report/ (VCS not yet tried).
   He gets everything he needs from CLAUDE.md and docs/verification_plan.md section 3.
 
 ## Done (Dareen's part)
