@@ -85,6 +85,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
+| 0 | Rerun `bash tb/run.sh` and `bash formal/mutants/run_sim.sh` after the testbench fixes of 23 Dec 14:30 (assertion failures now fail a test), then update the numbers in the report | Dareen |
 | 1 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 2 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
 | 3 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |

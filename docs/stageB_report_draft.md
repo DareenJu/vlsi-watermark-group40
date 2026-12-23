@@ -270,6 +270,7 @@ spec's tolerance).
 - Each write is inside the image, inside a run, and to a pixel that was not written before.
 - Each written pixel is within 2 of the reference model.
 - At `done` every pixel has been written, at most 16 cycles after the last write.
+- A failed assertion also fails the test.
 - A watchdog, scaled to the image size and the grant pattern, fails a run that never ends.
 
 ### 5.4 Tests
@@ -381,6 +382,8 @@ have reported a fault of these kinds.
 | 4 | `reset_sweep` used a checkerboard to force a division, but its mean is almost 0.5, so sigma = 8160/8192 = 0.996 is below E ≈ 1 and nothing is divided. A reset during a division happened only by luck | the FSM transition from the division state to idle was not covered | a flat black block: sigma = 1 > E = 0.779 always divides |
 | 5 | Some corner cases of the factor unit and of the image size were covered only when the random data happened to hit them | they were covered in one regression and open in the next | the directed test `exact_cases` |
 | 6 | An arithmetic error in the divider or in one entry of the e^-q table could pass, because most blocks that use the division are black, where alpha_k has no effect | automatic mutation: single operators and constants of the RTL changed at random | the test `level_sweep` |
+| 7 | The PASS line of a test counted scoreboard errors but not failed assertions: a design with a fault that only an assertion sees could print PASS | external review; confirmed with a design that broke only the write hold rule (9,340 assertion errors and PASS) | assertion failures are counted and fail the test |
+| 8 | Random refused configurations never had an illegal image size, only the directed ones did | external review | separate size distribution for refused configurations |
 
-Problems 2 to 6 have the same lesson: all tests passed while they existed. Only the planted bugs, the mutations and
+Problems 2 to 8 have the same lesson: all tests passed while they existed. Only the planted bugs, the mutations, a review and
 the coverage report showed that a situation was not being tested.
