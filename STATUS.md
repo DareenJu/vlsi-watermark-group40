@@ -99,6 +99,6 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 - [ ] Everything else
 
 ## Rules until Stage B is submitted
-- Do not change `rtl/`, `tb/` or `formal/` without asking Dareen: any change there means a new
+- Agree with each other before changing `rtl/`, `tb/` or `formal/`: any change there means a new
   regression and new coverage numbers.
 - `git pull` before you start, `git push` when you stop.
