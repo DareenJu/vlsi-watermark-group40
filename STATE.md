@@ -39,6 +39,8 @@ Read this first in a new chat. Details live in the files it points to.
 | Liveness unbounded (wm_live) | - | liveness, busy_progress | 0 |
 | Bounded liveness K=2, N=550 | - | p_done_bounded, depth 550 | 0 |
 | Full size (final, 20 props) | 14 | 6 (depth 80-22148) | 0 |
+| Addr props + helper lemma h_inv (22 Dec) | h_inv + rd + wr proven | 0 | 0 |
+| => Full size overall | **16/20** | 4 | 0 |
 
 Final reports are in the repo: `formal/results/` (report_*.txt, mut_*.txt). **Formal part complete.**
 
@@ -48,17 +50,11 @@ Majd (20 Dec): add `module load VCFORMAL` after `verif`; contact by email only (
 Updated Stage B/spec/starter on Moodle are identical to ours.
 
 ## Next
-1. Address properties alone, full size, 6 h (done 20 Dec): rd inconclusive depth 174 (covers a
-   full 1x1 run, >= 143), wr inconclusive depth 126 (< 143). Reports in formal/results/.
-   Helper runs launched 22 Dec 16:25 (jobs fv_helpers_prove, fv_full_hlp, 6 h each).
-   Plan B ready: `formal/wm_helpers.sv` (exact address invariant h_inv, formal only, RTL
-   untouched). `bash formal/launch.sh helpers` = prove h_inv + assume it for the addr props.
-   h_inv checked locally in random sim (Verilator, 3M cycles, 351 runs): 0 failures; a wrong
-   invariant fails, so the check is live. Not yet run in VC Formal.
-3. Send Nour the WhatsApp with the invite link (draft is in the chat; her colloquial Arabic).
-4. When Nour's TB exists: hook wm_sva + wm_cov in tb_top, run regression with coverage
-   (`-cm line+cond+fsm+tgl+branch+assert`), urg report into cov_report/, explain every hole.
-5. Planted bugs in simulation with his TB (same mutants, `make_mutant.py`).
+1. DONE 22 Dec: address properties proven at full size with lemma h_inv (formal/wm_helpers.sv).
+   Copy reports wm_fv_helpers_prove, wm_fv_full_hlp into formal/results/ (not yet in repo).
+2. VCS regression of the backup TB: `bash tb/fallback/run.sh` (job tb_reg, submitted 23 Dec 02:52)
+   -> logs/test.log, cov_report/. Then: explain every coverage hole; planted bugs with VCS.
+3. Nour: no TB, no reply. Decide: promote tb/fallback to tb/ (submission needs tb/tb.f, top tb_top).
 6. Paste Dareen's sections into the Google Doc; export stageB.pdf; tar; submit 27 Dec.
 
 ## Server notes

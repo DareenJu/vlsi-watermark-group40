@@ -95,6 +95,7 @@ formal; the result of each run is below.
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
 | Safety | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
+| Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
 | Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
 | Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
 | Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
@@ -105,9 +106,23 @@ No property was falsified in any run.
 
 **Proof convergence.** The properties that depend on address progression, on counting the
 writes, or on the end of a run did not converge at full size within the time given. A
-maximum-size image has 65,536 pixels, so a run is far longer than the depth the tool reaches,
-and the ports-only rule rules out the internal invariants that usually help induction. On one
-block they are proven. The size sweep reaches deeper on larger images (the address counters at
+maximum-size image has 65,536 pixels, so a run is far longer than the depth the tool reaches.
+On one block they are proven.
+
+**Address properties proven at full size with a helper lemma.** Run alone, the two address
+properties reached depth 174 (read) and 126 (write) without a violation, which is shorter than
+some complete runs. We therefore proved them with a lemma (proof decomposition). The lemma
+`h_inv` (`formal/wm_helpers.sv`, formal only, RTL unchanged) states the exact invariant of the
+two address generators: every cycle, `addr = (by·8 + py)·W + bx·8 + px`, the block base is
+`by·8·W + bx·8`, the block counters stay inside the image, and the checker's latched pixel count
+equals the DUT's latched size. Step 1 proved `h_inv` for every depth (proven, not bounded).
+Step 2 assumed `h_inv` and proved `p_rd_addr_in_image` and `p_wr_addr_in_image` for every depth
+(both proven, non-vacuous). Step 2 is sound because step 1 is a full proof. The lemma looks at
+internal signals, so it is kept apart from the ports-only checker `wm_sva`, which remains the
+portable check of the protocol. Before the formal run, `h_inv` was also checked in a random
+simulation (3 million cycles, 351 runs): no failure, and a deliberately wrong version of it
+failed at once, so the check is live. With this, 16 of the 20 properties are proven at full
+size and 4 remain inconclusive, with no violation. The size sweep reaches deeper on larger images (the address counters at
 maximum width and height with 32×1 and 1×32 blocks) without violations, but does not prove them.
 In simulation, the same properties were checked on the 50 Stage A tests, which include the
 maximum sizes 256×256, 256×8 and 8×256, both algorithms, and tests with grant stalls; no
