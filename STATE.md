@@ -39,6 +39,9 @@ ones of report section 6 are left.
   combinational loops, no multiple drivers (Yosys); fixed-point arithmetic vs exact rule: alg 1 all
   16.8M inputs, alg 2 300M random pixels, never more than 1 off. Automatic mutation found a testbench gap
   (divider, e^-q table), closed by test 14 `level_sweep`.
+- Golden model (23 Dec, `docs/evidence/golden_check.py <wm_golden.py> 1 2 3`): wm_ref identical on 1,101 images /
+  1,772,608 pixels, chip at most 1 off; tb/img hex files identical to the starter PNGs; ports identical
+  to the starter wm_top; team card of group 40 = our variant 7 and defaults.
 - All remaining holes are unreachable; each one is explained with its bound in the report draft,
   section 6 (bounds checked exhaustively in C and with temporary monitors in simulation).
 

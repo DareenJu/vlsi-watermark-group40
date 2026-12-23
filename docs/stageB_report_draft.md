@@ -257,8 +257,10 @@ probability, or random with bursts of 64-200 cycles without a grant.
 Python and no file of expected results. Algorithm 1 is computed per pixel. Algorithm 2 computes S, D
 and G for each 8x8 block, then mu, sigma, E = e^-q, R, and from them alpha_k and beta_k, with the
 rules of our variant 7: g = max(gh, gv), an edge block takes (alpha_min, beta_max), and
-q = (mu - 0.5)^2. Before we used it as the judge, we compared it with the course's golden model on
-three starter images in both modes: all 147,456 pixels were identical.
+q = (mu - 0.5)^2. We compared it with the course's golden
+model (`wm_golden.py`, group 40) on every completed run of the full regression, with three seeds: 1,101 images
+and 1,772,608 pixels, both algorithms, all identical. On the same images the chip is never more than 1 away from
+the golden model (`docs/evidence/golden_check.py`, `golden_results.txt`; Verilator).
 
 The design itself works in fixed point, so it may differ from the exact result by up to 2 (the
 spec's tolerance).

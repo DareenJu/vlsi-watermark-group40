@@ -1,0 +1,25 @@
+seed 1: regression TOTAL: 14 tests, 14 passed, 0 failed -> PASS
+  runs whose image memory was already reloaded when done was handled: 5
+  algorithm 1: 190 runs, 311680 pixels
+    golden - wm_ref : diff 0: 311680
+    golden - chip   : diff 0: 310636, diff 1: 1044
+  algorithm 2: 177 runs, 273216 pixels
+    golden - wm_ref : diff 0: 273216
+    golden - chip   : diff 0: 272782, diff 1: 434
+seed 2: regression TOTAL: 14 tests, 14 passed, 0 failed -> PASS
+  runs whose image memory was already reloaded when done was handled: 5
+  algorithm 1: 192 runs, 295808 pixels
+    golden - wm_ref : diff 0: 295808
+    golden - chip   : diff 0: 294916, diff 1: 892
+  algorithm 2: 175 runs, 326592 pixels
+    golden - wm_ref : diff 0: 326592
+    golden - chip   : diff 0: 326170, diff 1: 422
+seed 3: regression TOTAL: 14 tests, 14 passed, 0 failed -> PASS
+  runs whose image memory was already reloaded when done was handled: 5
+  algorithm 1: 188 runs, 273088 pixels
+    golden - wm_ref : diff 0: 273088
+    golden - chip   : diff 0: 272391, diff 1: 697
+  algorithm 2: 179 runs, 292224 pixels
+    golden - wm_ref : diff 0: 292224
+    golden - chip   : diff 0: 291633, diff 1: 591
+RESULT: wm_ref identical to the golden model; chip within +-2
