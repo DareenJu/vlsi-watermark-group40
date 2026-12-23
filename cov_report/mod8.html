@@ -160,21 +160,21 @@ Line Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <col span="4" width="82">
 <tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
 <tr class="s10"><td class="lf">TOTAL</td><td></td><td>10</td><td>10</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">ALWAYS</td><td>67</td><td>10</td><td>10</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>75</td><td>10</td><td>10</td><td>100.00</td></tr>
 </table>
 <pre class="code"><br clear=all>
-66                      	always_ff @(posedge clk or negedge rst_n) begin
-67         1/1          		if (!rst_n) begin
-68         1/1          			npix_q   &lt;= '0;
-69         1/1          			mode_q   &lt;= 1'b0;
-70         1/1          			wr_cnt_q &lt;= '0;
-71         1/1          		end else if (start_ok) begin
-72         1/1          			npix_q   &lt;= 17'(blk_w) * 17'(blk_h) * 17'd64;
-73         1/1          			mode_q   &lt;= mode;
-74         1/1          			wr_cnt_q &lt;= '0;
-75         1/1          		end else if (wr_req &amp;&amp; wr_gnt) begin
-76         1/1          			wr_cnt_q &lt;= wr_cnt_q + 17'd1;
-77                      		end
+74                      	always_ff @(posedge clk or negedge rst_n) begin
+75         1/1          		if (!rst_n) begin
+76         1/1          			npix_q   &lt;= '0;
+77         1/1          			mode_q   &lt;= 1'b0;
+78         1/1          			wr_cnt_q &lt;= '0;
+79         1/1          		end else if (start_ok) begin
+80         1/1          			npix_q   &lt;= 17'(blk_w) * 17'(blk_h) * 17'd64;
+81         1/1          			mode_q   &lt;= mode;
+82         1/1          			wr_cnt_q &lt;= '0;
+83         1/1          		end else if (wr_req &amp;&amp; wr_gnt) begin
+84         1/1          			wr_cnt_q &lt;= wr_cnt_q + 17'd1;
+85                      		end
                         MISSING_ELSE
 </pre>
 <hr>
@@ -190,7 +190,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       49
+<pre class="code"> LINE       57
  EXPRESSION ((blk_w &gt;= 6'b1) &amp;&amp; (blk_w &lt;= 6'd32) &amp;&amp; (blk_h &gt;= 6'b1) &amp;&amp; (blk_h &lt;= 6'd32) &amp;&amp; (alpha_min &lt;= alpha_max) &amp;&amp; (beta_min &lt;= beta_max))
              -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
 </pre>
@@ -206,7 +206,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       55
+<pre class="code"> LINE       63
  EXPRESSION (start &amp;&amp; ((!busy)) &amp;&amp; cfg_legal)
              --1--    ----2----    ----3----
 </pre>
@@ -219,7 +219,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       56
+<pre class="code"> LINE       64
  EXPRESSION (start &amp;&amp; ((!busy)) &amp;&amp; ((!cfg_legal)))
              --1--    ----2----    -------3------
 </pre>
@@ -232,7 +232,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       75
+<pre class="code"> LINE       83
  EXPRESSION (wr_req &amp;&amp; wr_gnt)
              ---1--    ---2--
 </pre>
@@ -244,7 +244,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       82
+<pre class="code"> LINE       90
  EXPRESSION (wr_req &amp;&amp; wr_gnt &amp;&amp; ((wr_cnt_q + 17'b1) == npix_q))
              ---1--    ---2--    ---------------3--------------
 </pre>
@@ -257,7 +257,7 @@ Cond Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       82
+<pre class="code"> LINE       90
  SUB-EXPRESSION ((wr_cnt_q + 17'b1) == npix_q)
                 ---------------1--------------
 </pre>
@@ -550,29 +550,29 @@ Branch Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>IF</td>
-<td class="rt">67</td>
+<td class="rt">75</td>
 <td class="rt">4</td>
 <td class="rt">4</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <pre class="code"><br clear=all>
-67         		if (!rst_n) begin
+75         		if (!rst_n) begin
            		<font color = "green">-1-</font>  
-68         			npix_q   <= '0;
+76         			npix_q   <= '0;
            <font color = "green">			==></font>
-69         			mode_q   <= 1'b0;
-70         			wr_cnt_q <= '0;
-71         		end else if (start_ok) begin
+77         			mode_q   <= 1'b0;
+78         			wr_cnt_q <= '0;
+79         		end else if (start_ok) begin
            		         <font color = "green">-2-</font>  
-72         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+80         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
            <font color = "green">			==></font>
-73         			mode_q   <= mode;
-74         			wr_cnt_q <= '0;
-75         		end else if (wr_req && wr_gnt) begin
+81         			mode_q   <= mode;
+82         			wr_cnt_q <= '0;
+83         		end else if (wr_req && wr_gnt) begin
            		         <font color = "green">-3-</font>  
-76         			wr_cnt_q <= wr_cnt_q + 17'd1;
+84         			wr_cnt_q <= wr_cnt_q + 17'd1;
            <font color = "green">			==></font>
-77         		end
+85         		end
            		MISSING_ELSE
            <font color = "green">		==></font>
 </pre>
@@ -647,155 +647,155 @@ Assert Coverage for Module : <a href="mod8.html" >wm_sva</a><br clear=all>
 <td class="alfsrt">Name</td><td>Attempts</td><td>Real Successes</td><td>Failures</td><td>Incomplete</td></tr><tr>
 <td class="wht cl"><a name="550295664"></a>
 p_busy_at_done</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">361</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">365</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="797378930"></a>
 p_busy_fall_only_after_done</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">361</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">365</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="460131300"></a>
 p_busy_rise_only_after_start</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">739</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1882133391"></a>
 p_cfg_err_only_after_bad_start</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="12977956"></a>
 p_cfg_err_pulse</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1144787036"></a>
 p_done_pulse</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">361</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">365</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="2114095996"></a>
 p_done_within_16</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">364</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">368</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1383826137"></a>
 p_illegal_no_busy_no_req</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="2126914985"></a>
 p_illegal_start_err</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="955686468"></a>
 p_legal_start_busy</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">739</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="757382086"></a>
 p_no_extra_write</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">648687</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">580736</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1279042760"></a>
 p_no_long_quiescence</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">43216</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">42079</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1304496585"></a>
 p_no_req_at_done</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">364</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">368</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="195767330"></a>
 p_no_req_when_idle</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">14004</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">14548</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="580743851"></a>
 p_no_x_outputs</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">1707977</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">2118872</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1766458870"></a>
 p_rd_addr_in_image</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">1335639</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">1839926</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1281964956"></a>
 p_rd_hold</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">374651</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">980212</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1713555923"></a>
 p_reset_outputs_zero</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">1294</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="711420319"></a>
 p_start_while_busy_ignored</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">1637</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">2562</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="2136541645"></a>
 p_wr_addr_in_image</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">1016358</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">852093</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="911882181"></a>
 p_wr_hold</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">367670</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">271357</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1842354250"></a>
 p_write_count_at_done</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">364</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">368</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr></table><br clear=all>
@@ -809,56 +809,56 @@ p_write_count_at_done</td>
 <td class="alfsrt">Name</td><td>Attempts</td><td>Matches</td><td>Incomplete</td></tr><tr>
 <td class="wht cl"><a name="1987305008"></a>
 c_bad_then_good</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="567120253"></a>
 c_done_alg1</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">193</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">195</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1564192606"></a>
 c_done_alg2</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">171</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">173</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1828171012"></a>
 c_illegal_start</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">41</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="778054873"></a>
 c_legal_start</td>
-<td class="s9 cl rt">1709271</td>
+<td class="s9 cl rt">2120166</td>
 <td class="s9 cl rt">742</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="423939448"></a>
 c_rd_stall</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">374654</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">980216</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1629695708"></a>
 c_start_at_done</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">4</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">3</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1882322503"></a>
 c_start_while_busy</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">1637</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">2562</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="794022223"></a>
 c_wr_stall</td>
-<td class="s9 cl rt">1709271</td>
-<td class="s9 cl rt">367671</td>
+<td class="s9 cl rt">2120166</td>
+<td class="s9 cl rt">271357</td>
 <td class="wht cl rt">0</td>
 </tr></table><br clear=all>
 </div>

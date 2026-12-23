@@ -2126,20 +2126,20 @@ Line Coverage for Module : wm_sva
 
              Line No.   Total   Covered  Percent
 TOTAL                       10       10   100.00
-ALWAYS             67       10       10   100.00
+ALWAYS             75       10       10   100.00
 
-66                      	always_ff @(posedge clk or negedge rst_n) begin
-67         1/1          		if (!rst_n) begin
-68         1/1          			npix_q   <= '0;
-69         1/1          			mode_q   <= 1'b0;
-70         1/1          			wr_cnt_q <= '0;
-71         1/1          		end else if (start_ok) begin
-72         1/1          			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
-73         1/1          			mode_q   <= mode;
-74         1/1          			wr_cnt_q <= '0;
-75         1/1          		end else if (wr_req && wr_gnt) begin
-76         1/1          			wr_cnt_q <= wr_cnt_q + 17'd1;
-77                      		end
+74                      	always_ff @(posedge clk or negedge rst_n) begin
+75         1/1          		if (!rst_n) begin
+76         1/1          			npix_q   <= '0;
+77         1/1          			mode_q   <= 1'b0;
+78         1/1          			wr_cnt_q <= '0;
+79         1/1          		end else if (start_ok) begin
+80         1/1          			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+81         1/1          			mode_q   <= mode;
+82         1/1          			wr_cnt_q <= '0;
+83         1/1          		end else if (wr_req && wr_gnt) begin
+84         1/1          			wr_cnt_q <= wr_cnt_q + 17'd1;
+85                      		end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
@@ -2151,7 +2151,7 @@ Logical            24       24   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       75
+ LINE       83
  EXPRESSION (wr_req && wr_gnt)
              ---1--    ---2--
 
@@ -2160,7 +2160,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       49
+ LINE       57
  EXPRESSION ((blk_w >= 6'b1) && (blk_w <= 6'd32) && (blk_h >= 6'b1) && (blk_h <= 6'd32) && (alpha_min <= alpha_max) && (beta_min <= beta_max))
              -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
 
@@ -2173,7 +2173,7 @@ Event               0        0
  1   1   1   1   1   0  Covered
  1   1   1   1   1   1  Covered
 
- LINE       55
+ LINE       63
  EXPRESSION (start && ((!busy)) && cfg_legal)
              --1--    ----2----    ----3----
 
@@ -2183,7 +2183,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       56
+ LINE       64
  EXPRESSION (start && ((!busy)) && ((!cfg_legal)))
              --1--    ----2----    -------3------
 
@@ -2193,7 +2193,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       82
+ LINE       90
  EXPRESSION (wr_req && wr_gnt && ((wr_cnt_q + 17'b1) == npix_q))
              ---1--    ---2--    ---------------3--------------
 
@@ -2203,7 +2203,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       82
+ LINE       90
  SUB-EXPRESSION ((wr_cnt_q + 17'b1) == npix_q)
                 ---------------1--------------
 
@@ -2275,26 +2275,26 @@ last_wr        Yes    Yes         Yes
 Branch Coverage for Module : wm_sva
          Line No. Total Covered Percent 
 Branches          4     4       100.00  
-IF       67       4     4       100.00  
+IF       75       4     4       100.00  
 
 
-67         		if (!rst_n) begin
+75         		if (!rst_n) begin
            		-1-  
-68         			npix_q   <= '0;
+76         			npix_q   <= '0;
            			==>
-69         			mode_q   <= 1'b0;
-70         			wr_cnt_q <= '0;
-71         		end else if (start_ok) begin
+77         			mode_q   <= 1'b0;
+78         			wr_cnt_q <= '0;
+79         		end else if (start_ok) begin
            		         -2-  
-72         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+80         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
            			==>
-73         			mode_q   <= mode;
-74         			wr_cnt_q <= '0;
-75         		end else if (wr_req && wr_gnt) begin
+81         			mode_q   <= mode;
+82         			wr_cnt_q <= '0;
+83         		end else if (wr_req && wr_gnt) begin
            		         -3-  
-76         			wr_cnt_q <= wr_cnt_q + 17'd1;
+84         			wr_cnt_q <= wr_cnt_q + 17'd1;
            			==>
-77         		end
+85         		end
            		MISSING_ELSE
            		==>
 
@@ -2322,28 +2322,28 @@ Total            31    31        100.00  31                100.00
 Assertion Details
 
 Name                           Attempts Real Successes Failures Incomplete 
-p_busy_at_done                 1709271  361            0        0          
-p_busy_fall_only_after_done    1709271  361            0        0          
-p_busy_rise_only_after_start   1709271  739            0        0          
-p_cfg_err_only_after_bad_start 1709271  41             0        0          
-p_cfg_err_pulse                1709271  41             0        0          
-p_done_pulse                   1709271  361            0        0          
-p_done_within_16               1709271  364            0        0          
-p_illegal_no_busy_no_req       1709271  41             0        0          
-p_illegal_start_err            1709271  41             0        0          
-p_legal_start_busy             1709271  739            0        0          
-p_no_extra_write               1709271  648687         0        0          
-p_no_long_quiescence           1709271  43216          0        0          
-p_no_req_at_done               1709271  364            0        0          
-p_no_req_when_idle             1709271  14004          0        0          
-p_no_x_outputs                 1709271  1707977        0        0          
-p_rd_addr_in_image             1709271  1335639        0        0          
-p_rd_hold                      1709271  374651         0        0          
-p_reset_outputs_zero           1709271  1294           0        0          
-p_start_while_busy_ignored     1709271  1637           0        0          
-p_wr_addr_in_image             1709271  1016358        0        0          
-p_wr_hold                      1709271  367670         0        0          
-p_write_count_at_done          1709271  364            0        0          
+p_busy_at_done                 2120166  365            0        0          
+p_busy_fall_only_after_done    2120166  365            0        0          
+p_busy_rise_only_after_start   2120166  739            0        0          
+p_cfg_err_only_after_bad_start 2120166  41             0        0          
+p_cfg_err_pulse                2120166  41             0        0          
+p_done_pulse                   2120166  365            0        0          
+p_done_within_16               2120166  368            0        0          
+p_illegal_no_busy_no_req       2120166  41             0        0          
+p_illegal_start_err            2120166  41             0        0          
+p_legal_start_busy             2120166  739            0        0          
+p_no_extra_write               2120166  580736         0        0          
+p_no_long_quiescence           2120166  42079          0        0          
+p_no_req_at_done               2120166  368            0        0          
+p_no_req_when_idle             2120166  14548          0        0          
+p_no_x_outputs                 2120166  2118872        0        0          
+p_rd_addr_in_image             2120166  1839926        0        0          
+p_rd_hold                      2120166  980212         0        0          
+p_reset_outputs_zero           2120166  1294           0        0          
+p_start_while_busy_ignored     2120166  2562           0        0          
+p_wr_addr_in_image             2120166  852093         0        0          
+p_wr_hold                      2120166  271357         0        0          
+p_write_count_at_done          2120166  368            0        0          
 
 
 -------------------------------------------------------------------------------
@@ -2351,15 +2351,15 @@ p_write_count_at_done          1709271  364            0        0
 Cover Directives for Properties: Details
 
 Name               Attempts Matches Incomplete 
-c_bad_then_good    1709271  41      0          
-c_done_alg1        1709271  193     0          
-c_done_alg2        1709271  171     0          
-c_illegal_start    1709271  41      0          
-c_legal_start      1709271  742     0          
-c_rd_stall         1709271  374654  0          
-c_start_at_done    1709271  4       0          
-c_start_while_busy 1709271  1637    0          
-c_wr_stall         1709271  367671  0          
+c_bad_then_good    2120166  41      0          
+c_done_alg1        2120166  195     0          
+c_done_alg2        2120166  173     0          
+c_illegal_start    2120166  41      0          
+c_legal_start      2120166  742     0          
+c_rd_stall         2120166  980216  0          
+c_start_at_done    2120166  3       0          
+c_start_while_busy 2120166  2562    0          
+c_wr_stall         2120166  271357  0          
 
 
 -------------------------------------------------------------------------------

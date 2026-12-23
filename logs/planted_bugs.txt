@@ -1,4 +1,4 @@
-Planted bugs in simulation: +TEST=all +SEED=1, 23 Dec 2026 03:40
+Planted bugs in simulation: +TEST=all +SEED=1, 23 Dec 2026 16:01
 Messages are counted in the first 3000 output lines of each run.
 DESIGN                   RESULT      SB_MSGS SVA_MSGS  FIRST ASSERTIONS THAT FIRED
 correct_rtl              passed            0        0  
@@ -6,12 +6,12 @@ no_cfg_err               CAUGHT           41       41  p_illegal_start_err
 cfg_err_when_busy        CAUGHT           50      719  p_cfg_err_only_after_bad_start p_start_while_busy_ignored 
 cfg_err_2cyc             CAUGHT           41       41  p_cfg_err_pulse 
 accept_blk_w_33          CAUGHT           50      720  p_busy_rise_only_after_start p_illegal_no_busy_no_req p_rd_addr_in_image p_illegal_start_err 
-refuse_blk_h_32          CAUGHT           14       14  p_legal_start_busy p_cfg_err_only_after_bad_start 
+refuse_blk_h_32          CAUGHT           12       12  p_legal_start_busy p_cfg_err_only_after_bad_start 
 no_beta_check            CAUGHT           50      720  p_busy_rise_only_after_start p_illegal_no_busy_no_req p_rd_addr_in_image p_illegal_start_err 
-rd_req_idle              CAUGHT           60      715  p_reset_outputs_zero p_rd_addr_in_image p_no_req_when_idle p_rd_hold 
+rd_req_idle              CAUGHT           54      719  p_reset_outputs_zero p_rd_addr_in_image p_no_req_when_idle p_rd_hold 
 rd_addr_no_wait          CAUGHT           50      722  p_rd_hold 
 wr_pop_no_wait           CAUGHT           29      732  p_wr_hold p_no_long_quiescence 
-busy_low_at_done         CAUGHT            9      708  p_busy_at_done p_busy_fall_only_after_done p_legal_start_busy p_start_while_busy_ignored 
+busy_low_at_done         CAUGHT            9      736  p_busy_at_done p_busy_fall_only_after_done p_illegal_start_err p_legal_start_busy 
 no_done                  CAUGHT           60      713  p_busy_fall_only_after_done p_done_within_16 p_no_long_quiescence p_start_while_busy_ignored 
 done_after_first_write   CAUGHT           50      722  p_write_count_at_done p_no_long_quiescence 
 factor_deadlock          CAUGHT            0      747  p_no_long_quiescence 
