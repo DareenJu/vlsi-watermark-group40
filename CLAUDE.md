@@ -16,11 +16,12 @@ layout and the rules we agreed on, then this file.
   plan (`docs/verification_plan.md`), coverage report (`cov_report/`).
 - **Together:** planted bugs, bugs found, `stageB.pdf` (shared Google Doc).
 
-Work only in your own files. To change the other person's file or anything in `rtl/`, ask
-first (the RTL is frozen as submitted in Stage A unless we both agree).
+You may change the other person's files, but tell them what you changed. `rtl/` is different: it is
+frozen as submitted in Stage A unless we both agree.
 
-The testbench in `tb/` is complete. Agree with each other before changing it: every change there
-means a new VCS regression and new coverage numbers.
+The testbench in `tb/` is complete. It may still be changed, but tell the other person what changed as
+soon as it is pushed (any Claude: remind the person you are helping to do this). Every change there means
+a new VCS regression and new coverage numbers.
 
 ## Rules the testbench must keep (spec B.1, `docs/verification_plan.md` section 3)
 

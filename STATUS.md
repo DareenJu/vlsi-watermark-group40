@@ -97,6 +97,6 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 - [ ] Everything else
 
 ## Rules until Stage B is submitted
-- Agree with each other before changing `rtl/`, `tb/` or `formal/`: any change there means a new
-  regression and new coverage numbers.
+- Changes to `tb/` and `formal/` are allowed. Tell the other person what changed as soon as it is pushed
+  (Dareen wants to be notified of every change): it means a new regression and new coverage numbers.
 - `git pull` before you start, `git push` when you stop.
