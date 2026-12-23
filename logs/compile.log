@@ -1,8 +1,8 @@
 Command: vcs -full64 -sverilog -timescale=1ns/1ps -assert svaext +incdir+. -f rtl/rtl.f \
--f tb/fallback/tb.f -top tb_top -cm line+cond+fsm+tgl+branch+assert -cm_hier tb/fallback/cm_hier.cfg \
+-f tb/tb.f -top tb_top -cm line+cond+fsm+tgl+branch+assert -cm_hier tb/cm_hier.cfg \
 -cm_dir simv.vdb -o simv -l logs/compile.log
                          Chronologic VCS (TM)
-        Version X-2025.06-1_Full64 -- Wed Dec 23 03:05:40 2026
+        Version X-2025.06-1_Full64 -- Wed Dec 23 03:38:41 2026
 
                     Copyright (c) 1991 - 2025 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -42,31 +42,35 @@ Parsing design file 'rtl/wm_pixel_datapath.sv'
 Parsing included file 'rtl/wm_defs.svh'.
 Back to file 'rtl/wm_pixel_datapath.sv'.
 Parsing design file 'rtl/wm_result_buffer.sv'
-Parsing design file 'tb/fallback/wm_if.sv'
-Parsing design file 'tb/fallback/wm_tb_pkg.sv'
+Parsing design file 'tb/wm_if.sv'
+Parsing design file 'tb/wm_tb_pkg.sv'
 Parsing design file 'tb/wm_sva.sv'
 Parsing design file 'tb/wm_cov.sv'
-Parsing design file 'tb/fallback/tb_top.sv'
+Parsing design file 'tb/tb_top.sv'
 Top Level Modules:
        tb_top
 TimeScale is 1 ns / 1 ps
 VCS Coverage Metrics Release X-2025.06-1_Full64 Copyright (c) 1991-2025 by Synopsys Inc.
 Starting vcs inline pass...
 7 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling module wm_top
+recompiling module wm_if
 recompiling package wm_tb_pkg
+recompiling module wm_sva
+recompiling module wm_cov
 recompiling module tb_top
-Both modules done.
-	However, due to incremental compilation, only 2 modules need to be compiled. 
+All of 7 modules done
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/tools/synopsys/vcs/X-2025.06-1/linux64/lib -L/tools/synopsys/vcs/X-2025.06-1/linux64/lib \
--Wl,-rpath-link=./  /usr/lib64/libnuma.so.1     _1428435_archive_1.so _prev_archive_1.so \
-_cuarc0.so   SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
-rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs      -lvcsnew -ldistsimclient \
--lsimprofile -lreader_common /tools/synopsys/vcs/X-2025.06-1/linux64/lib/libBA.a \
--luclinative /tools/synopsys/vcs/X-2025.06-1/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
--lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /tools/synopsys/vcs/X-2025.06-1/linux64/lib/vcs_save_restore_new.o \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _1431972_archive_1.so \
+SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs      -lvcsnew -ldistsimclient -lsimprofile \
+-lreader_common /tools/synopsys/vcs/X-2025.06-1/linux64/lib/libBA.a -luclinative \
+/tools/synopsys/vcs/X-2025.06-1/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli \
+-Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /tools/synopsys/vcs/X-2025.06-1/linux64/lib/vcs_save_restore_new.o \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
-CPU time: 1.476 seconds to compile + .642 seconds to elab + .873 seconds to link
+CPU time: 1.625 seconds to compile + .636 seconds to elab + .744 seconds to link

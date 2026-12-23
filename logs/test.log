@@ -1,7 +1,7 @@
 Command: /project/verif/users/dareenjubran/ws/vlsi-watermark-group40/./simv +TEST=all +SEED=1 -cm line+cond+fsm+tgl+branch+assert -cm_dir simv.vdb -cm_name all_s1 -l logs/test.log
 Chronologic VCS simulator copyright 1991-2025
 Contains Synopsys proprietary information.
-Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Dec 23 03:05 2026
+Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Dec 23 03:38 2026
 tb_top: TEST=all SEED=1
 ---- TEST default_cfg ----
 TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
@@ -10,55 +10,55 @@ TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |d
 ---- TEST random ----
 TEST random            PASS  (runs 40, refused 0, pixel checks 16576, largest |diff| 1, errors 0)
 ---- TEST sizes ----
-TEST sizes             PASS  (runs 12, refused 0, pixel checks 155264, largest |diff| 1, errors 0)
+TEST sizes             PASS  (runs 14, refused 0, pixel checks 220800, largest |diff| 1, errors 0)
 ---- TEST illegal ----
-TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 1, errors 0)
+TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 0, errors 0)
 ---- TEST start_while_busy ----
 TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |diff| 1, errors 0)
 ---- TEST back_to_back ----
 TEST back_to_back      PASS  (runs 7, refused 0, pixel checks 1152, largest |diff| 1, errors 0)
 ---- TEST reset_mid_run ----
-TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 3034, largest |diff| 1, errors 0)
+TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 2797, largest |diff| 1, errors 0)
 ---- TEST reset_sweep ----
-TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 21783, largest |diff| 1, errors 0)
+TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 20930, largest |diff| 1, errors 0)
 ---- TEST corners ----
 TEST corners           PASS  (runs 24, refused 0, pixel checks 7168, largest |diff| 1, errors 0)
 ---- TEST stalls ----
 TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
 ---- TEST random_big ----
-TEST random_big        PASS  (runs 6, refused 0, pixel checks 58176, largest |diff| 1, errors 0)
+TEST random_big        PASS  (runs 6, refused 0, pixel checks 110912, largest |diff| 1, errors 0)
 ==================================================================
 TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
 TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |diff| 1, errors 0)
 TEST random            PASS  (runs 40, refused 0, pixel checks 16576, largest |diff| 1, errors 0)
-TEST sizes             PASS  (runs 12, refused 0, pixel checks 155264, largest |diff| 1, errors 0)
-TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 1, errors 0)
+TEST sizes             PASS  (runs 14, refused 0, pixel checks 220800, largest |diff| 1, errors 0)
+TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 0, errors 0)
 TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |diff| 1, errors 0)
 TEST back_to_back      PASS  (runs 7, refused 0, pixel checks 1152, largest |diff| 1, errors 0)
-TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 3034, largest |diff| 1, errors 0)
-TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 21783, largest |diff| 1, errors 0)
+TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 2797, largest |diff| 1, errors 0)
+TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 20930, largest |diff| 1, errors 0)
 TEST corners           PASS  (runs 24, refused 0, pixel checks 7168, largest |diff| 1, errors 0)
 TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
-TEST random_big        PASS  (runs 6, refused 0, pixel checks 58176, largest |diff| 1, errors 0)
+TEST random_big        PASS  (runs 6, refused 0, pixel checks 110912, largest |diff| 1, errors 0)
 TOTAL: 12 tests, 12 passed, 0 failed -> PASS
 ==================================================================
-[SB] all: 730 runs, 41 refused starts, 424817 pixel checks, largest |diff| 1, 0 errors
-$finish called from file "tb/fallback/tb_top.sv", line 72.
-$finish at simulation time          16244015000
-"tb/wm_sva.sv", 279: tb_top.u_sva.c_legal_start, 1624402 attempts, 730 match
-"tb/wm_sva.sv", 280: tb_top.u_sva.c_illegal_start, 1624402 attempts, 41 match
-"tb/wm_sva.sv", 281: tb_top.u_sva.c_start_while_busy, 1624402 attempts, 1742 match
-"tb/wm_sva.sv", 282: tb_top.u_sva.c_start_at_done, 1624402 attempts, 4 match
-"tb/wm_sva.sv", 285: tb_top.u_sva.c_rd_stall, 1624402 attempts, 461356 match
-"tb/wm_sva.sv", 286: tb_top.u_sva.c_wr_stall, 1624402 attempts, 514029 match
-"tb/wm_sva.sv", 287: tb_top.u_sva.c_done_alg1, 1624402 attempts, 184 match
-"tb/wm_sva.sv", 288: tb_top.u_sva.c_done_alg2, 1624402 attempts, 182 match
-"tb/wm_sva.sv", 283: tb_top.u_sva.c_bad_then_good, 1624402 attempts, 41 match
+[SB] all: 732 runs, 41 refused starts, 541999 pixel checks, largest |diff| 1, 0 errors
+$finish called from file "tb/tb_top.sv", line 72.
+$finish at simulation time          15416005000
+"tb/wm_sva.sv", 279: tb_top.u_sva.c_legal_start, 1541601 attempts, 732 match
+"tb/wm_sva.sv", 280: tb_top.u_sva.c_illegal_start, 1541601 attempts, 41 match
+"tb/wm_sva.sv", 281: tb_top.u_sva.c_start_while_busy, 1541601 attempts, 1637 match
+"tb/wm_sva.sv", 282: tb_top.u_sva.c_start_at_done, 1541601 attempts, 4 match
+"tb/wm_sva.sv", 285: tb_top.u_sva.c_rd_stall, 1541601 attempts, 374654 match
+"tb/wm_sva.sv", 286: tb_top.u_sva.c_wr_stall, 1541601 attempts, 367671 match
+"tb/wm_sva.sv", 287: tb_top.u_sva.c_done_alg1, 1541601 attempts, 189 match
+"tb/wm_sva.sv", 288: tb_top.u_sva.c_done_alg2, 1541601 attempts, 165 match
+"tb/wm_sva.sv", 283: tb_top.u_sva.c_bad_then_good, 1541601 attempts, 41 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 16244015000 ps
-CPU Time:     17.390 seconds;       Data structure size:   0.1Mb
-Wed Dec 23 03:06:02 2026
+Time: 15416005000 ps
+CPU Time:     16.810 seconds;       Data structure size:   0.1Mb
+Wed Dec 23 03:39:01 2026

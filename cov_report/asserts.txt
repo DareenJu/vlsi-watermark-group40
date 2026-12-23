@@ -38,28 +38,28 @@ Detail Report for Assertions
 
 Assertions Success:
                  ASSERTIONS                 CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-tb_top.u_sva.p_busy_at_done                        0        0  1624402            363        0          0
-tb_top.u_sva.p_busy_fall_only_after_done           0        0  1624402            363        0          0
-tb_top.u_sva.p_busy_rise_only_after_start          0        0  1624402            727        0          0
-tb_top.u_sva.p_cfg_err_only_after_bad_start        0        0  1624402             41        0          0
-tb_top.u_sva.p_cfg_err_pulse                       0        0  1624402             41        0          0
-tb_top.u_sva.p_done_pulse                          0        0  1624402            363        0          0
-tb_top.u_sva.p_done_within_16                      0        0  1624402            366        0          0
-tb_top.u_sva.p_illegal_no_busy_no_req              0        0  1624402             41        0          0
-tb_top.u_sva.p_illegal_start_err                   0        0  1624402             41        0          0
-tb_top.u_sva.p_legal_start_busy                    0        0  1624402            727        0          0
-tb_top.u_sva.p_no_extra_write                      0        0  1624402         424817        0          0
-tb_top.u_sva.p_no_long_quiescence                  0        0  1624402          32287        0          0
-tb_top.u_sva.p_no_req_at_done                      0        0  1624402            366        0          0
-tb_top.u_sva.p_no_req_when_idle                    0        0  1624402          14573        0          0
-tb_top.u_sva.p_no_x_outputs                        0        0  1624402        1623118        0          0
-tb_top.u_sva.p_rd_addr_in_image                    0        0  1624402        1128635        0          0
-tb_top.u_sva.p_rd_hold                             0        0  1624402         461354        0          0
-tb_top.u_sva.p_reset_outputs_zero                  0        0  1624402           1284        0          0
-tb_top.u_sva.p_start_while_busy_ignored            0        0  1624402           1742        0          0
-tb_top.u_sva.p_wr_addr_in_image                    0        0  1624402         938846        0          0
-tb_top.u_sva.p_wr_hold                             0        0  1624402         514028        0          0
-tb_top.u_sva.p_write_count_at_done                 0        0  1624402            366        0          0
+tb_top.u_sva.p_busy_at_done                        0        0  1541601            351        0          0
+tb_top.u_sva.p_busy_fall_only_after_done           0        0  1541601            351        0          0
+tb_top.u_sva.p_busy_rise_only_after_start          0        0  1541601            729        0          0
+tb_top.u_sva.p_cfg_err_only_after_bad_start        0        0  1541601             41        0          0
+tb_top.u_sva.p_cfg_err_pulse                       0        0  1541601             41        0          0
+tb_top.u_sva.p_done_pulse                          0        0  1541601            351        0          0
+tb_top.u_sva.p_done_within_16                      0        0  1541601            354        0          0
+tb_top.u_sva.p_illegal_no_busy_no_req              0        0  1541601             41        0          0
+tb_top.u_sva.p_illegal_start_err                   0        0  1541601             41        0          0
+tb_top.u_sva.p_legal_start_busy                    0        0  1541601            729        0          0
+tb_top.u_sva.p_no_extra_write                      0        0  1541601         541999        0          0
+tb_top.u_sva.p_no_long_quiescence                  0        0  1541601          35527        0          0
+tb_top.u_sva.p_no_req_at_done                      0        0  1541601            354        0          0
+tb_top.u_sva.p_no_req_when_idle                    0        0  1541601          13950        0          0
+tb_top.u_sva.p_no_x_outputs                        0        0  1541601        1540317        0          0
+tb_top.u_sva.p_rd_addr_in_image                    0        0  1541601        1179607        0          0
+tb_top.u_sva.p_rd_hold                             0        0  1541601         374651        0          0
+tb_top.u_sva.p_reset_outputs_zero                  0        0  1541601           1284        0          0
+tb_top.u_sva.p_start_while_busy_ignored            0        0  1541601           1637        0          0
+tb_top.u_sva.p_wr_addr_in_image                    0        0  1541601         909670        0          0
+tb_top.u_sva.p_wr_hold                             0        0  1541601         367670        0          0
+tb_top.u_sva.p_write_count_at_done                 0        0  1541601            354        0          0
 
 -------------------------------------------------------------------------------
 
@@ -67,14 +67,14 @@ Detail Report for Cover Properties
 
 Cover Properties Matches:
         COVER PROPERTIES        CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-tb_top.u_sva.c_bad_then_good           0        0  1624402      41          0
-tb_top.u_sva.c_done_alg1               0        0  1624402     184          0
-tb_top.u_sva.c_done_alg2               0        0  1624402     182          0
-tb_top.u_sva.c_illegal_start           0        0  1624402      41          0
-tb_top.u_sva.c_legal_start             0        0  1624402     730          0
-tb_top.u_sva.c_rd_stall                0        0  1624402  461356          0
-tb_top.u_sva.c_start_at_done           0        0  1624402       4          0
-tb_top.u_sva.c_start_while_busy        0        0  1624402    1742          0
-tb_top.u_sva.c_wr_stall                0        0  1624402  514029          0
+tb_top.u_sva.c_bad_then_good           0        0  1541601      41          0
+tb_top.u_sva.c_done_alg1               0        0  1541601     189          0
+tb_top.u_sva.c_done_alg2               0        0  1541601     165          0
+tb_top.u_sva.c_illegal_start           0        0  1541601      41          0
+tb_top.u_sva.c_legal_start             0        0  1541601     732          0
+tb_top.u_sva.c_rd_stall                0        0  1541601  374654          0
+tb_top.u_sva.c_start_at_done           0        0  1541601       4          0
+tb_top.u_sva.c_start_while_busy        0        0  1541601    1637          0
+tb_top.u_sva.c_wr_stall                0        0  1541601  367671          0
 
 

@@ -1,4 +1,186 @@
 ===============================================================================
+Module : wm_exp
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_exp.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                      
+ 96.35 100.00 --      89.04 --     100.00 --     tb_top.dut.u_factor.u_exp 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_exp
+
+             Line No.   Total   Covered  Percent
+TOTAL                       18       18   100.00
+ROUTINE            15       18       18   100.00
+
+14                      	);
+15         1/1          		case (idx)
+16         1/1          			5'd0:    exp_table = 13'd4096;
+17         1/1          			5'd1:    exp_table = 13'd4032;
+18         1/1          			5'd2:    exp_table = 13'd3970;
+19         1/1          			5'd3:    exp_table = 13'd3908;
+20         1/1          			5'd4:    exp_table = 13'd3848;
+21         1/1          			5'd5:    exp_table = 13'd3788;
+22         1/1          			5'd6:    exp_table = 13'd3729;
+23         1/1          			5'd7:    exp_table = 13'd3672;
+24         1/1          			5'd8:    exp_table = 13'd3615;
+25         1/1          			5'd9:    exp_table = 13'd3559;
+26         1/1          			5'd10:   exp_table = 13'd3503;
+27         1/1          			5'd11:   exp_table = 13'd3449;
+28         1/1          			5'd12:   exp_table = 13'd3396;
+29         1/1          			5'd13:   exp_table = 13'd3343;
+30         1/1          			5'd14:   exp_table = 13'd3291;
+31         1/1          			5'd15:   exp_table = 13'd3240;
+32         1/1          			default: exp_table = 13'd3190;   // idx 16: q = 0.25
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_exp
+                Total Covered Percent 
+Totals          5     3       60.00   
+Total Bits      146   130     89.04   
+Total Bits 0->1 73    65      89.04   
+Total Bits 1->0 73    65      89.04   
+
+                            
+Ports          2  2  100.00 
+Port Bits      52 52 100.00 
+Port Bits 0->1 26 26 100.00 
+Port Bits 1->0 26 26 100.00 
+
+                              
+Signals          3  1  33.33  
+Signal Bits      94 78 82.98  
+Signal Bits 0->1 47 39 82.98  
+Signal Bits 1->0 47 39 82.98  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+q[12:0]         Yes    Yes         Yes         INPUT     
+exp_value[12:0] Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                Toggle Toggle 1->0 Toggle 0->1 
+base[12:0]      Yes    Yes         Yes         
+corr_full[19:0] Yes    Yes         Yes         
+corr_full[20]   No     No          No          
+corr[5:0]       Yes    Yes         Yes         
+corr[12:6]      No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_exp
+         Line No. Total Covered Percent 
+Branches          17    17      100.00  
+CASE     15       17    17      100.00  
+
+
+15         		case (idx)
+           		-1-  
+16         			5'd0:    exp_table = 13'd4096;
+           			==>
+17         			5'd1:    exp_table = 13'd4032;
+           			==>
+18         			5'd2:    exp_table = 13'd3970;
+           			==>
+19         			5'd3:    exp_table = 13'd3908;
+           			==>
+20         			5'd4:    exp_table = 13'd3848;
+           			==>
+21         			5'd5:    exp_table = 13'd3788;
+           			==>
+22         			5'd6:    exp_table = 13'd3729;
+           			==>
+23         			5'd7:    exp_table = 13'd3672;
+           			==>
+24         			5'd8:    exp_table = 13'd3615;
+           			==>
+25         			5'd9:    exp_table = 13'd3559;
+           			==>
+26         			5'd10:   exp_table = 13'd3503;
+           			==>
+27         			5'd11:   exp_table = 13'd3449;
+           			==>
+28         			5'd12:   exp_table = 13'd3396;
+           			==>
+29         			5'd13:   exp_table = 13'd3343;
+           			==>
+30         			5'd14:   exp_table = 13'd3291;
+           			==>
+31         			5'd15:   exp_table = 13'd3240;
+           			==>
+32         			default: exp_table = 13'd3190;   // idx 16: q = 0.25
+           			==>
+
+Branches:
+
+-1-     Status  
+5'b0    Covered 
+5'b1    Covered 
+5'd2    Covered 
+5'd3    Covered 
+5'd4    Covered 
+5'd5    Covered 
+5'd6    Covered 
+5'd7    Covered 
+5'd8    Covered 
+5'd9    Covered 
+5'd10   Covered 
+5'd11   Covered 
+5'd12   Covered 
+5'd13   Covered 
+5'd14   Covered 
+5'd15   Covered 
+default Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_factor.u_exp
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 96.35 100.00 --      89.04 --     100.00 --     wm_exp 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     u_factor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : wm_divider
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
@@ -208,188 +390,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 97.96 100.00 100.00  98.15  91.67 100.00 --     u_factor 
-
-
-Subtrees :
-
-
-no children
-----------------
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : wm_exp
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.26 100.00 --      91.78 --     100.00 --     
-
-Source File(s) : 
-
-/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_exp.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                      
- 97.26 100.00 --      91.78 --     100.00 --     tb_top.dut.u_factor.u_exp 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : wm_exp
-
-             Line No.   Total   Covered  Percent
-TOTAL                       18       18   100.00
-ROUTINE            15       18       18   100.00
-
-14                      	);
-15         1/1          		case (idx)
-16         1/1          			5'd0:    exp_table = 13'd4096;
-17         1/1          			5'd1:    exp_table = 13'd4032;
-18         1/1          			5'd2:    exp_table = 13'd3970;
-19         1/1          			5'd3:    exp_table = 13'd3908;
-20         1/1          			5'd4:    exp_table = 13'd3848;
-21         1/1          			5'd5:    exp_table = 13'd3788;
-22         1/1          			5'd6:    exp_table = 13'd3729;
-23         1/1          			5'd7:    exp_table = 13'd3672;
-24         1/1          			5'd8:    exp_table = 13'd3615;
-25         1/1          			5'd9:    exp_table = 13'd3559;
-26         1/1          			5'd10:   exp_table = 13'd3503;
-27         1/1          			5'd11:   exp_table = 13'd3449;
-28         1/1          			5'd12:   exp_table = 13'd3396;
-29         1/1          			5'd13:   exp_table = 13'd3343;
-30         1/1          			5'd14:   exp_table = 13'd3291;
-31         1/1          			5'd15:   exp_table = 13'd3240;
-32         1/1          			default: exp_table = 13'd3190;   // idx 16: q = 0.25
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : wm_exp
-                Total Covered Percent 
-Totals          5     4       80.00   
-Total Bits      146   134     91.78   
-Total Bits 0->1 73    67      91.78   
-Total Bits 1->0 73    67      91.78   
-
-                            
-Ports          2  2  100.00 
-Port Bits      52 52 100.00 
-Port Bits 0->1 26 26 100.00 
-Port Bits 1->0 26 26 100.00 
-
-                              
-Signals          3  2  66.67  
-Signal Bits      94 82 87.23  
-Signal Bits 0->1 47 41 87.23  
-Signal Bits 1->0 47 41 87.23  
-
-Port Details
-                Toggle Toggle 1->0 Toggle 0->1 Direction 
-q[12:0]         Yes    Yes         Yes         INPUT     
-exp_value[12:0] Yes    Yes         Yes         OUTPUT    
-
-Signal Details
-                Toggle Toggle 1->0 Toggle 0->1 
-base[12:0]      Yes    Yes         Yes         
-corr_full[20:0] Yes    Yes         Yes         
-corr[6:0]       Yes    Yes         Yes         
-corr[12:7]      No     No          No          
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : wm_exp
-         Line No. Total Covered Percent 
-Branches          17    17      100.00  
-CASE     15       17    17      100.00  
-
-
-15         		case (idx)
-           		-1-  
-16         			5'd0:    exp_table = 13'd4096;
-           			==>
-17         			5'd1:    exp_table = 13'd4032;
-           			==>
-18         			5'd2:    exp_table = 13'd3970;
-           			==>
-19         			5'd3:    exp_table = 13'd3908;
-           			==>
-20         			5'd4:    exp_table = 13'd3848;
-           			==>
-21         			5'd5:    exp_table = 13'd3788;
-           			==>
-22         			5'd6:    exp_table = 13'd3729;
-           			==>
-23         			5'd7:    exp_table = 13'd3672;
-           			==>
-24         			5'd8:    exp_table = 13'd3615;
-           			==>
-25         			5'd9:    exp_table = 13'd3559;
-           			==>
-26         			5'd10:   exp_table = 13'd3503;
-           			==>
-27         			5'd11:   exp_table = 13'd3449;
-           			==>
-28         			5'd12:   exp_table = 13'd3396;
-           			==>
-29         			5'd13:   exp_table = 13'd3343;
-           			==>
-30         			5'd14:   exp_table = 13'd3291;
-           			==>
-31         			5'd15:   exp_table = 13'd3240;
-           			==>
-32         			default: exp_table = 13'd3190;   // idx 16: q = 0.25
-           			==>
-
-Branches:
-
--1-     Status  
-5'b0    Covered 
-5'b1    Covered 
-5'd2    Covered 
-5'd3    Covered 
-5'd4    Covered 
-5'd5    Covered 
-5'd6    Covered 
-5'd7    Covered 
-5'd8    Covered 
-5'd9    Covered 
-5'd10   Covered 
-5'd11   Covered 
-5'd12   Covered 
-5'd13   Covered 
-5'd14   Covered 
-5'd15   Covered 
-default Covered 
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.u_factor.u_exp
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.26 100.00 --      91.78 --     100.00 --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.26 100.00 --      91.78 --     100.00 --     
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
- 97.26 100.00 --      91.78 --     100.00 --     wm_exp 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 97.96 100.00 100.00  98.15  91.67 100.00 --     u_factor 
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     u_factor 
 
 
 Subtrees :
@@ -1782,7 +1783,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : wm_factor
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.96 100.00 100.00  98.15  91.67 100.00 --     
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     
 
 Source File(s) : 
 
@@ -1791,7 +1792,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
- 97.96 100.00 100.00  98.15  91.67 100.00 --     tb_top.dut.u_factor 
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     tb_top.dut.u_factor 
 
 
 
@@ -1936,8 +1937,8 @@ ALWAYS            184       22       22   100.00
 Cond Coverage for Module : wm_factor
 
                Total   Covered  Percent
-Conditions         13       13   100.00
-Logical            13       13   100.00
+Conditions         13       12    92.31
+Logical            13       12    92.31
 Non-Logical         0        0
 Event               0        0
 
@@ -1972,7 +1973,7 @@ Event               0        0
 
 -1- -2- -3- Status
  0   1   1  Covered
- 1   0   1  Covered
+ 1   0   1  Not Covered
  1   1   0  Covered
  1   1   1  Covered
 
@@ -2055,7 +2056,7 @@ FSM Coverage for Module : wm_factor
 Summary for FSM :: state_q
             Total Covered Percent                         
 States      7     7       100.00  (Not included in score) 
-Transitions 12    11      91.67                           
+Transitions 12    12      100.00                          
 Sequences   0     0                                       
 
 State, Transition and Sequence Details for FSM :: state_q
@@ -2069,19 +2070,19 @@ FIdle    144      Covered
 FProduct 161      Covered 
 FSquare  157      Covered 
 
-transitions     Line No. Covered     
-FAlpha->FIdle   144      Covered     
-FBeta->FAlpha   168      Covered     
-FBeta->FIdle    144      Covered     
-FDivide->FAlpha 173      Covered     
-FDivide->FIdle  144      Not Covered 
-FExp->FIdle     144      Covered     
-FExp->FProduct  161      Covered     
-FIdle->FSquare  157      Covered     
-FProduct->FBeta 162      Covered     
-FProduct->FIdle 144      Covered     
-FSquare->FExp   160      Covered     
-FSquare->FIdle  144      Covered     
+transitions     Line No. Covered 
+FAlpha->FIdle   144      Covered 
+FBeta->FAlpha   168      Covered 
+FBeta->FIdle    144      Covered 
+FDivide->FAlpha 173      Covered 
+FDivide->FIdle  144      Covered 
+FExp->FIdle     144      Covered 
+FExp->FProduct  161      Covered 
+FIdle->FSquare  157      Covered 
+FProduct->FBeta 162      Covered 
+FProduct->FIdle 144      Covered 
+FSquare->FExp   160      Covered 
+FSquare->FIdle  144      Covered 
 
 
 -------------------------------------------------------------------------------
@@ -2321,19 +2322,19 @@ Module Instance : tb_top.dut.u_factor
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.96 100.00 100.00  98.15  91.67 100.00 --     
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.23 100.00 100.00  94.50  91.67 100.00 --     
+ 97.64 100.00  94.12  94.11 100.00 100.00 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 97.96 100.00 100.00  98.15  91.67 100.00 --     wm_factor 
+ 98.09 100.00  92.31  98.15 100.00 100.00 --     wm_factor 
 
 
 Parent : 
@@ -2346,7 +2347,7 @@ Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
  96.40 100.00 100.00  85.59 --     100.00 --     u_divider 
- 97.26 100.00 --      91.78 --     100.00 --     u_exp     
+ 96.35 100.00 --      89.04 --     100.00 --     u_exp     
 
 
 
@@ -2839,9 +2840,9 @@ cfg_legal      Yes    Yes         Yes
 start_ok       Yes    Yes         Yes         
 start_bad      Yes    Yes         Yes         
 npix_q[5:0]    No     No          No          
-npix_q[14:6]   Yes    Yes         Yes         
-npix_q[15]     No     No          No          
-npix_q[16]     Yes    Yes         Yes         
+npix_q[12:6]   Yes    Yes         Yes         
+npix_q[13]     No     No          No          
+npix_q[16:14]  Yes    Yes         Yes         
 mode_q         Yes    Yes         Yes         
 wr_cnt_q[16:0] Yes    Yes         Yes         
 last_wr        Yes    Yes         Yes         
@@ -2898,28 +2899,28 @@ Total            31    31        100.00  31                100.00
 Assertion Details
 
 Name                           Attempts Real Successes Failures Incomplete 
-p_busy_at_done                 1624402  363            0        0          
-p_busy_fall_only_after_done    1624402  363            0        0          
-p_busy_rise_only_after_start   1624402  727            0        0          
-p_cfg_err_only_after_bad_start 1624402  41             0        0          
-p_cfg_err_pulse                1624402  41             0        0          
-p_done_pulse                   1624402  363            0        0          
-p_done_within_16               1624402  366            0        0          
-p_illegal_no_busy_no_req       1624402  41             0        0          
-p_illegal_start_err            1624402  41             0        0          
-p_legal_start_busy             1624402  727            0        0          
-p_no_extra_write               1624402  424817         0        0          
-p_no_long_quiescence           1624402  32287          0        0          
-p_no_req_at_done               1624402  366            0        0          
-p_no_req_when_idle             1624402  14573          0        0          
-p_no_x_outputs                 1624402  1623118        0        0          
-p_rd_addr_in_image             1624402  1128635        0        0          
-p_rd_hold                      1624402  461354         0        0          
-p_reset_outputs_zero           1624402  1284           0        0          
-p_start_while_busy_ignored     1624402  1742           0        0          
-p_wr_addr_in_image             1624402  938846         0        0          
-p_wr_hold                      1624402  514028         0        0          
-p_write_count_at_done          1624402  366            0        0          
+p_busy_at_done                 1541601  351            0        0          
+p_busy_fall_only_after_done    1541601  351            0        0          
+p_busy_rise_only_after_start   1541601  729            0        0          
+p_cfg_err_only_after_bad_start 1541601  41             0        0          
+p_cfg_err_pulse                1541601  41             0        0          
+p_done_pulse                   1541601  351            0        0          
+p_done_within_16               1541601  354            0        0          
+p_illegal_no_busy_no_req       1541601  41             0        0          
+p_illegal_start_err            1541601  41             0        0          
+p_legal_start_busy             1541601  729            0        0          
+p_no_extra_write               1541601  541999         0        0          
+p_no_long_quiescence           1541601  35527          0        0          
+p_no_req_at_done               1541601  354            0        0          
+p_no_req_when_idle             1541601  13950          0        0          
+p_no_x_outputs                 1541601  1540317        0        0          
+p_rd_addr_in_image             1541601  1179607        0        0          
+p_rd_hold                      1541601  374651         0        0          
+p_reset_outputs_zero           1541601  1284           0        0          
+p_start_while_busy_ignored     1541601  1637           0        0          
+p_wr_addr_in_image             1541601  909670         0        0          
+p_wr_hold                      1541601  367670         0        0          
+p_write_count_at_done          1541601  354            0        0          
 
 
 -------------------------------------------------------------------------------
@@ -2927,15 +2928,15 @@ p_write_count_at_done          1624402  366            0        0
 Cover Directives for Properties: Details
 
 Name               Attempts Matches Incomplete 
-c_bad_then_good    1624402  41      0          
-c_done_alg1        1624402  184     0          
-c_done_alg2        1624402  182     0          
-c_illegal_start    1624402  41      0          
-c_legal_start      1624402  730     0          
-c_rd_stall         1624402  461356  0          
-c_start_at_done    1624402  4       0          
-c_start_while_busy 1624402  1742    0          
-c_wr_stall         1624402  514029  0          
+c_bad_then_good    1541601  41      0          
+c_done_alg1        1541601  189     0          
+c_done_alg2        1541601  165     0          
+c_illegal_start    1541601  41      0          
+c_legal_start      1541601  732     0          
+c_rd_stall         1541601  374654  0          
+c_start_at_done    1541601  4       0          
+c_start_while_busy 1541601  1637    0          
+c_wr_stall         1541601  367671  0          
 
 
 -------------------------------------------------------------------------------
@@ -4029,7 +4030,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.99 100.00  98.17  95.35  96.43 100.00 --     
+ 98.56 100.00  97.56  95.23 100.00 100.00 --     
 
 
 Module : 
@@ -4050,7 +4051,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 100.00 --     --     100.00 --     --     --     u_alg1_f         
 100.00 100.00 100.00 100.00 --     100.00 --     u_cfg_regs       
 100.00 100.00 100.00 100.00 100.00 100.00 --     u_controller     
- 97.23 100.00 100.00  94.50  91.67 100.00 --     u_factor         
+ 97.64 100.00  94.12  94.11 100.00 100.00 --     u_factor         
  97.72 100.00 100.00  90.88 --     100.00 --     u_pixel_datapath 
  97.79 100.00 100.00  91.18 --     100.00 --     u_rd_addr_gen    
  97.92 100.00  91.67 100.00 --     100.00 --     u_result_buffer  
@@ -4144,7 +4145,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/fallback/tb_top.sv
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/tb_top.sv
 
 Module self-instances :
 
@@ -4167,7 +4168,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.37 100.00  98.40  95.39  96.43 100.00 100.00 
+ 98.86 100.00  97.87  95.28 100.00 100.00 100.00 
 
 
 Module : 
@@ -4185,7 +4186,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
- 97.99 100.00  98.17  95.35  96.43 100.00 --     dut   
+ 98.56 100.00  97.56  95.23 100.00 100.00 --     dut   
  99.16 100.00 100.00  95.81 --     100.00 100.00 u_sva 
 
 

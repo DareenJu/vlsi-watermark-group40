@@ -2,7 +2,7 @@ Tests
 
 Total Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
- 98.60 100.00  98.40  95.39  96.43 100.00 100.00 100.00 
+ 99.02 100.00  97.87  95.28 100.00 100.00 100.00 100.00 
 
 
 Total tests in report: 1

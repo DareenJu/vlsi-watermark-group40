@@ -51,11 +51,11 @@ User Defined Bins for cp_phase
 Bins
 
 NAME      COUNT AT LEAST 
-computing 20    1        
-stalled   3     1        
-writing   17    1        
-reading   324   1        
-idle      256   1        
+computing 39    1        
+stalled   4     1        
+writing   14    1        
+reading   321   1        
+idle      242   1        
 
 
 -------------------------------------------------------------------------------
@@ -105,11 +105,11 @@ User Defined Bins for cp_phase
 Bins
 
 NAME      COUNT AT LEAST 
-computing 20    1        
-stalled   3     1        
-writing   17    1        
-reading   324   1        
-idle      256   1        
+computing 39    1        
+stalled   4     1        
+writing   14    1        
+reading   321   1        
+idle      242   1        
 
 
 Group : tb_top.u_cov::cg_cfg
@@ -187,8 +187,8 @@ User Defined Bins for cp_mode
 Bins
 
 NAME COUNT AT LEAST 
-alg2 472   1        
-alg1 258   1        
+alg2 469   1        
+alg1 263   1        
 
 
 -------------------------------------------------------------------------------
@@ -206,10 +206,10 @@ User Defined Bins for cp_blk_w
 Bins
 
 NAME   COUNT AT LEAST 
-max    7     1        
-b16_31 2     1        
-b2_15  98    1        
-one    623   1        
+max    10    1        
+b16_31 3     1        
+b2_15  95    1        
+one    624   1        
 
 
 -------------------------------------------------------------------------------
@@ -227,8 +227,8 @@ User Defined Bins for cp_blk_h
 Bins
 
 NAME   COUNT AT LEAST 
-max    6     1        
-b16_31 5     1        
+max    7     1        
+b16_31 6     1        
 b2_15  96    1        
 one    623   1        
 
@@ -248,8 +248,8 @@ User Defined Bins for cp_w_corner
 Bins
 
 NAME COUNT AT LEAST 
-max  7     1        
-one  623   1        
+max  10    1        
+one  624   1        
 
 
 -------------------------------------------------------------------------------
@@ -267,7 +267,7 @@ User Defined Bins for cp_h_corner
 Bins
 
 NAME COUNT AT LEAST 
-max  6     1        
+max  7     1        
 one  623   1        
 
 
@@ -287,8 +287,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  1     1        
-high 18    1        
-team 237   1        
+high 22    1        
+team 238   1        
 low  1     1        
 zero 1     1        
 
@@ -310,8 +310,8 @@ Bins
 NAME COUNT AT LEAST 
 max  1     1        
 high 2     1        
-team 442   1        
-low  24    1        
+team 443   1        
+low  20    1        
 zero 3     1        
 
 
@@ -332,8 +332,8 @@ Bins
 NAME COUNT AT LEAST 
 max  3     1        
 high 2     1        
-team 449   1        
-low  17    1        
+team 448   1        
+low  15    1        
 zero 1     1        
 
 
@@ -371,8 +371,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  1     1        
-high 24    1        
-team 441   1        
+high 20    1        
+team 442   1        
 low  2     1        
 zero 4     1        
 
@@ -393,8 +393,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  3     1        
-high 27    1        
-team 439   1        
+high 23    1        
+team 440   1        
 low  2     1        
 zero 1     1        
 
@@ -432,10 +432,10 @@ User Defined Bins for cp_edge_thr
 Bins
 
 NAME COUNT AT LEAST 
-max  200   1        
-high 25    1        
-dflt 241   1        
-low  4     1        
+max  1     1        
+high 23    1        
+dflt 441   1        
+low  2     1        
 zero 2     1        
 
 
@@ -454,7 +454,7 @@ User Defined Bins for cp_default
 Bins
 
 NAME         COUNT AT LEAST 
-team_default 475   1        
+team_default 676   1        
 
 
 -------------------------------------------------------------------------------
@@ -473,14 +473,14 @@ Automatically Generated Cross Bins for x_shape
 Bins
 
 cp_mode cp_w_corner cp_h_corner COUNT AT LEAST 
-alg2    max         one         2     1        
+alg2    max         one         1     1        
 alg2    max         max         2     1        
 alg2    one         max         1     1        
 alg2    one         one         405   1        
-alg1    max         one         1     1        
+alg1    max         one         2     1        
 alg1    max         max         2     1        
 alg1    one         max         1     1        
-alg1    one         one         206   1        
+alg1    one         one         207   1        
 
 
 -------------------------------------------------------------------------------
@@ -499,8 +499,8 @@ Automatically Generated Cross Bins for x_default
 Bins
 
 cp_mode cp_default   COUNT AT LEAST 
-alg2    team_default 238   1        
-alg1    team_default 237   1        
+alg2    team_default 438   1        
+alg1    team_default 238   1        
 
 
 -------------------------------------------------------------------------------
@@ -572,8 +572,8 @@ User Defined Bins for cp_mode
 Bins
 
 NAME COUNT AT LEAST 
-alg2 472   1        
-alg1 258   1        
+alg2 469   1        
+alg1 263   1        
 
 
 -------------------------------------------------------------------------------
@@ -591,10 +591,10 @@ User Defined Bins for cp_blk_w
 Bins
 
 NAME   COUNT AT LEAST 
-max    7     1        
-b16_31 2     1        
-b2_15  98    1        
-one    623   1        
+max    10    1        
+b16_31 3     1        
+b2_15  95    1        
+one    624   1        
 
 
 -------------------------------------------------------------------------------
@@ -612,8 +612,8 @@ User Defined Bins for cp_blk_h
 Bins
 
 NAME   COUNT AT LEAST 
-max    6     1        
-b16_31 5     1        
+max    7     1        
+b16_31 6     1        
 b2_15  96    1        
 one    623   1        
 
@@ -633,8 +633,8 @@ User Defined Bins for cp_w_corner
 Bins
 
 NAME COUNT AT LEAST 
-max  7     1        
-one  623   1        
+max  10    1        
+one  624   1        
 
 
 -------------------------------------------------------------------------------
@@ -652,7 +652,7 @@ User Defined Bins for cp_h_corner
 Bins
 
 NAME COUNT AT LEAST 
-max  6     1        
+max  7     1        
 one  623   1        
 
 
@@ -672,8 +672,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  1     1        
-high 18    1        
-team 237   1        
+high 22    1        
+team 238   1        
 low  1     1        
 zero 1     1        
 
@@ -695,8 +695,8 @@ Bins
 NAME COUNT AT LEAST 
 max  1     1        
 high 2     1        
-team 442   1        
-low  24    1        
+team 443   1        
+low  20    1        
 zero 3     1        
 
 
@@ -717,8 +717,8 @@ Bins
 NAME COUNT AT LEAST 
 max  3     1        
 high 2     1        
-team 449   1        
-low  17    1        
+team 448   1        
+low  15    1        
 zero 1     1        
 
 
@@ -756,8 +756,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  1     1        
-high 24    1        
-team 441   1        
+high 20    1        
+team 442   1        
 low  2     1        
 zero 4     1        
 
@@ -778,8 +778,8 @@ Bins
 
 NAME COUNT AT LEAST 
 max  3     1        
-high 27    1        
-team 439   1        
+high 23    1        
+team 440   1        
 low  2     1        
 zero 1     1        
 
@@ -817,10 +817,10 @@ User Defined Bins for cp_edge_thr
 Bins
 
 NAME COUNT AT LEAST 
-max  200   1        
-high 25    1        
-dflt 241   1        
-low  4     1        
+max  1     1        
+high 23    1        
+dflt 441   1        
+low  2     1        
 zero 2     1        
 
 
@@ -839,7 +839,7 @@ User Defined Bins for cp_default
 Bins
 
 NAME         COUNT AT LEAST 
-team_default 475   1        
+team_default 676   1        
 
 
 -------------------------------------------------------------------------------
@@ -858,14 +858,14 @@ Automatically Generated Cross Bins for x_shape
 Bins
 
 cp_mode cp_w_corner cp_h_corner COUNT AT LEAST 
-alg2    max         one         2     1        
+alg2    max         one         1     1        
 alg2    max         max         2     1        
 alg2    one         max         1     1        
 alg2    one         one         405   1        
-alg1    max         one         1     1        
+alg1    max         one         2     1        
 alg1    max         max         2     1        
 alg1    one         max         1     1        
-alg1    one         one         206   1        
+alg1    one         one         207   1        
 
 
 -------------------------------------------------------------------------------
@@ -884,8 +884,8 @@ Automatically Generated Cross Bins for x_default
 Bins
 
 cp_mode cp_default   COUNT AT LEAST 
-alg2    team_default 238   1        
-alg1    team_default 237   1        
+alg2    team_default 438   1        
+alg1    team_default 238   1        
 
 
 Group : tb_top.u_cov::cg_runs
@@ -944,7 +944,7 @@ Bins
 
 NAME       COUNT AT LEAST 
 many       1     1        
-few        107   1        
+few        109   1        
 next_cycle 5     1        
 
 
@@ -1034,7 +1034,7 @@ Bins
 
 NAME       COUNT AT LEAST 
 many       1     1        
-few        107   1        
+few        109   1        
 next_cycle 5     1        
 
 
@@ -1127,11 +1127,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 1669   1        
-mid  3435   1        
-few  40762  1        
-one  76795  1        
-none 544618 1        
+many 1338   1        
+mid  2207   1        
+few  34569  1        
+one  68793  1        
+none 698046 1        
 
 
 -------------------------------------------------------------------------------
@@ -1181,11 +1181,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 1669   1        
-mid  3435   1        
-few  40762  1        
-one  76795  1        
-none 544618 1        
+many 1338   1        
+mid  2207   1        
+few  34569  1        
+one  68793  1        
+none 698046 1        
 
 
 Group : tb_top.u_cov::cg_ports
@@ -1248,10 +1248,10 @@ no_request 0     Excluded
 Covered bins
 
 NAME       COUNT  AT LEAST 
-waiting    736108 1        
-both       252391 1        
-write_only 172426 1        
-read_only  414888 1        
+waiting    518921 1        
+both       375770 1        
+write_only 166229 1        
+read_only  429183 1        
 
 
 -------------------------------------------------------------------------------
@@ -1269,7 +1269,7 @@ User Defined Bins for cp_backpressure
 Bins
 
 NAME                        COUNT  AT LEAST 
-reads_paused_by_write_stall 351568 1        
+reads_paused_by_write_stall 215683 1        
 
 
 -------------------------------------------------------------------------------
@@ -1326,10 +1326,10 @@ no_request 0     Excluded
 Covered bins
 
 NAME       COUNT  AT LEAST 
-waiting    736108 1        
-both       252391 1        
-write_only 172426 1        
-read_only  414888 1        
+waiting    518921 1        
+both       375770 1        
+write_only 166229 1        
+read_only  429183 1        
 
 
 -------------------------------------------------------------------------------
@@ -1347,7 +1347,7 @@ User Defined Bins for cp_backpressure
 Bins
 
 NAME                        COUNT  AT LEAST 
-reads_paused_by_write_stall 351568 1        
+reads_paused_by_write_stall 215683 1        
 
 
 Group : tb_top.u_cov::cg_pixels
@@ -1404,9 +1404,9 @@ User Defined Bins for cp_host
 Bins
 
 NAME  COUNT  AT LEAST 
-white 27098  1        
-grey  615765 1        
-black 24092  1        
+white 16864  1        
+grey  756191 1        
+black 31576  1        
 
 
 -------------------------------------------------------------------------------
@@ -1424,9 +1424,9 @@ User Defined Bins for cp_wm
 Bins
 
 NAME  COUNT  AT LEAST 
-full  46034  1        
-grey  441913 1        
-empty 179008 1        
+full  45977  1        
+grey  579631 1        
+empty 179023 1        
 
 
 -------------------------------------------------------------------------------
@@ -1477,9 +1477,9 @@ User Defined Bins for cp_host
 Bins
 
 NAME  COUNT  AT LEAST 
-white 27098  1        
-grey  615765 1        
-black 24092  1        
+white 16864  1        
+grey  756191 1        
+black 31576  1        
 
 
 -------------------------------------------------------------------------------
@@ -1497,9 +1497,9 @@ User Defined Bins for cp_wm
 Bins
 
 NAME  COUNT  AT LEAST 
-full  46034  1        
-grey  441913 1        
-empty 179008 1        
+full  45977  1        
+grey  579631 1        
+empty 179023 1        
 
 
 Group : tb_top.u_cov::cg_wr_stall
@@ -1555,11 +1555,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 1652   1        
-mid  4428   1        
-few  58396  1        
-one  58756  1        
-none 301585 1        
+many 1175   1        
+mid  1948   1        
+few  41886  1        
+one  71255  1        
+none 425735 1        
 
 
 -------------------------------------------------------------------------------
@@ -1609,11 +1609,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 1652   1        
-mid  4428   1        
-few  58396  1        
-one  58756  1        
-none 301585 1        
+many 1175   1        
+mid  1948   1        
+few  41886  1        
+one  71255  1        
+none 425735 1        
 
 
 Group : tb_top.u_cov::cg_alg1
@@ -1670,8 +1670,8 @@ User Defined Bins for cp_branch
 Bins
 
 NAME        COUNT  AT LEAST 
-linear_part 5070   1        
-power_part  185778 1        
+linear_part 6702   1        
+power_part  281618 1        
 
 
 -------------------------------------------------------------------------------
@@ -1689,7 +1689,7 @@ User Defined Bins for cp_saturated
 Bins
 
 NAME           COUNT AT LEAST 
-clamped_at_255 21650 1        
+clamped_at_255 57460 1        
 
 
 -------------------------------------------------------------------------------
@@ -1740,8 +1740,8 @@ User Defined Bins for cp_branch
 Bins
 
 NAME        COUNT  AT LEAST 
-linear_part 5070   1        
-power_part  185778 1        
+linear_part 6702   1        
+power_part  281618 1        
 
 
 -------------------------------------------------------------------------------
@@ -1759,7 +1759,7 @@ User Defined Bins for cp_saturated
 Bins
 
 NAME           COUNT AT LEAST 
-clamped_at_255 21650 1        
+clamped_at_255 57460 1        
 
 
 Group : tb_top.u_cov::cg_alg2
@@ -1820,8 +1820,8 @@ User Defined Bins for cp_edge
 Bins
 
 NAME       COUNT AT LEAST 
-edge_block 1641  1        
-non_edge   1902  1        
+edge_block 2445  1        
+non_edge   1409  1        
 
 
 -------------------------------------------------------------------------------
@@ -1845,8 +1845,8 @@ away 0     Excluded
 Covered bins
 
 NAME                    COUNT AT LEAST 
-gmu_thr_plus_1_edge     18    1        
-gmu_equals_thr_not_edge 12    1        
+gmu_thr_plus_1_edge     10    1        
+gmu_equals_thr_not_edge 8     1        
 
 
 -------------------------------------------------------------------------------
@@ -1864,9 +1864,9 @@ User Defined Bins for cp_dominant
 Bins
 
 NAME          COUNT AT LEAST 
-equal         453   1        
-gv_sum_larger 1504  1        
-gh_sum_larger 1586  1        
+equal         376   1        
+gv_sum_larger 1702  1        
+gh_sum_larger 1776  1        
 
 
 -------------------------------------------------------------------------------
@@ -1884,7 +1884,7 @@ User Defined Bins for cp_both_terms
 Bins
 
 NAME                 COUNT AT LEAST 
-max_differs_from_sum 3341  1        
+max_differs_from_sum 3660  1        
 
 
 -------------------------------------------------------------------------------
@@ -1902,9 +1902,9 @@ User Defined Bins for cp_ratio
 Bins
 
 NAME       COUNT AT LEAST 
-r_below_1  123   1        
-r_equals_1 1754  1        
-sigma_zero 25    1        
+r_below_1  134   1        
+r_equals_1 1251  1        
+sigma_zero 24    1        
 
 
 -------------------------------------------------------------------------------
@@ -1922,7 +1922,7 @@ User Defined Bins for cp_saturated
 Bins
 
 NAME           COUNT AT LEAST 
-clamped_at_255 867   1        
+clamped_at_255 292   1        
 
 
 -------------------------------------------------------------------------------
@@ -1977,8 +1977,8 @@ User Defined Bins for cp_edge
 Bins
 
 NAME       COUNT AT LEAST 
-edge_block 1641  1        
-non_edge   1902  1        
+edge_block 2445  1        
+non_edge   1409  1        
 
 
 -------------------------------------------------------------------------------
@@ -2002,8 +2002,8 @@ away 0     Excluded
 Covered bins
 
 NAME                    COUNT AT LEAST 
-gmu_thr_plus_1_edge     18    1        
-gmu_equals_thr_not_edge 12    1        
+gmu_thr_plus_1_edge     10    1        
+gmu_equals_thr_not_edge 8     1        
 
 
 -------------------------------------------------------------------------------
@@ -2021,9 +2021,9 @@ User Defined Bins for cp_dominant
 Bins
 
 NAME          COUNT AT LEAST 
-equal         453   1        
-gv_sum_larger 1504  1        
-gh_sum_larger 1586  1        
+equal         376   1        
+gv_sum_larger 1702  1        
+gh_sum_larger 1776  1        
 
 
 -------------------------------------------------------------------------------
@@ -2041,7 +2041,7 @@ User Defined Bins for cp_both_terms
 Bins
 
 NAME                 COUNT AT LEAST 
-max_differs_from_sum 3341  1        
+max_differs_from_sum 3660  1        
 
 
 -------------------------------------------------------------------------------
@@ -2059,9 +2059,9 @@ User Defined Bins for cp_ratio
 Bins
 
 NAME       COUNT AT LEAST 
-r_below_1  123   1        
-r_equals_1 1754  1        
-sigma_zero 25    1        
+r_below_1  134   1        
+r_equals_1 1251  1        
+sigma_zero 24    1        
 
 
 -------------------------------------------------------------------------------
@@ -2079,7 +2079,7 @@ User Defined Bins for cp_saturated
 Bins
 
 NAME           COUNT AT LEAST 
-clamped_at_255 867   1        
+clamped_at_255 292   1        
 
 
 Group : tb_top.u_cov::cg_bad_start
@@ -2137,9 +2137,9 @@ User Defined Bins for cp_reason
 Bins
 
 NAME        COUNT AT LEAST 
-several     9     1        
-beta_order  13    1        
-alpha_order 6     1        
+several     10    1        
+beta_order  11    1        
+alpha_order 7     1        
 blk_h_big   4     1        
 blk_h_zero  2     1        
 blk_w_big   5     1        
@@ -2235,9 +2235,9 @@ User Defined Bins for cp_reason
 Bins
 
 NAME        COUNT AT LEAST 
-several     9     1        
-beta_order  13    1        
-alpha_order 6     1        
+several     10    1        
+beta_order  11    1        
+alpha_order 7     1        
 blk_h_big   4     1        
 blk_h_zero  2     1        
 blk_w_big   5     1        
@@ -2337,10 +2337,10 @@ User Defined Bins for cp_phase
 Bins
 
 NAME           COUNT AT LEAST 
-computing      51    1        
+computing      52    1        
 done_cycle     4     1        
-writes_pending 517   1        
-reads_pending  1170  1        
+writes_pending 39    1        
+reads_pending  1542  1        
 
 
 -------------------------------------------------------------------------------
@@ -2390,9 +2390,9 @@ User Defined Bins for cp_phase
 Bins
 
 NAME           COUNT AT LEAST 
-computing      51    1        
+computing      52    1        
 done_cycle     4     1        
-writes_pending 517   1        
-reads_pending  1170  1        
+writes_pending 39    1        
+reads_pending  1542  1        
 
 
