@@ -52,15 +52,11 @@ Updated Stage B/spec/starter on Moodle are identical to ours.
 ## Next
 1. DONE 22 Dec: address properties proven at full size with lemma h_inv (formal/wm_helpers.sv).
    Copy reports wm_fv_helpers_prove, wm_fv_full_hlp into formal/results/ (not yet in repo).
-2. VCS regression of the backup TB (23 Dec 02:52): 11/11 PASS, 0 SVA errors; logs/test.log and
-   cov_report/ in repo. Coverage: line 100, branch 100, assert 100, cond 98.4, toggle 95.3,
-   FSM 71.4 (all states hit; missing = reset in CalcFactor/DrainBlock and in the factor states),
-   groups 95.7 (cg_runs gap next_cycle/many, cg_reset computing, 4 cg_cfg alg-2 bins).
-   Fixed 23 Dec: new test reset_sweep (reset at every cycle 1..200 of a 1x1 run, 3 variants),
-   back_to_back queues configs in advance + a long-gap start, 2 more alg-2 corner configs.
-   Local: 12/12 PASS. -> rerun `bash tb/fallback/run.sh`, recommit logs/test.log + cov_report.
-   Remaining holes to EXPLAIN in the report: never-toggling top bits (t_q[11:10], mul_p[27],
-   div_quotient[12]) = unreachable value ranges; cond 91.7 result_buffer, 93.3 stats.
+2. DONE 23 Dec 03:05, VCS regression of the backup TB: **12/12 PASS, 0 SVA, 0 scoreboard errors**.
+   Coverage (cov_report/, in repo): total 98.60, line 100, cond 98.40, toggle 95.39, FSM 96.43,
+   branch 100, assert 100, functional groups 100. Next: find the last FSM transition and the
+   cond/toggle holes, write the explanation of each hole (unreachable ranges) for the report;
+   planted bugs with VCS (16/16 caught in Verilator).
 3. Nour: no TB, no reply. Decide: promote tb/fallback to tb/ (submission needs tb/tb.f, top tb_top).
 6. Paste Dareen's sections into the Google Doc; export stageB.pdf; tar; submit 27 Dec.
 
