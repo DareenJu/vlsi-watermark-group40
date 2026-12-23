@@ -29,6 +29,35 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Report text, sections 1-7 | drafted, two numbers missing | `docs/stageB_report_draft.md` | Dareen |
 | B | Submission script | ready, waits for `stageB.pdf` and the 13-test log | `make_submission.sh` | Dareen |
 
+### Design modules (`rtl/`, Stage A)
+
+| Module | What it does |
+|---|---|
+| `wm_top` | top level: connects all the modules, holds the chip's ports |
+| `wm_controller` | the main state machine: starts, reads, writes, `busy`, `done`, `cfg_err` |
+| `wm_cfg_regs` | checks that a configuration is legal and latches it at the start |
+| `wm_rd_addr_gen` | read addresses, block by block; can repeat a block (algorithm 2 reads it twice) |
+| `wm_wr_addr_gen` | write addresses, same order |
+| `wm_alg1_f` | algorithm 1: table of f(I), 256 entries |
+| `wm_stats` | algorithm 2: sums S, D and G of each 8x8 block |
+| `wm_factor` | algorithm 2: alpha_k and beta_k of each block, with one shared multiplier |
+| `wm_exp` | e^-q for `wm_factor`: 17-entry table with linear correction |
+| `wm_divider` | sequential divider for `wm_factor`, one bit per cycle |
+| `wm_pixel_datapath` | computes the output pixel, 3 pipeline stages, both algorithms |
+| `wm_result_buffer` | 8-pixel FIFO before the write port |
+
+### Verification modules and classes (`tb/`, `formal/`, Stage B)
+
+| Item | What it does |
+|---|---|
+| `tb_top` | top of the testbench: clock, DUT, checker, coverage |
+| `wm_if` | interface with clocking blocks |
+| `wm_tb_pkg` | the classes: `wm_cfg`, `wm_generator`, `wm_driver`, `wm_mem`, `wm_monitor`, `wm_ref`, `wm_scoreboard`, `wm_env`, `wm_test` |
+| `wm_sva` | protocol assertions, used in simulation and in formal |
+| `wm_cov` | functional coverage |
+| `wm_live` | formal only: liveness (every start ends with `done`) |
+| `wm_helpers` | formal only: lemma that proves the address properties |
+
 ## What is not done
 
 ### Stage B
