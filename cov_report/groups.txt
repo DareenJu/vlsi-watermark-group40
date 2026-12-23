@@ -2,15 +2,15 @@ Testbench Group List
 
 Total Groups Coverage Summary 
 SCORE  INST SCORE WEIGHT 
- 95.71  95.71     1      
+100.00 100.00     1      
 
 
 Total groups in report: 11
 -------------------------------------------------------------------------------
 SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                        
- 77.78  77.78    1      100    1        1            64           64                    tb_top.u_cov::cg_runs       
- 80.00  80.00    1      100    1        1            64           64                    tb_top.u_cov::cg_reset      
- 95.00  95.00    1      100    1        1            64           64                    tb_top.u_cov::cg_cfg        
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_reset      
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_cfg        
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_runs       
 100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_rd_stall   
 100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_ports      
 100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_pixels     
