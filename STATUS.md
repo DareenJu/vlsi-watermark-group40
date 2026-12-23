@@ -61,6 +61,8 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 ## The agreed split, and where each part stands (Stage B, agreed 11 Dec)
 
+"Agreed" is the split from 11 Dec, not who wrote it. The testbench now in `tb/` is Dareen's version.
+
 | Part | Agreed | Status |
 |---|---|---|
 | Verification plan | Dareen | done |
