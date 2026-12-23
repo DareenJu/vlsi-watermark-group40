@@ -1,6 +1,6 @@
 # VLSI 2026 – Visible Watermarking Processor – Group 40
 
-Team: Noor Mahameed (213534613), Dareen Jubran (207110891). Variant 7.
+Team: Noor Mahameed, Dareen Jubran. Variant 7.
 
 **Start with [`STATUS.md`](STATUS.md): what is done and what is still open.**
 
