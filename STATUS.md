@@ -18,7 +18,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 |---|---|---|---|
 | A | RTL design, variant 7 | 12 modules, frozen (changes only if we both agree) | `rtl/` |
 | A | Report | submitted 2 Dec | `stageA/stageA.pdf` |
-| B | Verification plan | coverage plan C1-C28, checker plan K1-K22 | `docs/verification_plan.md` |
+| B | Verification plan | coverage plan C1-C28, checker plan K1-K23 | `docs/verification_plan.md` |
 | B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` |
 | B | Functional coverage | all groups 100% | `tb/wm_cov.sv` |
 | B | Formal | all 20 safety properties proven at full size; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |

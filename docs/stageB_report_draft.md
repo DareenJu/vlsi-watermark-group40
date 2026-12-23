@@ -8,7 +8,7 @@ Final text for the shared Google Doc; all numbers are from the final runs of 23 
 ## 1. Verification plan
 
 The plan has two tables (B.2): the functional coverage plan (rows C1-C28) and the checker plan
-(rows K1-K22, K19b, K20b). Every row says where it lives in the environment: a covergroup of `wm_cov`, a
+(rows K1-K23, K19b, K20b). Every row says where it lives in the environment: a covergroup of `wm_cov`, a
 property of `wm_sva`, or the scoreboard. The plan was written first, and the checkers and the
 coverage were built from it.
 
