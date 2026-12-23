@@ -200,10 +200,12 @@ both. The simulation column is from VCS (`logs/planted_bugs.txt`).
   the driver sent only legal starts while the chip was busy. It now sends legal and illegal ones.
 
 - **Automatic mutation.** Besides the bugs we chose, a script changed one operator or constant of the
-  RTL at a random place, 92 times in the code that is in use, and ran the regression on each
-  (Verilator). 78 were caught. We reviewed the other 14: they either do not change any output (for example the
-  reset value of a register that is cleared before use) or change a pixel by no more than the
-  tolerance of 2, so they are not errors under the spec. The first round also exposed a real gap,
+  RTL at a random place, 144 times in the code that is in use, and ran the regression on each
+  (Verilator). 121 were caught. We reviewed the other 23. For 22 the output does not change, or a
+  pixel changes by no more than the tolerance of 2, so they are not errors under the spec. One is a
+  real error that the tests miss: one wrong entry of the f(I) table (I = 168), which makes the pixel 3 off
+  for 74 of the 65,536 combinations of alpha_i and W at that level. Our own table was compared
+  entry by entry with the exact rule, so it does not have this error. The first round also exposed a real gap,
   which the test `level_sweep` closes (Section 7, problem 6).
 
 ---
