@@ -759,8 +759,8 @@ package wm_tb_pkg;
 
 		task run(string name);
 			string all[$] = '{"default_cfg", "real_images", "random", "sizes", "illegal",
-			                  "start_while_busy", "back_to_back", "reset_mid_run", "corners",
-			                  "stalls", "random_big"};
+			                  "start_while_busy", "back_to_back", "reset_mid_run", "reset_sweep",
+			                  "corners", "stalls", "random_big"};
 			if (name == "all") foreach (all[i]) one(all[i]);
 			else one(name);
 			$display("==================================================================");
@@ -790,6 +790,7 @@ package wm_tb_pkg;
 				"start_while_busy": t_start_while_busy();
 				"back_to_back":     t_back_to_back();
 				"reset_mid_run":    t_reset_mid_run();
+				"reset_sweep":      t_reset_sweep();
 				"corners":          t_corners();
 				"stalls":           t_stalls();
 				default: $fatal(1, "unknown test %s", name);
@@ -912,10 +913,25 @@ package wm_tb_pkg;
 
 		// runs back to back without reset, start in the first idle cycle, with mode changes
 		task t_back_to_back();
+			int m[6]  = '{0, 1, 1, 0, 0, 1};
+			int bw[6] = '{2, 2, 1, 3, 1, 1};
+			int bh[6] = '{2, 2, 3, 1, 1, 1};
+			int target = env.sb.n_finished + 6;
 			env.drv.back_to_back = 1;
-			legal(0, 2, 2); legal(1, 2, 2); legal(1, 1, 3); legal(0, 3, 1); legal(0, 1, 1);
-			legal(1, 1, 1);
+			// all six are queued at once, so each next start is ready in the first idle cycle
+			fork
+				for (int i = 0; i < 6; i++) begin
+					wm_cfg c = new();
+					c.set_default(m[i], bw[i], bh[i]);
+					c.make_images();
+					env.gen.send(c);
+				end
+			join_none
+			wait (env.sb.n_finished >= target);
 			env.drv.back_to_back = 0;
+			// a start long after the last done (gap > 10 cycles)
+			env.cycles(20);
+			legal(1, 1, 2);
 		endtask
 
 		// reset during a run (reads, writes, compute), then full runs
@@ -933,6 +949,26 @@ package wm_tb_pkg;
 					legal(m, 2, 2);
 				end
 			end
+		endtask
+
+		// Reset at every cycle 1..200 of a 1x1 run: reset reaches every state of the controller and
+		// of the factor unit (Algorithm 1; Algorithm 2 with the division; Algorithm 2 without it)
+		task t_reset_sweep();
+			for (int v = 0; v < 3; v++) begin
+				for (int k = 1; k <= 200; k += 1) begin
+					wm_cfg c = new();
+					if (v == 0) c.set_default(0, 1, 1);
+					else if (v == 1) c.set(1, 1, 1, 6, 228, 246, 7, 33, 255);   // never edge: R < 1, divide
+					else c.set_default(1, 1, 1);
+					c.host_kind = (v == 1) ? IMG_CHECKER : IMG_SMOOTH;
+					c.make_images();
+					env.gen.send(c);
+					env.cycles(k);
+					env.reset(2);
+				end
+			end
+			legal(1, 1, 1);
+			legal(0, 1, 1);
 		endtask
 
 		// corner images and configurations
@@ -955,8 +991,9 @@ package wm_tb_pkg;
 			// Algorithm 2: edge threshold limits, alpha_min = alpha_max, beta_min = beta_max,
 			// all factors at their extremes
 			begin
-				int a2[6][5] = '{'{0, 255, 0, 255, 0}, '{0, 255, 0, 255, 255}, '{200, 200, 30, 30, 16},
-				                 '{255, 255, 255, 255, 16}, '{0, 0, 0, 0, 16}, '{228, 246, 7, 33, 0}};
+				int a2[8][5] = '{'{0, 255, 0, 255, 0}, '{0, 255, 0, 255, 255}, '{200, 200, 30, 30, 16},
+				                 '{255, 255, 255, 255, 16}, '{0, 0, 0, 0, 16}, '{228, 246, 7, 33, 0},
+				                 '{253, 254, 0, 2, 8}, '{254, 254, 1, 3, 1}};
 				foreach (a2[i]) begin
 					c = new(); c.set(1, 3, 2, 6, a2[i][0], a2[i][1], a2[i][2], a2[i][3], a2[i][4]);
 					c.host_kind = IMG_MIXED; c.make_images(); env.do_run(c);

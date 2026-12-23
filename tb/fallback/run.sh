@@ -8,7 +8,7 @@
 #                                           -> logs/test_<test>.log
 # Check a running job with `qstat`; the job is named tb_reg.
 #
-# Tests: default_cfg real_images random sizes illegal start_while_busy back_to_back
+# Tests: default_cfg real_images random sizes illegal start_while_busy back_to_back reset_sweep
 #        reset_mid_run corners stalls random_big   (all = every test)
 
 set -e
