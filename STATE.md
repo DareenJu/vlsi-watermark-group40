@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 03:40)
+# STATE - Stage B, group 40 (updated 23 Dec 2026, 11:50)
 
 Read this first in a new chat. Details live in the files it points to.
 
@@ -19,30 +19,30 @@ Read this first in a new chat. Details live in the files it points to.
 ## Testbench `tb/` (class-based, HW4 template structure)
 - `wm_if.sv` (cb + mon_cb clocking blocks, TB/MON/DUT modports), `wm_tb_pkg.sv` (wm_cfg with
   constraints, generator, driver, memory model, monitor, wm_ref reference model, scoreboard, env,
-  12 tests), `tb_top.sv` (wm_top dut + wm_sva + wm_cov on the same ports), `tb.f`, `img/` (starter
+  13 tests), `tb_top.sv` (wm_top dut + wm_sva + wm_cov on the same ports), `tb.f`, `img/` (starter
   images as input hex), `run.sh`, `cm_hier.cfg`.
 - Reference model `wm_ref`: **bit-identical to golden/wm_golden.py** (scene64, checker64,
   scene256, both modes: 147,456/147,456 pixels identical).
 - Tests: default_cfg, real_images, random, random_big, sizes, illegal, start_while_busy,
-  back_to_back, reset_mid_run, reset_sweep, corners, stalls (`+TEST=all` = regression).
+  back_to_back, reset_mid_run, reset_sweep, corners, stalls, exact_cases (`+TEST=all` = regression).
 - Run on micron: `bash tb/run.sh` (qsub job tb_reg, refuses a double launch)
   -> logs/test.log, logs/compile.log, cov_report/. One test: `bash tb/run.sh <test> [seed]`.
 - Plusargs: +TEST, +SEED, +IMG_DIR (default tb/img),
   +MAX_RUN_CYCLES, +DEBUG.
 
 ## Results
-**VCS regression (23 Dec 03:05, in repo, from BEFORE the move and the two test changes below; must be rerun): 12/12 PASS, 0 SVA errors, 0 scoreboard errors,
-largest |pixel diff| 1.**
+**VCS regression (23 Dec 03:39, in repo): 12/12 PASS, 0 SVA errors, 0 scoreboard errors, largest
+|pixel diff| 1, 732 runs, 541,999 pixel checks.**
 
-Coverage (cov_report/dashboard.txt): **total 98.60** - line 100, cond 98.40, toggle 95.39,
-FSM 96.43, branch 100, assert 100, **functional groups 100**.
+Coverage (cov_report/dashboard.txt): **total 99.02** - line 100, cond 97.87, toggle 95.28,
+**FSM 100**, branch 100, assert 100, **functional groups 100**.
 - Before reset_sweep: FSM 71.43, groups 95.71 (missing: reset in CalcFactor/DrainBlock and in the
   factor states; start in first idle cycle / after a long gap; 4 alg-2 config bins). Closed by
   reset_sweep, the back_to_back fix and 2 more alg-2 corner configs.
-- Changed 23 Dec 03:40, passed in Verilator (12/12), **not yet in VCS**: reset_sweep variant 1 now
-  uses a flat black block (the checkerboard never divided, so FDivide->FIdle was hit only by luck);
-  `sizes` has 32x16 (toggles npix_q[15]). Expect FSM 100.
-- All other holes are unreachable; each one is explained with its bound in the report draft,
+- That run left 4 REACHABLE items open that random data had hit before (npix_q[13]; wm_exp corr[6]
+  and corr_full[20]; edge block with sigma > E). Added test 13, `exact_cases` (last, so the random
+  stream of the others is unchanged). Passed in Verilator (13/13), **not yet in VCS**.
+- After it, all remaining holes should be the unreachable ones; each one is explained with its bound in the report draft,
   section 6 (bounds checked exhaustively in C and with temporary monitors in simulation).
 
 **Formal (all reports in formal/results/):**
@@ -65,14 +65,14 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 - Formal: 13/13 protocol bugs caught.
 - Simulation with the backup TB (Verilator): **16/16 caught**, incl. the 3 data bugs (only the
   scoreboard sees them). cfg_err_when_busy was missed until the driver also sent illegal starts
-  while busy (fixed). Repeated 23 Dec from tb/: 16/16 (Verilator). VCS: not yet run.
+  while busy (fixed). Repeated 23 Dec from tb/: 16/16 (Verilator). **VCS 23 Dec: 16/16, correct
+  RTL passes** (logs/planted_bugs.txt).
 
 ## Next (in order)
 1. micron: `git pull`, `verif`, `bash tb/run.sh`; when qstat is empty, `tail -20 logs/run_job.log`
-   must show 12/12 PASS; commit logs/test.log, logs/compile.log, cov_report.
-2. micron: `bash formal/mutants/run_sim.sh`; when done, `... run_sim.sh summary` must show 16 of 16
-   and correct RTL passed; commit logs/planted_bugs.txt. (Script tested with Verilator only.)
-3. Fill the **[final run]** marks in docs/stageB_report_draft.md (sections 4, 5.4, 6), delete the marks.
+   must show 13/13 PASS; commit logs/test.log, logs/compile.log, cov_report (never `git add -A`).
+2. Compare the open items in cov_report with report section 6: only the listed ones may remain.
+3. Fill the two **[final run]** marks in docs/stageB_report_draft.md (5.4 and 6).
 4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
    commit.
 5. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on

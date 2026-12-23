@@ -15,7 +15,7 @@ for f in team.txt stageB.pdf rtl/rtl.f tb/tb.f logs/test.log cov_report/dashboar
 	git ls-files --error-unmatch "$f" >/dev/null 2>&1 || fail "$f is missing or not committed"
 done
 [ -z "$(git status --porcelain --untracked-files=no)" ] || fail "uncommitted changes (git status)"
-grep -q '^TOTAL: 12 tests, 12 passed, 0 failed -> PASS' logs/test.log || fail "logs/test.log is not a 12/12 PASS"
+grep -q '^TOTAL: 13 tests, 13 passed, 0 failed -> PASS' logs/test.log || fail "logs/test.log is not a 13/13 PASS"
 grep -q 'SVA rule' logs/test.log && fail "logs/test.log has assertion errors"
 grep -q 'tb/fallback' logs/test.log && fail "logs/test.log is from before the move to tb/: rerun bash tb/run.sh"
 [ "$bad" = 0 ] || { echo "No archive made."; exit 1; }

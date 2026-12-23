@@ -155,13 +155,13 @@ data bugs that leave the protocol correct and only change pixel values.
 | no_cfg_err | an illegal start never raises cfg_err | caught | caught | p_illegal_start_err |
 | cfg_err_when_busy | an illegal start while busy raises cfg_err | caught | caught | p_cfg_err_only_after_bad_start |
 | cfg_err_2cyc | cfg_err lasts two cycles | caught | caught | p_cfg_err_pulse |
-| accept_blk_w_33 | blk_w = 33 is accepted | caught | caught | p_rd_addr_in_image |
-| refuse_blk_h_32 | the legal blk_h = 32 is refused | caught | caught | p_cfg_err_only_after_bad_start |
-| no_beta_check | beta_min > beta_max is accepted | caught | caught | p_rd_addr_in_image |
+| accept_blk_w_33 | blk_w = 33 is accepted | caught | caught | p_busy_rise_only_after_start |
+| refuse_blk_h_32 | the legal blk_h = 32 is refused | caught | caught | p_legal_start_busy |
+| no_beta_check | beta_min > beta_max is accepted | caught | caught | p_busy_rise_only_after_start |
 | rd_req_idle | rd_req = 1 while idle | caught | caught | p_reset_outputs_zero |
 | rd_addr_no_wait | rd_addr moves on before rd_gnt | caught | caught | p_rd_hold |
 | wr_pop_no_wait | write address and data change before wr_gnt | caught | caught | p_wr_hold |
-| busy_low_at_done | busy is already 0 in the done cycle | caught | caught | p_busy_fall_only_after_done |
+| busy_low_at_done | busy is already 0 in the done cycle | caught | caught | p_busy_at_done |
 | no_done | the run ends without done | caught | caught | p_busy_fall_only_after_done |
 | done_after_first_write | alg 1 ends after the first write | caught | caught | p_write_count_at_done |
 | factor_deadlock | alg 2 never leaves the factor step | caught | caught | p_no_long_quiescence |
@@ -170,8 +170,7 @@ data bugs that leave the protocol correct and only change pixel values.
 | alpha_i_not_latched | alg 1 uses the live alpha_i input | - | caught | scoreboard |
 
 Formal catches 13 of 13 protocol bugs and simulation catches 16 of 16. The unchanged RTL passes
-both. **[final run: the simulation column is from Verilator, 23 Dec; confirm it with the VCS table
-in logs/planted_bugs.txt]**
+both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 
 - **The two methods complement each other.** The data bugs are not formal targets, because the
   properties check the protocol and not pixel values; only the scoreboard sees them. In the other
@@ -255,26 +254,34 @@ spec's tolerance).
 | reset_sweep | reset after 1, 2, ... 200 cycles of a one-block run, in three variants |
 | corners | flat 0, 128 and 255, checkerboard, gradient; factors and thresholds at their limits |
 | stalls | long grant stalls on each port and on both |
+| exact_cases | four cases that random stimulus reached only by luck, built exactly (Section 6) |
 
-**Result:** 12 of 12 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
-difference from the exact result is 1. **[final run: confirm; add the number of runs and pixel checks
-from the last lines of logs/test.log]**
+**Result:** 13 of 13 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
+difference from the exact result is 1. **[final run: confirm 13/13 and add the number of runs and
+pixel checks from the last lines of logs/test.log; the 12-test VCS run had 732 runs, 41 refused
+starts and 541,999 pixel checks]**
 
 ---
 
 ## 6. Coverage results
 
-**[final run: replace the numbers with cov_report/dashboard.txt after the next regression. Values
-below: VCS, 23 Dec 03:06. FSM should become 100, and npix_q[15] should no longer be open.]**
+**[final run: replace the numbers with cov_report/dashboard.txt after the 13-test regression. Values
+below: 12-test VCS run, 23 Dec 03:39. Condition and toggle should rise slightly.]**
 
 | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|
-| 98.60 | 100 | 98.40 | 95.39 | 96.43 | 100 | 100 | 100 |
+| 99.02 | 100 | 97.87 | 95.28 | 100 | 100 | 100 | 100 |
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
 state of both state machines, a start in the first idle cycle after done and one after a long gap,
 extreme factor values, and an image with 512 blocks.
+
+Comparing two regressions showed one more weakness: four items were covered in one run and open in
+the next, because only random data reached them. They are reachable, so we did not explain them away;
+the test `exact_cases` now builds each one: images of 128 and 256 blocks (two bits of the pixel
+count), the largest correction in the exponential (q = 255/16384), and an edge block that also has
+sigma > E, where the edge rule must win and no division may start.
 
 ### Holes that remain, and why
 
@@ -336,6 +343,7 @@ have reported a fault of these kinds.
 | 2 | Starts while busy were always legal, so a wrong `cfg_err` during a run went unnoticed | planted bug `cfg_err_when_busy` was not caught | half of these starts are now illegal |
 | 3 | `back_to_back` prepared each run only after the previous one ended, so no start came in the first idle cycle | the functional coverage bin for that gap was empty | all runs are queued in advance |
 | 4 | `reset_sweep` used a checkerboard to force a division, but its mean is almost 0.5, so sigma = 8160/8192 = 0.996 is below E ≈ 1 and nothing is divided. A reset during a division happened only by luck | the FSM transition from the division state to idle was not covered | a flat black block: sigma = 1 > E = 0.779 always divides |
+| 5 | Some corner cases of the factor unit and of the image size were covered only when the random data happened to hit them | they were covered in one regression and open in the next | the directed test `exact_cases` |
 
-Problems 2 to 4 have the same lesson: all tests passed while they existed. Only the planted bugs and
+Problems 2 to 5 have the same lesson: all tests passed while they existed. Only the planted bugs and
 the coverage report showed that a situation was not being tested.

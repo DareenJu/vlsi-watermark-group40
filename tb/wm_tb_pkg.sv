@@ -760,7 +760,7 @@ package wm_tb_pkg;
 		task run(string name);
 			string all[$] = '{"default_cfg", "real_images", "random", "sizes", "illegal",
 			                  "start_while_busy", "back_to_back", "reset_mid_run", "reset_sweep",
-			                  "corners", "stalls", "random_big"};
+			                  "corners", "stalls", "random_big", "exact_cases"};
 			if (name == "all") foreach (all[i]) one(all[i]);
 			else one(name);
 			$display("==================================================================");
@@ -793,6 +793,7 @@ package wm_tb_pkg;
 				"reset_sweep":      t_reset_sweep();
 				"corners":          t_corners();
 				"stalls":           t_stalls();
+				"exact_cases":      t_exact_cases();
 				default: $fatal(1, "unknown test %s", name);
 			endcase
 			env.cycles(5);
@@ -1011,6 +1012,26 @@ package wm_tb_pkg;
 				env.mem.set_grants(GNT_BURSTS, 30, GNT_BURSTS, 30);  legal(m, 3, 3);
 				env.mem.set_grants(GNT_RANDOM, 5, GNT_RANDOM, 5);    legal(m, 1, 1);
 			end
+		endtask
+
+		// Cases that random stimulus hits only by luck, built exactly (found in the coverage report).
+		// Last in the regression, so the random stream of the other tests does not change.
+		task t_exact_cases();
+			wm_cfg c;
+			legal(0, 16, 8);                 // 128 blocks: bit 13 of the pixel count
+			legal(0, 32, 8);                 // 256 blocks: bit 14
+			// Largest correction in the exponential: S = 60*96 + 4*97 = 6148, so q = 255 (of 4096)
+			c = new(); c.set_default(1, 1, 1);
+			c.host_kind = IMG_FLAT; c.host_flat = 96; c.make_images();
+			for (int i = 0; i < 4; i++) c.host[i] = 97;
+			env.do_run(c);
+			// Edge block that also has sigma > E: black with one white column, D = 8184, 2E = 7116.
+			// The edge rule must win: factors (alpha_min, beta_max), no division.
+			c = new(); c.set_default(1, 1, 1);
+			c.host_kind = IMG_FLAT; c.host_flat = 0; c.make_images();
+			for (int y = 0; y < 8; y++) c.host[8 * y + 3] = 255;
+			env.do_run(c);
+			legal(1, 1, 1);
 		endtask
 	endclass
 
