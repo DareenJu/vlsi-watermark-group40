@@ -1,0 +1,35 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+ 94.19 100.00  98.40  95.28  71.43 100.00 100.00 tb_top 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
+   92.97 100.00  98.17  95.23  71.43 100.00 --     dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT              
+    100.00 --     --     100.00 --     --     --     u_alg1_f     
+    100.00 100.00 100.00 100.00 --     100.00 --     u_cfg_regs   
+     96.25 100.00 100.00 100.00  81.25 100.00 --     u_controller 
+     90.49 100.00 100.00  94.11  58.33 100.00 --     u_factor     
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT           
+       96.40 100.00 100.00  85.59 --     100.00 --     u_divider 
+       96.35 100.00 --      89.04 --     100.00 --     u_exp     
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                  
+     97.72 100.00 100.00  90.88 --     100.00 --     u_pixel_datapath 
+     97.79 100.00 100.00  91.18 --     100.00 --     u_rd_addr_gen    
+     97.92 100.00  91.67 100.00 --     100.00 --     u_result_buffer  
+     98.33 100.00  93.33 100.00 --     100.00 --     u_stats          
+     97.77 100.00 100.00  91.09 --     100.00 --     u_wr_addr_gen    
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT       
+   99.16 100.00 100.00  95.81 --     100.00 100.00 u_sva 
+

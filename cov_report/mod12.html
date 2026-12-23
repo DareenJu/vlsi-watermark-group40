@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module :: wm_factor</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Module Definition</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div name='tag_wm_factor'>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module : <a href="#"  onclick="showContent('tag_wm_factor')">wm_factor</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 91.30</td>
+<td class="s10 cl rt"><a href="mod12.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod12.html#Toggle" > 98.15</a></td>
+<td class="s5 cl rt"><a href="mod12.html#FSM" > 58.33</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_factor.sv')">/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_factor.sv</a><br clear=all>
+<br clear=all>
+<span class=repname>Module self-instances :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod12.html#inst_tag_12"  onclick="showContent('inst_tag_12')">tb_top.dut.u_factor</a></td>
+<td class="s9 cl rt"> 91.30</td>
+<td class="s10 cl rt"><a href="mod12.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod12.html#Toggle" > 98.15</a></td>
+<td class="s5 cl rt"><a href="mod12.html#FSM" > 58.33</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table></div>
+</div>
+<br clear=all>
+<div name='tag_wm_factor'>
+<hr>
+<a name="inst_tag_12"></a>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_12" >tb_top.dut.u_factor</a></span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Instance :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 91.30</td>
+<td class="s10 cl rt"><a href="mod12.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod12.html#Toggle" > 98.15</a></td>
+<td class="s5 cl rt"><a href="mod12.html#FSM" > 58.33</a></td>
+<td class="s10 cl rt"><a href="mod12.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Instance's subtree :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 90.49</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s9 cl rt"> 94.11</td>
+<td class="s5 cl rt"> 58.33</td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Parent : </span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td><td class="alfsrt">NAME</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td><a href="mod11.html#inst_tag_11" >dut</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Subtrees :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod0.html#inst_tag_0" id="tag_urg_inst_0">u_divider</a></td>
+<td class="s9 cl rt"> 96.40</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s8 cl rt"> 85.59</td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+</tr><tr>
+<td class="wht cl wordwrap"><a href="mod16.html#inst_tag_16" id="tag_urg_inst_16">u_exp</a></td>
+<td class="s9 cl rt"> 96.35</td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"> 89.04</td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<hr>
+Since this is the module's only instance, the coverage report is the same as for the module.</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='tag_wm_factor'>
+<a name="Line"></a>
+Line Coverage for Module : <a href="mod12.html" >wm_factor</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="4" width="82">
+<tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">TOTAL</td><td></td><td>50</td><td>50</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>106</td><td>11</td><td>11</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>143</td><td>3</td><td>3</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>152</td><td>14</td><td>14</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>184</td><td>22</td><td>22</td><td>100.00</td></tr>
+</table>
+<pre class="code"><br clear=all>
+105                     	always_comb begin
+106        1/1          		mul_a = '0;
+107        1/1          		mul_b = '0;
+108                     
+109        1/1          		case (state_q)
+110                     			FSquare: begin
+111        1/1          				mul_a = mu_dist;
+112        1/1          				mul_b = mu_dist;
+113                     			end
+114                     
+115                     			FProduct: begin
+116        1/1          				mul_a = D;
+117        1/1          				mul_b = {1'b0, ONE - e_q};
+118                     			end
+119                     
+120                     			FBeta: begin
+121        1/1          				mul_a = {6'b0, beta_max - beta_min};
+122        1/1          				mul_b = {2'b0, t_q};
+123                     			end
+124                     
+125                     			FAlpha: begin
+126        1/1          				mul_a = {6'b0, alpha_max - alpha_min};
+127        1/1          				mul_b = {1'b0, r_value};
+128                     			end
+129                     
+130                     			default: begin
+131                     			end
+132                     		endcase
+133                     	end
+134                     
+135                     	// Operands widened to the product width
+136                     	assign mul_p     = {14'b0, mul_a} * {14'b0, mul_b};
+137                     	assign mul_p_t   = mul_p + 28'd4096;   // Round before &gt;&gt; 13
+138                     	assign mul_p_fac = mul_p + 28'd128;    // Round before &gt;&gt; 8
+139                     
+140                     	// State register
+141                     
+142                     	always_ff @(posedge clk or negedge rst_n) begin
+143        1/1          		if (!rst_n)
+144        1/1          			state_q &lt;= FIdle;
+145                     		else
+146        1/1          			state_q &lt;= state_d;
+147                     	end
+148                     
+149                     	// Next-state logic
+150                     
+151                     	always_comb begin
+152        1/1          		state_d = state_q;
+153                     
+154        1/1          		case (state_q)
+155                     			FIdle: begin
+156        1/1          				if (start &amp;&amp; !factors_valid)
+157        1/1          					state_d = FSquare;
+                        MISSING_ELSE
+158                     			end
+159                     
+160        1/1          			FSquare:  state_d = FExp;
+161        1/1          			FExp:     state_d = FProduct;
+162        1/1          			FProduct: state_d = FBeta;
+163                     
+164                     			FBeta: begin
+165        1/1          				if (need_div_q)
+166        1/1          					state_d = FDivide;
+167                     				else
+168        1/1          					state_d = FAlpha;
+169                     			end
+170                     
+171                     			FDivide: begin
+172        1/1          				if (div_done)
+173        1/1          					state_d = FAlpha;
+                        MISSING_ELSE
+174                     			end
+175                     
+176        1/1          			FAlpha:   state_d = FIdle;
+177        1/1          			default:  state_d = FIdle;
+178                     		endcase
+179                     	end
+180                     
+181                     	// Datapath registers
+182                     
+183                     	always_ff @(posedge clk or negedge rst_n) begin
+184        1/1          		if (!rst_n) begin
+185        1/1          			q_q           &lt;= '0;
+186        1/1          			e_q           &lt;= '0;
+187        1/1          			t_q           &lt;= '0;
+188        1/1          			need_div_q    &lt;= 1'b0;
+189        1/1          			alpha_k       &lt;= '0;
+190        1/1          			beta_k        &lt;= '0;
+191        1/1          			factors_valid &lt;= 1'b0;
+192                     
+193                     		end else begin
+194                     
+195        1/1          			if (clear)
+196        1/1          				factors_valid &lt;= 1'b0;
+                        MISSING_ELSE
+197                     
+198        1/1          			case (state_q)
+199                     
+200                     				// q * 2^14 = mu_dist^2 / 2^14
+201                     				FSquare: begin
+202        1/1          					q_q &lt;= mul_p[26:14];
+203                     				end
+204                     
+205                     				FExp: begin
+206        1/1          					e_q &lt;= exp_value;
+207                     				end
+208                     
+209                     				FProduct: begin
+210        1/1          					t_q        &lt;= mul_p_t[24:13];
+211        1/1          					need_div_q &lt;= div_start;
+212                     				end
+213                     
+214                     				FBeta: begin
+215        1/1          					if (edge_block)
+216        1/1          						beta_k &lt;= {beta_max, 4'b0};
+217                     					else
+218        1/1          						beta_k &lt;= {beta_min, 4'b0} + mul_p_fac[19:8];
+219                     				end
+220                     
+221                     				FAlpha: begin
+222        1/1          					if (edge_block)
+223        1/1          						alpha_k &lt;= {alpha_min, 4'b0};
+224                     					else
+225        1/1          						alpha_k &lt;= {alpha_min, 4'b0} + mul_p_fac[19:8];
+226                     
+227        1/1          					factors_valid &lt;= 1'b1;
+</pre>
+<hr>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod12.html" >wm_factor</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">Conditions</td><td>13</td><td>13</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Logical</td><td>13</td><td>13</td><td>100.00</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       73
+ EXPRESSION (S[(14 - 1)] ? ((S - HALF)) : ((HALF - S)))
+             -----1-----
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       77
+ EXPRESSION (need_div_q ? div_quotient : ONE)
+             -----1----
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       79
+ EXPRESSION ((state_q == FProduct) &amp;&amp; ((!edge_block)) &amp;&amp; ((!r_is_one)))
+             ----------1----------    -------2-------    ------3------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       79
+ SUB-EXPRESSION (state_q == FProduct)
+                ----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       156
+ EXPRESSION (start &amp;&amp; ((!factors_valid)))
+             --1--    ---------2--------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<hr>
+<a name="Toggle"></a>
+Toggle Coverage for Module : <a href="mod12.html" >wm_factor</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s8">
+<td>Totals</td>
+<td class="rt">34</td>
+<td class="rt">29</td>
+<td class="rt">85.29 </td>
+</tr><tr class="s9">
+<td>Total Bits</td>
+<td class="rt">650</td>
+<td class="rt">638</td>
+<td class="rt">98.15 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 0->1</td>
+<td class="rt">325</td>
+<td class="rt">319</td>
+<td class="rt">98.15 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 1->0</td>
+<td class="rt">325</td>
+<td class="rt">319</td>
+<td class="rt">98.15 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
+<td>Ports</td>
+<td class="rt">15</td>
+<td class="rt">15</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Port Bits</td>
+<td class="rt">222</td>
+<td class="rt">222</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 0->1</td>
+<td class="rt">111</td>
+<td class="rt">111</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 1->0</td>
+<td class="rt">111</td>
+<td class="rt">111</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s7">
+<td>Signals</td>
+<td class="rt">19</td>
+<td class="rt">14</td>
+<td class="rt">73.68 </td>
+</tr><tr class="s9">
+<td>Signal Bits</td>
+<td class="rt">428</td>
+<td class="rt">416</td>
+<td class="rt">97.20 </td>
+</tr><tr class="s9">
+<td nowrap>Signal Bits 0->1</td>
+<td class="rt">214</td>
+<td class="rt">208</td>
+<td class="rt">97.20 </td>
+</tr><tr class="s9">
+<td nowrap>Signal Bits 1->0</td>
+<td class="rt">214</td>
+<td class="rt">208</td>
+<td class="rt">97.20 </td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Port Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Direction</td></tr><tr>
+<td>clk</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>rst_n</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>clear</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>start</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>S[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>D[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>G[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>alpha_min[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>alpha_max[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>beta_min[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>beta_max[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>edge_thr[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>alpha_k[11:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>beta_k[11:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>factors_valid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Signal Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td></tr><tr>
+<td>state_q[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>state_d[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mu_dist[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>edge_block</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>q_q[12:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>exp_value[12:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>e_q[12:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>t_q[9:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>t_q[11:10]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>need_div_q</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>r_is_one</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>r_value[12:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_a[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_b[13:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_p[26:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_p[27]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>mul_p_t[26:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_p_t[27]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>mul_p_fac[26:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_p_fac[27]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>div_start</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>div_done</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>div_quotient[11:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>div_quotient[12]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr></table><br clear=all>
+<hr>
+<a name="FSM"></a>
+FSM Coverage for Module : <a href="mod12.html" >wm_factor</a><br clear=all>
+<table align=left class="noborder">
+<caption><b>Summary for FSM :: state_q</b></caption>
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th><th nowrap width=200></th></tr><tr class="wht">
+<td>States</td>
+<td class="rt">7</td>
+<td class="rt">7</td>
+<td class="rt">100.00</td>
+<td>(Not included in score)</td>
+</tr><tr class="s5">
+<td>Transitions</td>
+<td class="rt">12</td>
+<td class="rt">7</td>
+<td class="rt">58.33 </td>
+<td></td>
+</tr><tr class="wht">
+<td>Sequences</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<b>State, Transition and Sequence Details for FSM :: state_q</b><hr>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">states</td><td>Line No.</td><td class="alfsrt">Covered</td></tr><tr class="uGreen">
+<td nowrap>FAlpha</td>
+<td class="rt">168</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FBeta</td>
+<td class="rt">162</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FDivide</td>
+<td class="rt">171</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FExp</td>
+<td class="rt">160</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FIdle</td>
+<td class="rt">144</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FProduct</td>
+<td class="rt">161</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FSquare</td>
+<td class="rt">157</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<br clear=all>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">transitions</td><td>Line No.</td><td class="alfsrt">Covered</td></tr><tr class="uGreen">
+<td nowrap>FAlpha->FIdle</td>
+<td class="rt">144</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FBeta->FAlpha</td>
+<td class="rt">168</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>FBeta->FIdle</td>
+<td class="rt">144</td>
+<td>Not&nbsp;Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FDivide->FAlpha</td>
+<td class="rt">173</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>FDivide->FIdle</td>
+<td class="rt">144</td>
+<td>Not&nbsp;Covered</td>
+</tr><tr class="uRed">
+<td nowrap>FExp->FIdle</td>
+<td class="rt">144</td>
+<td>Not&nbsp;Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FExp->FProduct</td>
+<td class="rt">161</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FIdle->FSquare</td>
+<td class="rt">157</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FProduct->FBeta</td>
+<td class="rt">162</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>FProduct->FIdle</td>
+<td class="rt">144</td>
+<td>Not&nbsp;Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>FSquare->FExp</td>
+<td class="rt">160</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>FSquare->FIdle</td>
+<td class="rt">144</td>
+<td>Not&nbsp;Covered</td>
+</tr></table><br clear=all>
+<br clear=all>
+<hr>
+<a name="Branch"></a>
+Branch Coverage for Module : <a href="mod12.html" >wm_factor</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
+<td>Branches</td>
+<td></td>
+<td class="rt">33</td>
+<td class="rt">33</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">73</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">77</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>CASE</td>
+<td class="rt">109</td>
+<td class="rt">5</td>
+<td class="rt">5</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">143</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>CASE</td>
+<td class="rt">154</td>
+<td class="rt">11</td>
+<td class="rt">11</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">184</td>
+<td class="rt">11</td>
+<td class="rt">11</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+73         	assign mu_dist    = S[`WM_SUM_W-1] ? (S - HALF) : (HALF - S);
+           	                                   <font color = "green">-1-</font>  
+           	                                   <font color = "green">==></font>  
+           	                                   <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+77         	assign r_value    = need_div_q ? div_quotient : ONE;
+           	                               <font color = "green">-1-</font>  
+           	                               <font color = "green">==></font>  
+           	                               <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+109        		case (state_q)
+           		<font color = "green">-1-</font>  
+110        			FSquare: begin
+111        				mul_a = mu_dist;
+           <font color = "green">				==></font>
+112        				mul_b = mu_dist;
+113        			end
+114        
+115        			FProduct: begin
+116        				mul_a = D;
+           <font color = "green">				==></font>
+117        				mul_b = {1'b0, ONE - e_q};
+118        			end
+119        
+120        			FBeta: begin
+121        				mul_a = {6'b0, beta_max - beta_min};
+           <font color = "green">				==></font>
+122        				mul_b = {2'b0, t_q};
+123        			end
+124        
+125        			FAlpha: begin
+126        				mul_a = {6'b0, alpha_max - alpha_min};
+           <font color = "green">				==></font>
+127        				mul_b = {1'b0, r_value};
+128        			end
+129        
+130        			default: begin
+           <font color = "green">			==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>FSquare </td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FProduct </td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FBeta </td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FAlpha </td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>default</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+143        		if (!rst_n)
+           		<font color = "green">-1-</font>  
+144        			state_q <= FIdle;
+           <font color = "green">			==></font>
+145        		else
+146        			state_q <= state_d;
+           <font color = "green">			==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+154        		case (state_q)
+           		<font color = "green">-1-</font>  
+155        			FIdle: begin
+156        				if (start && !factors_valid)
+           				<font color = "green">-2-</font>  
+157        					state_d = FSquare;
+           <font color = "green">					==></font>
+           					MISSING_ELSE
+           <font color = "green">					==></font>
+158        			end
+159        
+160        			FSquare:  state_d = FExp;
+           <font color = "green">			==></font>
+161        			FExp:     state_d = FProduct;
+           <font color = "green">			==></font>
+162        			FProduct: state_d = FBeta;
+           <font color = "green">			==></font>
+163        
+164        			FBeta: begin
+165        				if (need_div_q)
+           				<font color = "green">-3-</font>  
+166        					state_d = FDivide;
+           <font color = "green">					==></font>
+167        				else
+168        					state_d = FAlpha;
+           <font color = "green">					==></font>
+169        			end
+170        
+171        			FDivide: begin
+172        				if (div_done)
+           				<font color = "green">-4-</font>  
+173        					state_d = FAlpha;
+           <font color = "green">					==></font>
+           					MISSING_ELSE
+           <font color = "green">					==></font>
+174        			end
+175        
+176        			FAlpha:   state_d = FIdle;
+           <font color = "green">			==></font>
+177        			default:  state_d = FIdle;
+           <font color = "green">			==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>FIdle </td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FIdle </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FSquare </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FExp </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FProduct </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FBeta </td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FBeta </td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FDivide </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FDivide </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>FAlpha </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+184        		if (!rst_n) begin
+           		<font color = "green">-1-</font>  
+185        			q_q           <= '0;
+           <font color = "green">			==></font>
+186        			e_q           <= '0;
+187        			t_q           <= '0;
+188        			need_div_q    <= 1'b0;
+189        			alpha_k       <= '0;
+190        			beta_k        <= '0;
+191        			factors_valid <= 1'b0;
+192        
+193        		end else begin
+194        
+195        			if (clear)
+           			<font color = "green">-2-</font>  
+196        				factors_valid <= 1'b0;
+           <font color = "green">				==></font>
+           				MISSING_ELSE
+           <font color = "green">				==></font>
+197        
+198        			case (state_q)
+           			<font color = "green">-3-</font>  
+199        
+200        				// q * 2^14 = mu_dist^2 / 2^14
+201        				FSquare: begin
+202        					q_q <= mul_p[26:14];
+           <font color = "green">					==></font>
+203        				end
+204        
+205        				FExp: begin
+206        					e_q <= exp_value;
+           <font color = "green">					==></font>
+207        				end
+208        
+209        				FProduct: begin
+210        					t_q        <= mul_p_t[24:13];
+           <font color = "green">					==></font>
+211        					need_div_q <= div_start;
+212        				end
+213        
+214        				FBeta: begin
+215        					if (edge_block)
+           					<font color = "green">-4-</font>  
+216        						beta_k <= {beta_max, 4'b0};
+           <font color = "green">						==></font>
+217        					else
+218        						beta_k <= {beta_min, 4'b0} + mul_p_fac[19:8];
+           <font color = "green">						==></font>
+219        				end
+220        
+221        				FAlpha: begin
+222        					if (edge_block)
+           					<font color = "green">-5-</font>  
+223        						alpha_k <= {alpha_min, 4'b0};
+           <font color = "green">						==></font>
+224        					else
+225        						alpha_k <= {alpha_min, 4'b0} + mul_p_fac[19:8];
+           <font color = "green">						==></font>
+226        
+227        					factors_valid <= 1'b1;
+228        				end
+229        
+230        				default: begin
+           <font color = "green">				==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FSquare </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FExp </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FProduct </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FBeta </td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FBeta </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FAlpha </td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>FAlpha </td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="inst_tag_12">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+  <ul name="tag_wm_factor">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

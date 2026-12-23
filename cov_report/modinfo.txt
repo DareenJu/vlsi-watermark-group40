@@ -1,0 +1,4195 @@
+===============================================================================
+Module : wm_factor
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_factor.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     tb_top.dut.u_factor 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_factor
+
+             Line No.   Total   Covered  Percent
+TOTAL                       50       50   100.00
+ALWAYS            106       11       11   100.00
+ALWAYS            143        3        3   100.00
+ALWAYS            152       14       14   100.00
+ALWAYS            184       22       22   100.00
+
+105                     	always_comb begin
+106        1/1          		mul_a = '0;
+107        1/1          		mul_b = '0;
+108                     
+109        1/1          		case (state_q)
+110                     			FSquare: begin
+111        1/1          				mul_a = mu_dist;
+112        1/1          				mul_b = mu_dist;
+113                     			end
+114                     
+115                     			FProduct: begin
+116        1/1          				mul_a = D;
+117        1/1          				mul_b = {1'b0, ONE - e_q};
+118                     			end
+119                     
+120                     			FBeta: begin
+121        1/1          				mul_a = {6'b0, beta_max - beta_min};
+122        1/1          				mul_b = {2'b0, t_q};
+123                     			end
+124                     
+125                     			FAlpha: begin
+126        1/1          				mul_a = {6'b0, alpha_max - alpha_min};
+127        1/1          				mul_b = {1'b0, r_value};
+128                     			end
+129                     
+130                     			default: begin
+131                     			end
+132                     		endcase
+133                     	end
+134                     
+135                     	// Operands widened to the product width
+136                     	assign mul_p     = {14'b0, mul_a} * {14'b0, mul_b};
+137                     	assign mul_p_t   = mul_p + 28'd4096;   // Round before >> 13
+138                     	assign mul_p_fac = mul_p + 28'd128;    // Round before >> 8
+139                     
+140                     	// State register
+141                     
+142                     	always_ff @(posedge clk or negedge rst_n) begin
+143        1/1          		if (!rst_n)
+144        1/1          			state_q <= FIdle;
+145                     		else
+146        1/1          			state_q <= state_d;
+147                     	end
+148                     
+149                     	// Next-state logic
+150                     
+151                     	always_comb begin
+152        1/1          		state_d = state_q;
+153                     
+154        1/1          		case (state_q)
+155                     			FIdle: begin
+156        1/1          				if (start && !factors_valid)
+157        1/1          					state_d = FSquare;
+                        MISSING_ELSE
+158                     			end
+159                     
+160        1/1          			FSquare:  state_d = FExp;
+161        1/1          			FExp:     state_d = FProduct;
+162        1/1          			FProduct: state_d = FBeta;
+163                     
+164                     			FBeta: begin
+165        1/1          				if (need_div_q)
+166        1/1          					state_d = FDivide;
+167                     				else
+168        1/1          					state_d = FAlpha;
+169                     			end
+170                     
+171                     			FDivide: begin
+172        1/1          				if (div_done)
+173        1/1          					state_d = FAlpha;
+                        MISSING_ELSE
+174                     			end
+175                     
+176        1/1          			FAlpha:   state_d = FIdle;
+177        1/1          			default:  state_d = FIdle;
+178                     		endcase
+179                     	end
+180                     
+181                     	// Datapath registers
+182                     
+183                     	always_ff @(posedge clk or negedge rst_n) begin
+184        1/1          		if (!rst_n) begin
+185        1/1          			q_q           <= '0;
+186        1/1          			e_q           <= '0;
+187        1/1          			t_q           <= '0;
+188        1/1          			need_div_q    <= 1'b0;
+189        1/1          			alpha_k       <= '0;
+190        1/1          			beta_k        <= '0;
+191        1/1          			factors_valid <= 1'b0;
+192                     
+193                     		end else begin
+194                     
+195        1/1          			if (clear)
+196        1/1          				factors_valid <= 1'b0;
+                        MISSING_ELSE
+197                     
+198        1/1          			case (state_q)
+199                     
+200                     				// q * 2^14 = mu_dist^2 / 2^14
+201                     				FSquare: begin
+202        1/1          					q_q <= mul_p[26:14];
+203                     				end
+204                     
+205                     				FExp: begin
+206        1/1          					e_q <= exp_value;
+207                     				end
+208                     
+209                     				FProduct: begin
+210        1/1          					t_q        <= mul_p_t[24:13];
+211        1/1          					need_div_q <= div_start;
+212                     				end
+213                     
+214                     				FBeta: begin
+215        1/1          					if (edge_block)
+216        1/1          						beta_k <= {beta_max, 4'b0};
+217                     					else
+218        1/1          						beta_k <= {beta_min, 4'b0} + mul_p_fac[19:8];
+219                     				end
+220                     
+221                     				FAlpha: begin
+222        1/1          					if (edge_block)
+223        1/1          						alpha_k <= {alpha_min, 4'b0};
+224                     					else
+225        1/1          						alpha_k <= {alpha_min, 4'b0} + mul_p_fac[19:8];
+226                     
+227        1/1          					factors_valid <= 1'b1;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_factor
+
+               Total   Covered  Percent
+Conditions         13       13   100.00
+Logical            13       13   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       156
+ EXPRESSION (start && ((!factors_valid)))
+             --1--    ---------2--------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       73
+ EXPRESSION (S[(14 - 1)] ? ((S - HALF)) : ((HALF - S)))
+             -----1-----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       77
+ EXPRESSION (need_div_q ? div_quotient : ONE)
+             -----1----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       79
+ EXPRESSION ((state_q == FProduct) && ((!edge_block)) && ((!r_is_one)))
+             ----------1----------    -------2-------    ------3------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       79
+ SUB-EXPRESSION (state_q == FProduct)
+                ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_factor
+                Total Covered Percent 
+Totals          34    29      85.29   
+Total Bits      650   638     98.15   
+Total Bits 0->1 325   319     98.15   
+Total Bits 1->0 325   319     98.15   
+
+                              
+Ports          15  15  100.00 
+Port Bits      222 222 100.00 
+Port Bits 0->1 111 111 100.00 
+Port Bits 1->0 111 111 100.00 
+
+                                
+Signals          19  14  73.68  
+Signal Bits      428 416 97.20  
+Signal Bits 0->1 214 208 97.20  
+Signal Bits 1->0 214 208 97.20  
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+clear          Yes    Yes         Yes         INPUT     
+start          Yes    Yes         Yes         INPUT     
+S[13:0]        Yes    Yes         Yes         INPUT     
+D[13:0]        Yes    Yes         Yes         INPUT     
+G[13:0]        Yes    Yes         Yes         INPUT     
+alpha_min[7:0] Yes    Yes         Yes         INPUT     
+alpha_max[7:0] Yes    Yes         Yes         INPUT     
+beta_min[7:0]  Yes    Yes         Yes         INPUT     
+beta_max[7:0]  Yes    Yes         Yes         INPUT     
+edge_thr[7:0]  Yes    Yes         Yes         INPUT     
+alpha_k[11:0]  Yes    Yes         Yes         OUTPUT    
+beta_k[11:0]   Yes    Yes         Yes         OUTPUT    
+factors_valid  Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+state_q[2:0]       Yes    Yes         Yes         
+state_d[2:0]       Yes    Yes         Yes         
+mu_dist[13:0]      Yes    Yes         Yes         
+edge_block         Yes    Yes         Yes         
+q_q[12:0]          Yes    Yes         Yes         
+exp_value[12:0]    Yes    Yes         Yes         
+e_q[12:0]          Yes    Yes         Yes         
+t_q[9:0]           Yes    Yes         Yes         
+t_q[11:10]         No     No          No          
+need_div_q         Yes    Yes         Yes         
+r_is_one           Yes    Yes         Yes         
+r_value[12:0]      Yes    Yes         Yes         
+mul_a[13:0]        Yes    Yes         Yes         
+mul_b[13:0]        Yes    Yes         Yes         
+mul_p[26:0]        Yes    Yes         Yes         
+mul_p[27]          No     No          No          
+mul_p_t[26:0]      Yes    Yes         Yes         
+mul_p_t[27]        No     No          No          
+mul_p_fac[26:0]    Yes    Yes         Yes         
+mul_p_fac[27]      No     No          No          
+div_start          Yes    Yes         Yes         
+div_done           Yes    Yes         Yes         
+div_quotient[11:0] Yes    Yes         Yes         
+div_quotient[12]   No     No          No          
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : wm_factor
+Summary for FSM :: state_q
+            Total Covered Percent                         
+States      7     7       100.00  (Not included in score) 
+Transitions 12    7       58.33                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state_q
+-------------------------------------------------------------------------------
+states   Line No. Covered 
+FAlpha   168      Covered 
+FBeta    162      Covered 
+FDivide  171      Covered 
+FExp     160      Covered 
+FIdle    144      Covered 
+FProduct 161      Covered 
+FSquare  157      Covered 
+
+transitions     Line No. Covered     
+FAlpha->FIdle   144      Covered     
+FBeta->FAlpha   168      Covered     
+FBeta->FIdle    144      Not Covered 
+FDivide->FAlpha 173      Covered     
+FDivide->FIdle  144      Not Covered 
+FExp->FIdle     144      Not Covered 
+FExp->FProduct  161      Covered     
+FIdle->FSquare  157      Covered     
+FProduct->FBeta 162      Covered     
+FProduct->FIdle 144      Not Covered 
+FSquare->FExp   160      Covered     
+FSquare->FIdle  144      Not Covered 
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_factor
+         Line No. Total Covered Percent 
+Branches          33    33      100.00  
+TERNARY  73       2     2       100.00  
+TERNARY  77       2     2       100.00  
+CASE     109      5     5       100.00  
+IF       143      2     2       100.00  
+CASE     154      11    11      100.00  
+IF       184      11    11      100.00  
+
+
+73         	assign mu_dist    = S[`WM_SUM_W-1] ? (S - HALF) : (HALF - S);
+           	                                   -1-  
+           	                                   ==>  
+           	                                   ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+77         	assign r_value    = need_div_q ? div_quotient : ONE;
+           	                               -1-  
+           	                               ==>  
+           	                               ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+109        		case (state_q)
+           		-1-  
+110        			FSquare: begin
+111        				mul_a = mu_dist;
+           				==>
+112        				mul_b = mu_dist;
+113        			end
+114        
+115        			FProduct: begin
+116        				mul_a = D;
+           				==>
+117        				mul_b = {1'b0, ONE - e_q};
+118        			end
+119        
+120        			FBeta: begin
+121        				mul_a = {6'b0, beta_max - beta_min};
+           				==>
+122        				mul_b = {2'b0, t_q};
+123        			end
+124        
+125        			FAlpha: begin
+126        				mul_a = {6'b0, alpha_max - alpha_min};
+           				==>
+127        				mul_b = {1'b0, r_value};
+128        			end
+129        
+130        			default: begin
+           			==>
+
+Branches:
+
+-1-       Status  
+FSquare   Covered 
+FProduct  Covered 
+FBeta     Covered 
+FAlpha    Covered 
+default   Covered 
+
+
+143        		if (!rst_n)
+           		-1-  
+144        			state_q <= FIdle;
+           			==>
+145        		else
+146        			state_q <= state_d;
+           			==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+154        		case (state_q)
+           		-1-  
+155        			FIdle: begin
+156        				if (start && !factors_valid)
+           				-2-  
+157        					state_d = FSquare;
+           					==>
+           					MISSING_ELSE
+           					==>
+158        			end
+159        
+160        			FSquare:  state_d = FExp;
+           			==>
+161        			FExp:     state_d = FProduct;
+           			==>
+162        			FProduct: state_d = FBeta;
+           			==>
+163        
+164        			FBeta: begin
+165        				if (need_div_q)
+           				-3-  
+166        					state_d = FDivide;
+           					==>
+167        				else
+168        					state_d = FAlpha;
+           					==>
+169        			end
+170        
+171        			FDivide: begin
+172        				if (div_done)
+           				-4-  
+173        					state_d = FAlpha;
+           					==>
+           					MISSING_ELSE
+           					==>
+174        			end
+175        
+176        			FAlpha:   state_d = FIdle;
+           			==>
+177        			default:  state_d = FIdle;
+           			==>
+
+Branches:
+
+-1-       -2- -3- -4- Status  
+FIdle     1   -   -   Covered 
+FIdle     0   -   -   Covered 
+FSquare   -   -   -   Covered 
+FExp      -   -   -   Covered 
+FProduct  -   -   -   Covered 
+FBeta     -   1   -   Covered 
+FBeta     -   0   -   Covered 
+FDivide   -   -   1   Covered 
+FDivide   -   -   0   Covered 
+FAlpha    -   -   -   Covered 
+default   -   -   -   Covered 
+
+
+184        		if (!rst_n) begin
+           		-1-  
+185        			q_q           <= '0;
+           			==>
+186        			e_q           <= '0;
+187        			t_q           <= '0;
+188        			need_div_q    <= 1'b0;
+189        			alpha_k       <= '0;
+190        			beta_k        <= '0;
+191        			factors_valid <= 1'b0;
+192        
+193        		end else begin
+194        
+195        			if (clear)
+           			-2-  
+196        				factors_valid <= 1'b0;
+           				==>
+           				MISSING_ELSE
+           				==>
+197        
+198        			case (state_q)
+           			-3-  
+199        
+200        				// q * 2^14 = mu_dist^2 / 2^14
+201        				FSquare: begin
+202        					q_q <= mul_p[26:14];
+           					==>
+203        				end
+204        
+205        				FExp: begin
+206        					e_q <= exp_value;
+           					==>
+207        				end
+208        
+209        				FProduct: begin
+210        					t_q        <= mul_p_t[24:13];
+           					==>
+211        					need_div_q <= div_start;
+212        				end
+213        
+214        				FBeta: begin
+215        					if (edge_block)
+           					-4-  
+216        						beta_k <= {beta_max, 4'b0};
+           						==>
+217        					else
+218        						beta_k <= {beta_min, 4'b0} + mul_p_fac[19:8];
+           						==>
+219        				end
+220        
+221        				FAlpha: begin
+222        					if (edge_block)
+           					-5-  
+223        						alpha_k <= {alpha_min, 4'b0};
+           						==>
+224        					else
+225        						alpha_k <= {alpha_min, 4'b0} + mul_p_fac[19:8];
+           						==>
+226        
+227        					factors_valid <= 1'b1;
+228        				end
+229        
+230        				default: begin
+           				==>
+
+Branches:
+
+-1- -2- -3-       -4- -5- Status  
+1   -   -         -   -   Covered 
+0   1   -         -   -   Covered 
+0   0   -         -   -   Covered 
+0   -   FSquare   -   -   Covered 
+0   -   FExp      -   -   Covered 
+0   -   FProduct  -   -   Covered 
+0   -   FBeta     1   -   Covered 
+0   -   FBeta     0   -   Covered 
+0   -   FAlpha    -   1   Covered 
+0   -   FAlpha    -   0   Covered 
+0   -   default   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_factor
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 90.49 100.00 100.00  94.11  58.33 100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     wm_factor 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 96.40 100.00 100.00  85.59 --     100.00 --     u_divider 
+ 96.35 100.00 --      89.04 --     100.00 --     u_exp     
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_controller
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_controller.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     tb_top.dut.u_controller 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_controller
+
+             Line No.   Total   Covered  Percent
+TOTAL                       61       61   100.00
+ALWAYS             87       10       10   100.00
+ALWAYS            105       22       22   100.00
+ALWAYS            174       29       29   100.00
+
+86                      	always_ff @(posedge clk or negedge rst_n) begin
+87         1/1          		if (!rst_n) begin
+88         1/1          			state_q     <= Init;
+89         1/1          			in_flight_q <= '0;
+90         1/1          			cfg_err_q   <= 1'b0;
+91                      		end else begin
+92         1/1          			state_q   <= state_d;
+93         1/1          			cfg_err_q <= (state_q == Init) && start && !cfg_valid;
+94                      
+95         1/1          			if (pixel_read && !write_advance)
+96         1/1          				in_flight_q <= in_flight_q + 1'b1;
+97         1/1          			else if (!pixel_read && write_advance)
+98         1/1          				in_flight_q <= in_flight_q - 1'b1;
+                        MISSING_ELSE
+99                      		end
+100                     	end
+101                     
+102                     	// Next-state logic
+103                     
+104                     	always_comb begin
+105        1/1          		state_d = state_q;
+106                     
+107        1/1          		case (state_q)
+108                     
+109                     			Init: begin
+110        1/1          				if (start && cfg_valid) begin
+111        1/1          					if (mode)
+112        1/1          						state_d = ReadBlock;
+113                     					else
+114        1/1          						state_d = ReadPixel;
+115                     				end
+                        MISSING_ELSE
+116                     			end
+117                     
+118                     			// ----- Algorithm 1 -----
+119                     
+120                     			ReadPixel: begin
+121        1/1          				if (read_advance && read_last)
+122        1/1          					state_d = WritePixel;
+                        MISSING_ELSE
+123                     			end
+124                     
+125                     			WritePixel: begin
+126                     				// Last write accepted: image is complete
+127        1/1          				if (write_advance && write_last)
+128        1/1          					state_d = DisplayImage;
+                        MISSING_ELSE
+129                     			end
+130                     
+131                     			// ----- Algorithm 2 -----
+132                     
+133                     			ReadBlock: begin
+134                     				// 64th read of the block accepted
+135        1/1          				if (read_advance && block_read_last)
+136        1/1          					state_d = CalcFactor;
+                        MISSING_ELSE
+137                     			end
+138                     
+139                     			CalcFactor: begin
+140        1/1          				if (factors_valid)
+141        1/1          					state_d = WriteBlock;
+                        MISSING_ELSE
+142                     			end
+143                     
+144                     			WriteBlock: begin
+145                     				// 64th read of the second pass accepted
+146        1/1          				if (read_advance && block_read_last)
+147        1/1          					state_d = DrainBlock;
+                        MISSING_ELSE
+148                     			end
+149                     
+150                     			DrainBlock: begin
+151                     				// 64th write of the block accepted
+152        1/1          				if (write_advance && block_write_last) begin
+153        1/1          					if (write_last)
+154        1/1          						state_d = DisplayImage;
+155                     					else
+156        1/1          						state_d = ReadBlock;
+157                     				end
+                        MISSING_ELSE
+158                     			end
+159                     
+160                     			DisplayImage: begin
+161        1/1          				state_d = Init;
+162                     			end
+163                     
+164        1/1          			default: state_d = Init;
+165                     
+166                     		endcase
+167                     	end
+168                     
+169                     	// Output logic
+170                     
+171                     	always_comb begin
+172                     
+173                     		// Default assignments
+174        1/1          		busy          = 1'b1;
+175        1/1          		done          = 1'b0;
+176        1/1          		cfg_capture   = 1'b0;
+177                     
+178        1/1          		rd_req        = 1'b0;
+179        1/1          		wr_req        = 1'b0;
+180        1/1          		read_rewind   = 1'b0;
+181                     
+182        1/1          		stats_enable  = 1'b0;
+183        1/1          		factor_start  = 1'b0;
+184        1/1          		pixel_enable  = 1'b0;
+185                     
+186        1/1          		case (state_q)
+187                     
+188                     			Init: begin
+189        1/1          				busy = 1'b0;
+190                     
+191        1/1          				if (start && cfg_valid)
+192        1/1          					cfg_capture = 1'b1;
+                        MISSING_ELSE
+193                     			end
+194                     
+195                     			// ----- Algorithm 1 -----
+196                     
+197                     			ReadPixel: begin
+198        1/1          				rd_req       = can_read;
+199        1/1          				pixel_enable = rd_valid;
+200                     
+201                     				// Write finished pixels at the same time
+202        1/1          				wr_req       = buffer_valid;
+203                     			end
+204                     
+205                     			WritePixel: begin
+206        1/1          				pixel_enable = rd_valid;
+207        1/1          				wr_req       = buffer_valid;
+208                     			end
+209                     
+210                     			// ----- Algorithm 2 -----
+211                     
+212                     			ReadBlock: begin
+213                     				// First pass: the data goes to the statistics
+214        1/1          				rd_req       = 1'b1;
+215        1/1          				read_rewind  = 1'b1;
+216        1/1          				stats_enable = rd_valid;
+217                     			end
+218                     
+219                     			CalcFactor: begin
+220        1/1          				stats_enable = rd_valid;
+221        1/1          				factor_start = stats_valid;
+222                     			end
+223                     
+224                     			WriteBlock: begin
+225        1/1          				rd_req       = can_read;
+226        1/1          				pixel_enable = rd_valid;
+227        1/1          				wr_req       = buffer_valid;
+228                     			end
+229                     
+230                     			DrainBlock: begin
+231        1/1          				pixel_enable = rd_valid;
+232        1/1          				wr_req       = buffer_valid;
+233                     			end
+234                     
+235                     			DisplayImage: begin
+236                     				// busy is still 1 in the done cycle
+237        1/1          				done = 1'b1;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_controller
+
+               Total   Covered  Percent
+Conditions         55       55   100.00
+Logical            55       55   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       93
+ EXPRESSION ((state_q == Init) && start && ((!cfg_valid)))
+             --------1--------    --2--    -------3------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       93
+ SUB-EXPRESSION (state_q == Init)
+                --------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       95
+ EXPRESSION (pixel_read && ((!write_advance)))
+             -----1----    ---------2--------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       97
+ EXPRESSION (((!pixel_read)) && write_advance)
+             -------1-------    ------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       110
+ EXPRESSION (start && cfg_valid)
+             --1--    ----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       121
+ EXPRESSION (read_advance && read_last)
+             ------1-----    ----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       127
+ EXPRESSION (write_advance && write_last)
+             ------1------    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       135
+ EXPRESSION (read_advance && block_read_last)
+             ------1-----    -------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       146
+ EXPRESSION (read_advance && block_read_last)
+             ------1-----    -------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       152
+ EXPRESSION (write_advance && block_write_last)
+             ------1------    --------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       191
+ EXPRESSION (start && cfg_valid)
+             --1--    ----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       78
+ EXPRESSION (in_flight_q != 4'(BUF_DEPTH))
+            ---------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       79
+ EXPRESSION (read_advance && (state_q != ReadBlock))
+             ------1-----    -----------2----------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       79
+ SUB-EXPRESSION (state_q != ReadBlock)
+                -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       81
+ EXPRESSION (rd_req && rd_gnt)
+             ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       82
+ EXPRESSION (wr_req && wr_gnt)
+             ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       246
+ EXPRESSION (cfg_capture || ((state_q == DrainBlock) && write_advance && block_write_last))
+             -----1-----    -------------------------------2------------------------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       246
+ SUB-EXPRESSION ((state_q == DrainBlock) && write_advance && block_write_last)
+                 -----------1-----------    ------2------    --------3-------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       246
+ SUB-EXPRESSION (state_q == DrainBlock)
+                -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_controller
+                Total Covered Percent 
+Totals          34    34      100.00  
+Total Bits      82    82      100.00  
+Total Bits 0->1 41    41      100.00  
+Total Bits 1->0 41    41      100.00  
+
+                            
+Ports          28 28 100.00 
+Port Bits      56 56 100.00 
+Port Bits 0->1 28 28 100.00 
+Port Bits 1->0 28 28 100.00 
+
+                              
+Signals          6  6  100.00 
+Signal Bits      26 26 100.00 
+Signal Bits 0->1 13 13 100.00 
+Signal Bits 1->0 13 13 100.00 
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst_n            Yes    Yes         Yes         INPUT     
+start            Yes    Yes         Yes         INPUT     
+mode             Yes    Yes         Yes         INPUT     
+cfg_valid        Yes    Yes         Yes         INPUT     
+rd_gnt           Yes    Yes         Yes         INPUT     
+rd_valid         Yes    Yes         Yes         INPUT     
+wr_gnt           Yes    Yes         Yes         INPUT     
+read_last        Yes    Yes         Yes         INPUT     
+write_last       Yes    Yes         Yes         INPUT     
+block_read_last  Yes    Yes         Yes         INPUT     
+block_write_last Yes    Yes         Yes         INPUT     
+stats_valid      Yes    Yes         Yes         INPUT     
+factors_valid    Yes    Yes         Yes         INPUT     
+buffer_valid     Yes    Yes         Yes         INPUT     
+busy             Yes    Yes         Yes         OUTPUT    
+done             Yes    Yes         Yes         OUTPUT    
+cfg_err          Yes    Yes         Yes         OUTPUT    
+cfg_capture      Yes    Yes         Yes         OUTPUT    
+rd_req           Yes    Yes         Yes         OUTPUT    
+wr_req           Yes    Yes         Yes         OUTPUT    
+read_advance     Yes    Yes         Yes         OUTPUT    
+write_advance    Yes    Yes         Yes         OUTPUT    
+read_rewind      Yes    Yes         Yes         OUTPUT    
+block_clear      Yes    Yes         Yes         OUTPUT    
+stats_enable     Yes    Yes         Yes         OUTPUT    
+factor_start     Yes    Yes         Yes         OUTPUT    
+pixel_enable     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+state_q[2:0]     Yes    Yes         Yes         
+state_d[2:0]     Yes    Yes         Yes         
+in_flight_q[3:0] Yes    Yes         Yes         
+can_read         Yes    Yes         Yes         
+cfg_err_q        Yes    Yes         Yes         
+pixel_read       Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : wm_controller
+Summary for FSM :: state_q
+            Total Covered Percent                         
+States      8     8       100.00  (Not included in score) 
+Transitions 16    13      81.25                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state_q
+-------------------------------------------------------------------------------
+states       Line No. Covered 
+CalcFactor   136      Covered 
+DisplayImage 128      Covered 
+DrainBlock   147      Covered 
+Init         88       Covered 
+ReadBlock    112      Covered 
+ReadPixel    114      Covered 
+WriteBlock   141      Covered 
+WritePixel   122      Covered 
+
+transitions              Line No. Covered     
+CalcFactor->Init         88       Not Covered 
+CalcFactor->WriteBlock   141      Covered     
+DisplayImage->Init       88       Covered     
+DrainBlock->DisplayImage 154      Covered     
+DrainBlock->Init         88       Not Covered 
+DrainBlock->ReadBlock    156      Covered     
+Init->ReadBlock          112      Covered     
+Init->ReadPixel          114      Covered     
+ReadBlock->CalcFactor    136      Covered     
+ReadBlock->Init          88       Covered     
+ReadPixel->Init          88       Covered     
+ReadPixel->WritePixel    122      Covered     
+WriteBlock->DrainBlock   147      Covered     
+WriteBlock->Init         88       Covered     
+WritePixel->DisplayImage 128      Covered     
+WritePixel->Init         88       Not Covered 
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_controller
+         Line No. Total Covered Percent 
+Branches          32    32      100.00  
+IF       87       4     4       100.00  
+CASE     107      18    18      100.00  
+CASE     186      10    10      100.00  
+
+
+87         		if (!rst_n) begin
+           		-1-  
+88         			state_q     <= Init;
+           			==>
+89         			in_flight_q <= '0;
+90         			cfg_err_q   <= 1'b0;
+91         		end else begin
+92         			state_q   <= state_d;
+93         			cfg_err_q <= (state_q == Init) && start && !cfg_valid;
+94         
+95         			if (pixel_read && !write_advance)
+           			-2-  
+96         				in_flight_q <= in_flight_q + 1'b1;
+           				==>
+97         			else if (!pixel_read && write_advance)
+           			     -3-  
+98         				in_flight_q <= in_flight_q - 1'b1;
+           				==>
+           				MISSING_ELSE
+           				==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+107        		case (state_q)
+           		-1-  
+108        
+109        			Init: begin
+110        				if (start && cfg_valid) begin
+           				-2-  
+111        					if (mode)
+           					-3-  
+112        						state_d = ReadBlock;
+           						==>
+113        					else
+114        						state_d = ReadPixel;
+           						==>
+115        				end
+           				MISSING_ELSE
+           				==>
+116        			end
+117        
+118        			// ----- Algorithm 1 -----
+119        
+120        			ReadPixel: begin
+121        				if (read_advance && read_last)
+           				-4-  
+122        					state_d = WritePixel;
+           					==>
+           					MISSING_ELSE
+           					==>
+123        			end
+124        
+125        			WritePixel: begin
+126        				// Last write accepted: image is complete
+127        				if (write_advance && write_last)
+           				-5-  
+128        					state_d = DisplayImage;
+           					==>
+           					MISSING_ELSE
+           					==>
+129        			end
+130        
+131        			// ----- Algorithm 2 -----
+132        
+133        			ReadBlock: begin
+134        				// 64th read of the block accepted
+135        				if (read_advance && block_read_last)
+           				-6-  
+136        					state_d = CalcFactor;
+           					==>
+           					MISSING_ELSE
+           					==>
+137        			end
+138        
+139        			CalcFactor: begin
+140        				if (factors_valid)
+           				-7-  
+141        					state_d = WriteBlock;
+           					==>
+           					MISSING_ELSE
+           					==>
+142        			end
+143        
+144        			WriteBlock: begin
+145        				// 64th read of the second pass accepted
+146        				if (read_advance && block_read_last)
+           				-8-  
+147        					state_d = DrainBlock;
+           					==>
+           					MISSING_ELSE
+           					==>
+148        			end
+149        
+150        			DrainBlock: begin
+151        				// 64th write of the block accepted
+152        				if (write_advance && block_write_last) begin
+           				-9-  
+153        					if (write_last)
+           					-10-  
+154        						state_d = DisplayImage;
+           						==>
+155        					else
+156        						state_d = ReadBlock;
+           						==>
+157        				end
+           				MISSING_ELSE
+           				==>
+158        			end
+159        
+160        			DisplayImage: begin
+161        				state_d = Init;
+           				==>
+162        			end
+163        
+164        			default: state_d = Init;
+           			==>
+
+Branches:
+
+-1-           -2- -3- -4- -5- -6- -7- -8- -9- -10- Status  
+Init          1   1   -   -   -   -   -   -   -    Covered 
+Init          1   0   -   -   -   -   -   -   -    Covered 
+Init          0   -   -   -   -   -   -   -   -    Covered 
+ReadPixel     -   -   1   -   -   -   -   -   -    Covered 
+ReadPixel     -   -   0   -   -   -   -   -   -    Covered 
+WritePixel    -   -   -   1   -   -   -   -   -    Covered 
+WritePixel    -   -   -   0   -   -   -   -   -    Covered 
+ReadBlock     -   -   -   -   1   -   -   -   -    Covered 
+ReadBlock     -   -   -   -   0   -   -   -   -    Covered 
+CalcFactor    -   -   -   -   -   1   -   -   -    Covered 
+CalcFactor    -   -   -   -   -   0   -   -   -    Covered 
+WriteBlock    -   -   -   -   -   -   1   -   -    Covered 
+WriteBlock    -   -   -   -   -   -   0   -   -    Covered 
+DrainBlock    -   -   -   -   -   -   -   1   1    Covered 
+DrainBlock    -   -   -   -   -   -   -   1   0    Covered 
+DrainBlock    -   -   -   -   -   -   -   0   -    Covered 
+DisplayImage  -   -   -   -   -   -   -   -   -    Covered 
+default       -   -   -   -   -   -   -   -   -    Covered 
+
+
+186        		case (state_q)
+           		-1-  
+187        
+188        			Init: begin
+189        				busy = 1'b0;
+190        
+191        				if (start && cfg_valid)
+           				-2-  
+192        					cfg_capture = 1'b1;
+           					==>
+           					MISSING_ELSE
+           					==>
+193        			end
+194        
+195        			// ----- Algorithm 1 -----
+196        
+197        			ReadPixel: begin
+198        				rd_req       = can_read;
+           				==>
+199        				pixel_enable = rd_valid;
+200        
+201        				// Write finished pixels at the same time
+202        				wr_req       = buffer_valid;
+203        			end
+204        
+205        			WritePixel: begin
+206        				pixel_enable = rd_valid;
+           				==>
+207        				wr_req       = buffer_valid;
+208        			end
+209        
+210        			// ----- Algorithm 2 -----
+211        
+212        			ReadBlock: begin
+213        				// First pass: the data goes to the statistics
+214        				rd_req       = 1'b1;
+           				==>
+215        				read_rewind  = 1'b1;
+216        				stats_enable = rd_valid;
+217        			end
+218        
+219        			CalcFactor: begin
+220        				stats_enable = rd_valid;
+           				==>
+221        				factor_start = stats_valid;
+222        			end
+223        
+224        			WriteBlock: begin
+225        				rd_req       = can_read;
+           				==>
+226        				pixel_enable = rd_valid;
+227        				wr_req       = buffer_valid;
+228        			end
+229        
+230        			DrainBlock: begin
+231        				pixel_enable = rd_valid;
+           				==>
+232        				wr_req       = buffer_valid;
+233        			end
+234        
+235        			DisplayImage: begin
+236        				// busy is still 1 in the done cycle
+237        				done = 1'b1;
+           				==>
+238        			end
+239        
+240        			default: begin
+           			==>
+
+Branches:
+
+-1-           -2- Status  
+Init          1   Covered 
+Init          0   Covered 
+ReadPixel     -   Covered 
+WritePixel    -   Covered 
+ReadBlock     -   Covered 
+CalcFactor    -   Covered 
+WriteBlock    -   Covered 
+DrainBlock    -   Covered 
+DisplayImage  -   Covered 
+default       -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_controller
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     wm_controller 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_exp
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_exp.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                      
+ 96.35 100.00 --      89.04 --     100.00 --     tb_top.dut.u_factor.u_exp 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_exp
+
+             Line No.   Total   Covered  Percent
+TOTAL                       18       18   100.00
+ROUTINE            15       18       18   100.00
+
+14                      	);
+15         1/1          		case (idx)
+16         1/1          			5'd0:    exp_table = 13'd4096;
+17         1/1          			5'd1:    exp_table = 13'd4032;
+18         1/1          			5'd2:    exp_table = 13'd3970;
+19         1/1          			5'd3:    exp_table = 13'd3908;
+20         1/1          			5'd4:    exp_table = 13'd3848;
+21         1/1          			5'd5:    exp_table = 13'd3788;
+22         1/1          			5'd6:    exp_table = 13'd3729;
+23         1/1          			5'd7:    exp_table = 13'd3672;
+24         1/1          			5'd8:    exp_table = 13'd3615;
+25         1/1          			5'd9:    exp_table = 13'd3559;
+26         1/1          			5'd10:   exp_table = 13'd3503;
+27         1/1          			5'd11:   exp_table = 13'd3449;
+28         1/1          			5'd12:   exp_table = 13'd3396;
+29         1/1          			5'd13:   exp_table = 13'd3343;
+30         1/1          			5'd14:   exp_table = 13'd3291;
+31         1/1          			5'd15:   exp_table = 13'd3240;
+32         1/1          			default: exp_table = 13'd3190;   // idx 16: q = 0.25
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_exp
+                Total Covered Percent 
+Totals          5     3       60.00   
+Total Bits      146   130     89.04   
+Total Bits 0->1 73    65      89.04   
+Total Bits 1->0 73    65      89.04   
+
+                            
+Ports          2  2  100.00 
+Port Bits      52 52 100.00 
+Port Bits 0->1 26 26 100.00 
+Port Bits 1->0 26 26 100.00 
+
+                              
+Signals          3  1  33.33  
+Signal Bits      94 78 82.98  
+Signal Bits 0->1 47 39 82.98  
+Signal Bits 1->0 47 39 82.98  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+q[12:0]         Yes    Yes         Yes         INPUT     
+exp_value[12:0] Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                Toggle Toggle 1->0 Toggle 0->1 
+base[12:0]      Yes    Yes         Yes         
+corr_full[19:0] Yes    Yes         Yes         
+corr_full[20]   No     No          No          
+corr[5:0]       Yes    Yes         Yes         
+corr[12:6]      No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_exp
+         Line No. Total Covered Percent 
+Branches          17    17      100.00  
+CASE     15       17    17      100.00  
+
+
+15         		case (idx)
+           		-1-  
+16         			5'd0:    exp_table = 13'd4096;
+           			==>
+17         			5'd1:    exp_table = 13'd4032;
+           			==>
+18         			5'd2:    exp_table = 13'd3970;
+           			==>
+19         			5'd3:    exp_table = 13'd3908;
+           			==>
+20         			5'd4:    exp_table = 13'd3848;
+           			==>
+21         			5'd5:    exp_table = 13'd3788;
+           			==>
+22         			5'd6:    exp_table = 13'd3729;
+           			==>
+23         			5'd7:    exp_table = 13'd3672;
+           			==>
+24         			5'd8:    exp_table = 13'd3615;
+           			==>
+25         			5'd9:    exp_table = 13'd3559;
+           			==>
+26         			5'd10:   exp_table = 13'd3503;
+           			==>
+27         			5'd11:   exp_table = 13'd3449;
+           			==>
+28         			5'd12:   exp_table = 13'd3396;
+           			==>
+29         			5'd13:   exp_table = 13'd3343;
+           			==>
+30         			5'd14:   exp_table = 13'd3291;
+           			==>
+31         			5'd15:   exp_table = 13'd3240;
+           			==>
+32         			default: exp_table = 13'd3190;   // idx 16: q = 0.25
+           			==>
+
+Branches:
+
+-1-     Status  
+5'b0    Covered 
+5'b1    Covered 
+5'd2    Covered 
+5'd3    Covered 
+5'd4    Covered 
+5'd5    Covered 
+5'd6    Covered 
+5'd7    Covered 
+5'd8    Covered 
+5'd9    Covered 
+5'd10   Covered 
+5'd11   Covered 
+5'd12   Covered 
+5'd13   Covered 
+5'd14   Covered 
+5'd15   Covered 
+default Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_factor.u_exp
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.35 100.00 --      89.04 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 96.35 100.00 --      89.04 --     100.00 --     wm_exp 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     u_factor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_divider
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.40 100.00 100.00  85.59 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_divider.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                          
+ 96.40 100.00 100.00  85.59 --     100.00 --     tb_top.dut.u_factor.u_divider 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_divider
+
+             Line No.   Total   Covered  Percent
+TOTAL                       19       19   100.00
+ALWAYS             35       19       19   100.00
+
+34                      	always_ff @(posedge clk or negedge rst_n) begin
+35         1/1          		if (!rst_n) begin
+36         1/1          			rem_q    <= '0;
+37         1/1          			left_q   <= '0;
+38         1/1          			quotient <= '0;
+39         1/1          			busy     <= 1'b0;
+40         1/1          			done     <= 1'b0;
+41                      
+42         1/1          		end else if (busy) begin
+43         1/1          			rem_q    <= fits ? reduced[DEN_W-1:0] : shifted[DEN_W-1:0];
+44         1/1          			quotient <= {quotient[QUO_W-2:0], fits};
+45         1/1          			left_q   <= left_q - 1'b1;
+46                      
+47         1/1          			if (left_q == CNT_W'(1)) begin
+48         1/1          				busy <= 1'b0;
+49         1/1          				done <= 1'b1;
+50                      			end
+                        MISSING_ELSE
+51                      
+52                      		end else begin
+53         1/1          			done <= 1'b0;
+54                      
+55         1/1          			if (start) begin
+56         1/1          				rem_q    <= DEN_W'(numerator[NUM_W-1:QUO_W]);
+57         1/1          				left_q   <= CNT_W'(QUO_W);
+58         1/1          				quotient <= '0;
+59         1/1          				busy     <= 1'b1;
+60                      			end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_divider
+
+               Total   Covered  Percent
+Conditions          4        4   100.00
+Logical             4        4   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       43
+ EXPRESSION (fits ? reduced[(DEN_W - 1):0] : shifted[(DEN_W - 1):0])
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       47
+ EXPRESSION (left_q == 4'(1))
+            --------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_divider
+                Total Covered Percent 
+Totals          14    10      71.43   
+Total Bits      222   190     85.59   
+Total Bits 0->1 111   95      85.59   
+Total Bits 1->0 111   95      85.59   
+
+                             
+Ports          8   6  75.00  
+Port Bits      116 88 75.86  
+Port Bits 0->1 58  44 75.86  
+Port Bits 1->0 58  44 75.86  
+
+                                
+Signals          6   4   66.67  
+Signal Bits      106 102 96.23  
+Signal Bits 0->1 53  51  96.23  
+Signal Bits 1->0 53  51  96.23  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+rst_n             Yes    Yes         Yes         INPUT     
+start             Yes    Yes         Yes         INPUT     
+numerator[12:0]   No     No          No          INPUT     
+numerator[25:13]  Yes    Yes         Yes         INPUT     
+denominator[13:0] Yes    Yes         Yes         INPUT     
+quotient[11:0]    Yes    Yes         Yes         OUTPUT    
+quotient[12]      No     No          No          OUTPUT    
+busy              Yes    Yes         Yes         OUTPUT    
+done              Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+              Toggle Toggle 1->0 Toggle 0->1 
+rem_q[12:0]   Yes    Yes         Yes         
+rem_q[13]     No     No          No          
+left_q[3:0]   Yes    Yes         Yes         
+bit_idx[3:0]  Yes    Yes         Yes         
+shifted[13:0] Yes    Yes         Yes         
+shifted[14]   No     No          No          
+fits          Yes    Yes         Yes         
+reduced[14:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_divider
+         Line No. Total Covered Percent 
+Branches          7     7       100.00  
+IF       35       7     7       100.00  
+
+
+35         		if (!rst_n) begin
+           		-1-  
+36         			rem_q    <= '0;
+           			==>
+37         			left_q   <= '0;
+38         			quotient <= '0;
+39         			busy     <= 1'b0;
+40         			done     <= 1'b0;
+41         
+42         		end else if (busy) begin
+           		         -2-  
+43         			rem_q    <= fits ? reduced[DEN_W-1:0] : shifted[DEN_W-1:0];
+           			                 -3-  
+           			                 ==>  
+           			                 ==>  
+44         			quotient <= {quotient[QUO_W-2:0], fits};
+45         			left_q   <= left_q - 1'b1;
+46         
+47         			if (left_q == CNT_W'(1)) begin
+           			-4-  
+48         				busy <= 1'b0;
+           				==>
+49         				done <= 1'b1;
+50         			end
+           			MISSING_ELSE
+           			==>
+51         
+52         		end else begin
+53         			done <= 1'b0;
+54         
+55         			if (start) begin
+           			-5-  
+56         				rem_q    <= DEN_W'(numerator[NUM_W-1:QUO_W]);
+           				==>
+57         				left_q   <= CNT_W'(QUO_W);
+58         				quotient <= '0;
+59         				busy     <= 1'b1;
+60         			end
+           			MISSING_ELSE
+           			==>
+
+Branches:
+
+-1- -2- -3- -4- -5- Status  
+1   -   -   -   -   Covered 
+0   1   1   -   -   Covered 
+0   1   0   -   -   Covered 
+0   1   -   1   -   Covered 
+0   1   -   0   -   Covered 
+0   0   -   -   1   Covered 
+0   0   -   -   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_factor.u_divider
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.40 100.00 100.00  85.59 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.40 100.00 100.00  85.59 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 96.40 100.00 100.00  85.59 --     100.00 --     wm_divider 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 91.30 100.00 100.00  98.15  58.33 100.00 --     u_factor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_pixel_datapath
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.72 100.00 100.00  90.88 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_pixel_datapath.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                        
+ 97.72 100.00 100.00  90.88 --     100.00 --     tb_top.dut.u_pixel_datapath 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_pixel_datapath
+
+             Line No.   Total   Covered  Percent
+TOTAL                       24       24   100.00
+ROUTINE            29        1        1   100.00
+ALWAYS             42       10       10   100.00
+ALWAYS             96       13       13   100.00
+
+28                      	);
+29         1/1          		saturate = (value > 13'd255) ? 8'd255 : value[7:0];
+30                      	endfunction
+31                      
+32                      	// Valid bits of stage 1 and stage 2
+33                      	logic s1_valid;
+34                      	logic s2_valid;
+35                      
+36                      	// Stage 3 result before the output register
+37                      	logic [12:0] pixel_value;
+38                      
+39                      	// Valid pipeline and output register
+40                      
+41                      	always_ff @(posedge clk or negedge rst_n) begin
+42         1/1          		if (!rst_n) begin
+43         1/1          			s1_valid     <= 1'b0;
+44         1/1          			s2_valid     <= 1'b0;
+45         1/1          			result_valid <= 1'b0;
+46         1/1          			result_pixel <= 8'd0;
+47                      		end else begin
+48         1/1          			s1_valid     <= pixel_valid;
+49         1/1          			s2_valid     <= s1_valid;
+50         1/1          			result_valid <= s2_valid;
+51                      
+52         1/1          			if (s2_valid)
+53         1/1          				result_pixel <= saturate(pixel_value);
+                        MISSING_ELSE
+54                      		end
+55                      	end
+56                      
+57                      	// Multipliers
+58                      
+59                      	generate
+60                      		if (`WM_SHARE) begin : g_shared
+61                      
+62                      			// One pair of multipliers for both algorithms
+63                      
+64                      			logic [11:0] m1_a;         // alpha_i or beta_k
+65                      			logic [19:0] m1_p;         // M1 product
+66                      			logic [15:0] m2_x;
+67                      			logic [11:0] m2_y;
+68                      			logic [27:0] m2_p;         // M2 product
+69                      
+70                      			logic [19:0] s1_m1;        // Stage 1: M1 product
+71                      			logic [7:0]  s1_host;      // Stage 1: I
+72                      			logic [11:0] s1_f;         // Stage 1: f(I)
+73                      
+74                      			logic [27:0] s2_m2;        // Stage 2: M2 product
+75                      			logic [19:0] s2_carry;
+76                      
+77                      			logic [28:0] addend;       // Term added to M2 in stage 3
+78                      			logic [28:0] rounding;     // Half of the last kept bit
+79                      			logic [28:0] total;        // M2 + addend + rounding
+80                      
+81                      			assign m1_a = mode ? beta_k : {4'b0, alpha_i};
+82                      			assign m1_p = {8'b0, m1_a} * {12'b0, wm_pixel};
+83                      
+84                      			assign m2_x = mode ? {8'b0, s1_host} : s1_m1[15:0];
+85                      			assign m2_y = mode ? alpha_k : s1_f;
+86                      			assign m2_p = {12'b0, m2_x} * {16'b0, m2_y};
+87                      
+88                      			assign addend   = mode ? {9'b0, s2_carry}
+89                      			                       : {4'b0, s2_carry[7:0], 17'b0};
+90                      			assign rounding = mode ? 29'd2048 : 29'd65536;
+91                      			assign total    = {1'b0, s2_m2} + addend + rounding;
+92                      
+93                      			assign pixel_value = mode ? total[24:12] : {1'b0, total[28:17]};
+94                      
+95                      			always_ff @(posedge clk or negedge rst_n) begin
+96         1/1          				if (!rst_n) begin
+97         1/1          					s1_m1    <= '0;
+98         1/1          					s1_host  <= '0;
+99         1/1          					s1_f     <= '0;
+100        1/1          					s2_m2    <= '0;
+101        1/1          					s2_carry <= '0;
+102                     				end else begin
+103        1/1          					if (pixel_valid) begin
+104        1/1          						s1_m1   <= m1_p;
+105        1/1          						s1_host <= host_pixel;
+106        1/1          						s1_f    <= f_value;
+107                     					end
+                        MISSING_ELSE
+108                     
+109        1/1          					if (s1_valid) begin
+110        1/1          						s2_m2    <= m2_p;
+111        1/1          						s2_carry <= mode ? s1_m1 : {12'b0, s1_host};
+112                     					end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_pixel_datapath
+
+               Total   Covered  Percent
+Conditions         16       16   100.00
+Logical            16       16   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       29
+ EXPRESSION ((value > 13'd255) ? 8'd255 : value[7:0])
+             --------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       111
+ EXPRESSION (mode ? g_shared.s1_m1 : ({12'b0, g_shared.s1_host}))
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       81
+ EXPRESSION (mode ? beta_k : ({4'b0, alpha_i}))
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       84
+ EXPRESSION (mode ? ({8'b0, g_shared.s1_host}) : g_shared.s1_m1[15:0])
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       85
+ EXPRESSION (mode ? alpha_k : g_shared.s1_f)
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       88
+ EXPRESSION (mode ? ({9'b0, g_shared.s2_carry}) : ({4'b0, g_shared.s2_carry[7:0], 17'b0}))
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       90
+ EXPRESSION (mode ? 29'd2048 : 29'd65536)
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       93
+ EXPRESSION (mode ? g_shared.total[24:12] : ({1'b0, g_shared.total[28:17]}))
+             --1-
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_pixel_datapath
+                Total Covered Percent 
+Totals          28    25      89.29   
+Total Bits      702   638     90.88   
+Total Bits 0->1 351   319     90.88   
+Total Bits 1->0 351   319     90.88   
+
+                              
+Ports          12  12  100.00 
+Port Bits      146 146 100.00 
+Port Bits 0->1 73  73  100.00 
+Port Bits 1->0 73  73  100.00 
+
+                                
+Signals          16  13  81.25  
+Signal Bits      556 492 88.49  
+Signal Bits 0->1 278 246 88.49  
+Signal Bits 1->0 278 246 88.49  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+rst_n             Yes    Yes         Yes         INPUT     
+mode              Yes    Yes         Yes         INPUT     
+pixel_valid       Yes    Yes         Yes         INPUT     
+host_pixel[7:0]   Yes    Yes         Yes         INPUT     
+wm_pixel[7:0]     Yes    Yes         Yes         INPUT     
+alpha_i[7:0]      Yes    Yes         Yes         INPUT     
+f_value[11:0]     Yes    Yes         Yes         INPUT     
+alpha_k[11:0]     Yes    Yes         Yes         INPUT     
+beta_k[11:0]      Yes    Yes         Yes         INPUT     
+result_pixel[7:0] Yes    Yes         Yes         OUTPUT    
+result_valid      Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                         Toggle Toggle 1->0 Toggle 0->1 
+s1_valid                 Yes    Yes         Yes         
+s2_valid                 Yes    Yes         Yes         
+pixel_value[12:0]        Yes    Yes         Yes         
+g_shared.m1_a[11:0]      Yes    Yes         Yes         
+g_shared.m1_p[19:0]      Yes    Yes         Yes         
+g_shared.m2_x[15:0]      Yes    Yes         Yes         
+g_shared.m2_y[11:0]      Yes    Yes         Yes         
+g_shared.m2_p[27:0]      Yes    Yes         Yes         
+g_shared.s1_m1[19:0]     Yes    Yes         Yes         
+g_shared.s1_host[7:0]    Yes    Yes         Yes         
+g_shared.s1_f[11:0]      Yes    Yes         Yes         
+g_shared.s2_m2[27:0]     Yes    Yes         Yes         
+g_shared.s2_carry[19:0]  Yes    Yes         Yes         
+g_shared.addend[24:0]    Yes    Yes         Yes         
+g_shared.addend[28:25]   No     No          No          
+g_shared.rounding[10:0]  No     No          No          
+g_shared.rounding[11]    Yes    Yes         Yes         
+g_shared.rounding[15:12] No     No          No          
+g_shared.rounding[16]    Yes    Yes         Yes         
+g_shared.rounding[28:17] No     No          No          
+g_shared.total[27:0]     Yes    Yes         Yes         
+g_shared.total[28]       No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_pixel_datapath
+         Line No. Total Covered Percent 
+Branches          23    23      100.00  
+TERNARY  81       2     2       100.00  
+TERNARY  84       2     2       100.00  
+TERNARY  85       2     2       100.00  
+TERNARY  88       2     2       100.00  
+TERNARY  90       2     2       100.00  
+TERNARY  93       2     2       100.00  
+IF       42       3     3       100.00  
+IF       96       6     6       100.00  
+TERNARY  29       2     2       100.00  
+
+
+81         			assign m1_a = mode ? beta_k : {4'b0, alpha_i};
+           			                   -1-  
+           			                   ==>  
+           			                   ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+84         			assign m2_x = mode ? {8'b0, s1_host} : s1_m1[15:0];
+           			                   -1-  
+           			                   ==>  
+           			                   ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+85         			assign m2_y = mode ? alpha_k : s1_f;
+           			                   -1-  
+           			                   ==>  
+           			                   ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+88         			assign addend   = mode ? {9'b0, s2_carry}
+           			                       -1-  
+           			                       ==>  
+           			                       ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+90         			assign rounding = mode ? 29'd2048 : 29'd65536;
+           			                       -1-  
+           			                       ==>  
+           			                       ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+93         			assign pixel_value = mode ? total[24:12] : {1'b0, total[28:17]};
+           			                          -1-  
+           			                          ==>  
+           			                          ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+42         		if (!rst_n) begin
+           		-1-  
+43         			s1_valid     <= 1'b0;
+           			==>
+44         			s2_valid     <= 1'b0;
+45         			result_valid <= 1'b0;
+46         			result_pixel <= 8'd0;
+47         		end else begin
+48         			s1_valid     <= pixel_valid;
+49         			s2_valid     <= s1_valid;
+50         			result_valid <= s2_valid;
+51         
+52         			if (s2_valid)
+           			-2-  
+53         				result_pixel <= saturate(pixel_value);
+           				==>
+           				MISSING_ELSE
+           				==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+96         				if (!rst_n) begin
+           				-1-  
+97         					s1_m1    <= '0;
+           					==>
+98         					s1_host  <= '0;
+99         					s1_f     <= '0;
+100        					s2_m2    <= '0;
+101        					s2_carry <= '0;
+102        				end else begin
+103        					if (pixel_valid) begin
+           					-2-  
+104        						s1_m1   <= m1_p;
+           						==>
+105        						s1_host <= host_pixel;
+106        						s1_f    <= f_value;
+107        					end
+           					MISSING_ELSE
+           					==>
+108        
+109        					if (s1_valid) begin
+           					-3-  
+110        						s2_m2    <= m2_p;
+111        						s2_carry <= mode ? s1_m1 : {12'b0, s1_host};
+           						                 -4-  
+           						                 ==>  
+           						                 ==>  
+112        					end
+           					MISSING_ELSE
+           					==>
+
+Branches:
+
+-1- -2- -3- -4- Status  
+1   -   -   -   Covered 
+0   1   -   -   Covered 
+0   0   -   -   Covered 
+0   -   1   1   Covered 
+0   -   1   0   Covered 
+0   -   0   -   Covered 
+
+
+29         		saturate = (value > 13'd255) ? 8'd255 : value[7:0];
+           		                             -1-  
+           		                             ==>  
+           		                             ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_pixel_datapath
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.72 100.00 100.00  90.88 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.72 100.00 100.00  90.88 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
+ 97.72 100.00 100.00  90.88 --     100.00 --     wm_pixel_datapath 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_wr_addr_gen
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.77 100.00 100.00  91.09 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_wr_addr_gen.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
+ 97.77 100.00 100.00  91.09 --     100.00 --     tb_top.dut.u_wr_addr_gen 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_wr_addr_gen
+
+             Line No.   Total   Covered  Percent
+TOTAL                       32       32   100.00
+ALWAYS             39       32       32   100.00
+
+38                      	always_ff @(posedge clk or negedge rst_n) begin
+39         1/1          		if (!rst_n) begin
+40         1/1          			wr_addr    <= 16'd0;
+41         1/1          			blk_base_q <= 16'd0;
+42         1/1          			px_q       <= 3'd0;
+43         1/1          			py_q       <= 3'd0;
+44         1/1          			bx_q       <= 5'd0;
+45         1/1          			by_q       <= 5'd0;
+46                      
+47         1/1          		end else if (clear) begin
+48         1/1          			wr_addr    <= 16'd0;
+49         1/1          			blk_base_q <= 16'd0;
+50         1/1          			px_q       <= 3'd0;
+51         1/1          			py_q       <= 3'd0;
+52         1/1          			bx_q       <= 5'd0;
+53         1/1          			by_q       <= 5'd0;
+54                      
+55         1/1          		end else if (advance) begin
+56                      
+57         1/1          			if (!block_write_last) begin
+58                      				// Inside the block
+59         1/1          				px_q <= px_q + 3'd1;
+60                      
+61         1/1          				if (line_end) begin
+62         1/1          					py_q    <= py_q + 3'd1;
+63         1/1          					wr_addr <= wr_addr + line_step;
+64                      				end else begin
+65         1/1          					wr_addr <= wr_addr + 16'd1;
+66                      				end
+67                      
+68         1/1          			end else if (!write_last) begin
+69                      				// Next block
+70         1/1          				px_q <= 3'd0;
+71         1/1          				py_q <= 3'd0;
+72                      
+73         1/1          				if (last_col) begin
+74         1/1          					bx_q       <= 5'd0;
+75         1/1          					by_q       <= by_q + 5'd1;
+76         1/1          					wr_addr    <= wr_addr + 16'd1;
+77         1/1          					blk_base_q <= wr_addr + 16'd1;
+78                      				end else begin
+79         1/1          					bx_q       <= bx_q + 5'd1;
+80         1/1          					wr_addr    <= next_base;
+81         1/1          					blk_base_q <= next_base;
+82                      				end
+83                      			end
+                        MISSING_ELSE
+84                      
+85                      		end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_wr_addr_gen
+
+               Total   Covered  Percent
+Conditions         15       15   100.00
+Logical            15       15   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       28
+ EXPRESSION (px_q == 3'd7)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       29
+ EXPRESSION ({1'b0, bx_q} == (blk_w - 6'b1))
+            ----------------1---------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       30
+ EXPRESSION ({1'b0, by_q} == (blk_h - 6'b1))
+            ----------------1---------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       32
+ EXPRESSION (line_end && (py_q == 3'd7))
+             ----1---    -------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       32
+ SUB-EXPRESSION (py_q == 3'd7)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       33
+ EXPRESSION (block_write_last && last_col && last_row)
+             --------1-------    ----2---    ----3---
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_wr_addr_gen
+                Total Covered Percent 
+Totals          19    16      84.21   
+Total Bits      202   184     91.09   
+Total Bits 0->1 101   92      91.09   
+Total Bits 1->0 101   92      91.09   
+
+                            
+Ports          9  9  100.00 
+Port Bits      68 68 100.00 
+Port Bits 0->1 34 34 100.00 
+Port Bits 1->0 34 34 100.00 
+
+                                
+Signals          10  7   70.00  
+Signal Bits      134 116 86.57  
+Signal Bits 0->1 67  58  86.57  
+Signal Bits 1->0 67  58  86.57  
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst_n            Yes    Yes         Yes         INPUT     
+clear            Yes    Yes         Yes         INPUT     
+advance          Yes    Yes         Yes         INPUT     
+blk_w[5:0]       Yes    Yes         Yes         INPUT     
+blk_h[5:0]       Yes    Yes         Yes         INPUT     
+wr_addr[15:0]    Yes    Yes         Yes         OUTPUT    
+write_last       Yes    Yes         Yes         OUTPUT    
+block_write_last Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+px_q[2:0]        Yes    Yes         Yes         
+py_q[2:0]        Yes    Yes         Yes         
+bx_q[4:0]        Yes    Yes         Yes         
+by_q[4:0]        Yes    Yes         Yes         
+blk_base_q[2:0]  No     No          No          
+blk_base_q[15:3] Yes    Yes         Yes         
+line_end         Yes    Yes         Yes         
+last_col         Yes    Yes         Yes         
+last_row         Yes    Yes         Yes         
+line_step[2:0]   No     No          No          
+line_step[15:3]  Yes    Yes         Yes         
+next_base[2:0]   No     No          No          
+next_base[15:3]  Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_wr_addr_gen
+         Line No. Total Covered Percent 
+Branches          8     8       100.00  
+IF       39       8     8       100.00  
+
+
+39         		if (!rst_n) begin
+           		-1-  
+40         			wr_addr    <= 16'd0;
+           			==>
+41         			blk_base_q <= 16'd0;
+42         			px_q       <= 3'd0;
+43         			py_q       <= 3'd0;
+44         			bx_q       <= 5'd0;
+45         			by_q       <= 5'd0;
+46         
+47         		end else if (clear) begin
+           		         -2-  
+48         			wr_addr    <= 16'd0;
+           			==>
+49         			blk_base_q <= 16'd0;
+50         			px_q       <= 3'd0;
+51         			py_q       <= 3'd0;
+52         			bx_q       <= 5'd0;
+53         			by_q       <= 5'd0;
+54         
+55         		end else if (advance) begin
+           		         -3-  
+56         
+57         			if (!block_write_last) begin
+           			-4-  
+58         				// Inside the block
+59         				px_q <= px_q + 3'd1;
+60         
+61         				if (line_end) begin
+           				-5-  
+62         					py_q    <= py_q + 3'd1;
+           					==>
+63         					wr_addr <= wr_addr + line_step;
+64         				end else begin
+65         					wr_addr <= wr_addr + 16'd1;
+           					==>
+66         				end
+67         
+68         			end else if (!write_last) begin
+           			         -6-  
+69         				// Next block
+70         				px_q <= 3'd0;
+71         				py_q <= 3'd0;
+72         
+73         				if (last_col) begin
+           				-7-  
+74         					bx_q       <= 5'd0;
+           					==>
+75         					by_q       <= by_q + 5'd1;
+76         					wr_addr    <= wr_addr + 16'd1;
+77         					blk_base_q <= wr_addr + 16'd1;
+78         				end else begin
+79         					bx_q       <= bx_q + 5'd1;
+           					==>
+80         					wr_addr    <= next_base;
+81         					blk_base_q <= next_base;
+82         				end
+83         			end
+           			MISSING_ELSE
+           			==>
+84         
+85         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- -7- Status  
+1   -   -   -   -   -   -   Covered 
+0   1   -   -   -   -   -   Covered 
+0   0   1   1   1   -   -   Covered 
+0   0   1   1   0   -   -   Covered 
+0   0   1   0   -   1   1   Covered 
+0   0   1   0   -   1   0   Covered 
+0   0   1   0   -   0   -   Covered 
+0   0   0   -   -   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_wr_addr_gen
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.77 100.00 100.00  91.09 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.77 100.00 100.00  91.09 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
+ 97.77 100.00 100.00  91.09 --     100.00 --     wm_wr_addr_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_rd_addr_gen
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.79 100.00 100.00  91.18 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_rd_addr_gen.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
+ 97.79 100.00 100.00  91.18 --     100.00 --     tb_top.dut.u_rd_addr_gen 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_rd_addr_gen
+
+             Line No.   Total   Covered  Percent
+TOTAL                       36       36   100.00
+ALWAYS             40       36       36   100.00
+
+39                      	always_ff @(posedge clk or negedge rst_n) begin
+40         1/1          		if (!rst_n) begin
+41         1/1          			rd_addr    <= 16'd0;
+42         1/1          			blk_base_q <= 16'd0;
+43         1/1          			px_q       <= 3'd0;
+44         1/1          			py_q       <= 3'd0;
+45         1/1          			bx_q       <= 5'd0;
+46         1/1          			by_q       <= 5'd0;
+47                      
+48         1/1          		end else if (clear) begin
+49         1/1          			rd_addr    <= 16'd0;
+50         1/1          			blk_base_q <= 16'd0;
+51         1/1          			px_q       <= 3'd0;
+52         1/1          			py_q       <= 3'd0;
+53         1/1          			bx_q       <= 5'd0;
+54         1/1          			by_q       <= 5'd0;
+55                      
+56         1/1          		end else if (advance) begin
+57                      
+58         1/1          			if (!block_read_last) begin
+59                      				// Inside the block
+60         1/1          				px_q <= px_q + 3'd1;
+61                      
+62         1/1          				if (line_end) begin
+63         1/1          					py_q    <= py_q + 3'd1;
+64         1/1          					rd_addr <= rd_addr + line_step;
+65                      				end else begin
+66         1/1          					rd_addr <= rd_addr + 16'd1;
+67                      				end
+68                      
+69         1/1          			end else if (rewind) begin
+70                      				// Same block again
+71         1/1          				px_q    <= 3'd0;
+72         1/1          				py_q    <= 3'd0;
+73         1/1          				rd_addr <= blk_base_q;
+74                      
+75         1/1          			end else if (!read_last) begin
+76                      				// Next block
+77         1/1          				px_q <= 3'd0;
+78         1/1          				py_q <= 3'd0;
+79                      
+80         1/1          				if (last_col) begin
+81         1/1          					bx_q       <= 5'd0;
+82         1/1          					by_q       <= by_q + 5'd1;
+83         1/1          					rd_addr    <= rd_addr + 16'd1;
+84         1/1          					blk_base_q <= rd_addr + 16'd1;
+85                      				end else begin
+86         1/1          					bx_q       <= bx_q + 5'd1;
+87         1/1          					rd_addr    <= next_base;
+88         1/1          					blk_base_q <= next_base;
+89                      				end
+90                      			end
+                        MISSING_ELSE
+91                      
+92                      		end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_rd_addr_gen
+
+               Total   Covered  Percent
+Conditions         15       15   100.00
+Logical            15       15   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       29
+ EXPRESSION (px_q == 3'd7)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       30
+ EXPRESSION ({1'b0, bx_q} == (blk_w - 6'b1))
+            ----------------1---------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       31
+ EXPRESSION ({1'b0, by_q} == (blk_h - 6'b1))
+            ----------------1---------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       33
+ EXPRESSION (line_end && (py_q == 3'd7))
+             ----1---    -------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       33
+ SUB-EXPRESSION (py_q == 3'd7)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       34
+ EXPRESSION (block_read_last && last_col && last_row)
+             -------1-------    ----2---    ----3---
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_rd_addr_gen
+                Total Covered Percent 
+Totals          20    17      85.00   
+Total Bits      204   186     91.18   
+Total Bits 0->1 102   93      91.18   
+Total Bits 1->0 102   93      91.18   
+
+                            
+Ports          10 10 100.00 
+Port Bits      70 70 100.00 
+Port Bits 0->1 35 35 100.00 
+Port Bits 1->0 35 35 100.00 
+
+                                
+Signals          10  7   70.00  
+Signal Bits      134 116 86.57  
+Signal Bits 0->1 67  58  86.57  
+Signal Bits 1->0 67  58  86.57  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst_n           Yes    Yes         Yes         INPUT     
+clear           Yes    Yes         Yes         INPUT     
+advance         Yes    Yes         Yes         INPUT     
+rewind          Yes    Yes         Yes         INPUT     
+blk_w[5:0]      Yes    Yes         Yes         INPUT     
+blk_h[5:0]      Yes    Yes         Yes         INPUT     
+rd_addr[15:0]   Yes    Yes         Yes         OUTPUT    
+read_last       Yes    Yes         Yes         OUTPUT    
+block_read_last Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+px_q[2:0]        Yes    Yes         Yes         
+py_q[2:0]        Yes    Yes         Yes         
+bx_q[4:0]        Yes    Yes         Yes         
+by_q[4:0]        Yes    Yes         Yes         
+blk_base_q[2:0]  No     No          No          
+blk_base_q[15:3] Yes    Yes         Yes         
+line_end         Yes    Yes         Yes         
+last_col         Yes    Yes         Yes         
+last_row         Yes    Yes         Yes         
+line_step[2:0]   No     No          No          
+line_step[15:3]  Yes    Yes         Yes         
+next_base[2:0]   No     No          No          
+next_base[15:3]  Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_rd_addr_gen
+         Line No. Total Covered Percent 
+Branches          9     9       100.00  
+IF       40       9     9       100.00  
+
+
+40         		if (!rst_n) begin
+           		-1-  
+41         			rd_addr    <= 16'd0;
+           			==>
+42         			blk_base_q <= 16'd0;
+43         			px_q       <= 3'd0;
+44         			py_q       <= 3'd0;
+45         			bx_q       <= 5'd0;
+46         			by_q       <= 5'd0;
+47         
+48         		end else if (clear) begin
+           		         -2-  
+49         			rd_addr    <= 16'd0;
+           			==>
+50         			blk_base_q <= 16'd0;
+51         			px_q       <= 3'd0;
+52         			py_q       <= 3'd0;
+53         			bx_q       <= 5'd0;
+54         			by_q       <= 5'd0;
+55         
+56         		end else if (advance) begin
+           		         -3-  
+57         
+58         			if (!block_read_last) begin
+           			-4-  
+59         				// Inside the block
+60         				px_q <= px_q + 3'd1;
+61         
+62         				if (line_end) begin
+           				-5-  
+63         					py_q    <= py_q + 3'd1;
+           					==>
+64         					rd_addr <= rd_addr + line_step;
+65         				end else begin
+66         					rd_addr <= rd_addr + 16'd1;
+           					==>
+67         				end
+68         
+69         			end else if (rewind) begin
+           			         -6-  
+70         				// Same block again
+71         				px_q    <= 3'd0;
+           				==>
+72         				py_q    <= 3'd0;
+73         				rd_addr <= blk_base_q;
+74         
+75         			end else if (!read_last) begin
+           			         -7-  
+76         				// Next block
+77         				px_q <= 3'd0;
+78         				py_q <= 3'd0;
+79         
+80         				if (last_col) begin
+           				-8-  
+81         					bx_q       <= 5'd0;
+           					==>
+82         					by_q       <= by_q + 5'd1;
+83         					rd_addr    <= rd_addr + 16'd1;
+84         					blk_base_q <= rd_addr + 16'd1;
+85         				end else begin
+86         					bx_q       <= bx_q + 5'd1;
+           					==>
+87         					rd_addr    <= next_base;
+88         					blk_base_q <= next_base;
+89         				end
+90         			end
+           			MISSING_ELSE
+           			==>
+91         
+92         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- -7- -8- Status  
+1   -   -   -   -   -   -   -   Covered 
+0   1   -   -   -   -   -   -   Covered 
+0   0   1   1   1   -   -   -   Covered 
+0   0   1   1   0   -   -   -   Covered 
+0   0   1   0   -   1   -   -   Covered 
+0   0   1   0   -   0   1   1   Covered 
+0   0   1   0   -   0   1   0   Covered 
+0   0   1   0   -   0   0   -   Covered 
+0   0   0   -   -   -   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_rd_addr_gen
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.79 100.00 100.00  91.18 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.79 100.00 100.00  91.18 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
+ 97.79 100.00 100.00  91.18 --     100.00 --     wm_rd_addr_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_result_buffer
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.92 100.00  91.67 100.00 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_result_buffer.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                       
+ 97.92 100.00  91.67 100.00 --     100.00 --     tb_top.dut.u_result_buffer 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_result_buffer
+
+             Line No.   Total   Covered  Percent
+TOTAL                       15       15   100.00
+ALWAYS             37       15       15   100.00
+
+36                      	always_ff @(posedge clk or negedge rst_n) begin
+37         1/1          		if (!rst_n) begin
+38         1/1          			for (int i = 0; i < DEPTH; i++)
+39         1/1          				mem[i] <= 8'd0;
+40                      
+41         1/1          			wr_ptr <= '0;
+42         1/1          			rd_ptr <= '0;
+43         1/1          			count  <= '0;
+44                      
+45                      		end else begin
+46                      
+47                      			// Write side
+48         1/1          			if (do_push) begin
+49         1/1          				mem[wr_ptr] <= in_pixel;
+50         1/1          				wr_ptr      <= (wr_ptr == PTR_W'(DEPTH - 1)) ? '0 : wr_ptr + 1'b1;
+51                      			end
+                        MISSING_ELSE
+52                      
+53                      			// Read side
+54         1/1          			if (do_pop)
+55         1/1          				rd_ptr <= (rd_ptr == PTR_W'(DEPTH - 1)) ? '0 : rd_ptr + 1'b1;
+                        MISSING_ELSE
+56                      
+57                      			// Occupancy
+58         1/1          			if (do_push && !do_pop)
+59         1/1          				count <= count + 1'b1;
+60         1/1          			else if (!do_push && do_pop)
+61         1/1          				count <= count - 1'b1;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_result_buffer
+
+               Total   Covered  Percent
+Conditions         24       22    91.67
+Logical            24       22    91.67
+Non-Logical         0        0
+Event               0        0
+
+ LINE       50
+ EXPRESSION ((wr_ptr == 3'((DEPTH - 1))) ? '0 : ((wr_ptr + 1'b1)))
+             -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       50
+ SUB-EXPRESSION (wr_ptr == 3'((DEPTH - 1)))
+                -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       55
+ EXPRESSION ((rd_ptr == 3'((DEPTH - 1))) ? '0 : ((rd_ptr + 1'b1)))
+             -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       55
+ SUB-EXPRESSION (rd_ptr == 3'((DEPTH - 1)))
+                -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       58
+ EXPRESSION (do_push && ((!do_pop)))
+             ---1---    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       60
+ EXPRESSION (((!do_push)) && do_pop)
+             ------1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       29
+ EXPRESSION (count != '0)
+            ------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       30
+ EXPRESSION (count != 4'(DEPTH))
+            ----------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       33
+ EXPRESSION (push && ready)
+             --1-    --2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       34
+ EXPRESSION (pop && valid)
+             -1-    --2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_result_buffer
+                Total Covered Percent 
+Totals          13    13      100.00  
+Total Bits      68    68      100.00  
+Total Bits 0->1 34    34      100.00  
+Total Bits 1->0 34    34      100.00  
+
+                            
+Ports          8  8  100.00 
+Port Bits      44 44 100.00 
+Port Bits 0->1 22 22 100.00 
+Port Bits 1->0 22 22 100.00 
+
+                              
+Signals          5  5  100.00 
+Signal Bits      24 24 100.00 
+Signal Bits 0->1 12 12 100.00 
+Signal Bits 1->0 12 12 100.00 
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+push           Yes    Yes         Yes         INPUT     
+pop            Yes    Yes         Yes         INPUT     
+in_pixel[7:0]  Yes    Yes         Yes         INPUT     
+out_pixel[7:0] Yes    Yes         Yes         OUTPUT    
+valid          Yes    Yes         Yes         OUTPUT    
+ready          Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+            Toggle Toggle 1->0 Toggle 0->1 
+wr_ptr[2:0] Yes    Yes         Yes         
+rd_ptr[2:0] Yes    Yes         Yes         
+count[3:0]  Yes    Yes         Yes         
+do_push     Yes    Yes         Yes         
+do_pop      Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_result_buffer
+         Line No. Total Covered Percent 
+Branches          10    10      100.00  
+IF       37       10    10      100.00  
+
+
+37         		if (!rst_n) begin
+           		-1-  
+38         			for (int i = 0; i < DEPTH; i++)
+           			==>
+39         				mem[i] <= 8'd0;
+40         
+41         			wr_ptr <= '0;
+42         			rd_ptr <= '0;
+43         			count  <= '0;
+44         
+45         		end else begin
+46         
+47         			// Write side
+48         			if (do_push) begin
+           			-2-  
+49         				mem[wr_ptr] <= in_pixel;
+50         				wr_ptr      <= (wr_ptr == PTR_W'(DEPTH - 1)) ? '0 : wr_ptr + 1'b1;
+           				                                             -3-  
+           				                                             ==>  
+           				                                             ==>  
+51         			end
+           			MISSING_ELSE
+           			==>
+52         
+53         			// Read side
+54         			if (do_pop)
+           			-4-  
+55         				rd_ptr <= (rd_ptr == PTR_W'(DEPTH - 1)) ? '0 : rd_ptr + 1'b1;
+           				                                        -5-  
+           				                                        ==>  
+           				                                        ==>  
+           				MISSING_ELSE
+           				==>
+56         
+57         			// Occupancy
+58         			if (do_push && !do_pop)
+           			-6-  
+59         				count <= count + 1'b1;
+           				==>
+60         			else if (!do_push && do_pop)
+           			     -7-  
+61         				count <= count - 1'b1;
+           				==>
+           				MISSING_ELSE
+           				==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- -7- Status  
+1   -   -   -   -   -   -   Covered 
+0   1   1   -   -   -   -   Covered 
+0   1   0   -   -   -   -   Covered 
+0   0   -   -   -   -   -   Covered 
+0   -   -   1   1   -   -   Covered 
+0   -   -   1   0   -   -   Covered 
+0   -   -   0   -   -   -   Covered 
+0   -   -   -   -   1   -   Covered 
+0   -   -   -   -   0   1   Covered 
+0   -   -   -   -   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_result_buffer
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.92 100.00  91.67 100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.92 100.00  91.67 100.00 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 97.92 100.00  91.67 100.00 --     100.00 --     wm_result_buffer 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_stats
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.33 100.00  93.33 100.00 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_stats.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
+ 98.33 100.00  93.33 100.00 --     100.00 --     tb_top.dut.u_stats 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_stats
+
+             Line No.   Total   Covered  Percent
+TOTAL                       21       21   100.00
+ROUTINE            26        1        1   100.00
+ALWAYS             50       20       20   100.00
+
+25                      	);
+26         1/1          		abs_diff = (a >= b) ? (a - b) : (b - a);
+27                      	endfunction
+28                      
+29                      	logic [7:0] line_q [0:7];
+30                      
+31                      	logic [6:0] count_q;
+32                      
+33                      	logic [2:0] x;
+34                      	logic [2:0] y;
+35                      	logic [7:0] dev;      // |I - 128|
+36                      	logic [7:0] gh;       // Horizontal difference
+37                      	logic [7:0] gv;       // Vertical difference
+38                      	logic [7:0] grad;     // max(gh, gv)
+39                      
+40                      	assign x           = count_q[2:0];
+41                      	assign y           = count_q[5:3];
+42                      	assign stats_valid = count_q[6];
+43                      
+44                      	assign dev  = abs_diff(host_pixel, 8'd128);
+45                      	assign gh   = (x != 3'd0) ? abs_diff(host_pixel, line_q[0]) : 8'd0;
+46                      	assign gv   = (y != 3'd0) ? abs_diff(host_pixel, line_q[7]) : 8'd0;
+47                      	assign grad = (gh > gv) ? gh : gv;
+48                      
+49                      	always_ff @(posedge clk or negedge rst_n) begin
+50         1/1          		if (!rst_n) begin
+51         1/1          			S       <= '0;
+52         1/1          			D       <= '0;
+53         1/1          			G       <= '0;
+54         1/1          			count_q <= '0;
+55                      
+56         1/1          			for (int i = 0; i < 8; i++)
+57         1/1          				line_q[i] <= 8'd0;
+58                      
+59         1/1          		end else if (clear) begin
+60         1/1          			S       <= '0;
+61         1/1          			D       <= '0;
+62         1/1          			G       <= '0;
+63         1/1          			count_q <= '0;
+64                      
+65         1/1          		end else if (pixel_valid && !stats_valid) begin
+66         1/1          			S       <= S + SUM_W'(host_pixel);
+67         1/1          			D       <= D + SUM_W'(dev);
+68         1/1          			G       <= G + SUM_W'(grad);
+69         1/1          			count_q <= count_q + 7'd1;
+70                      
+71         1/1          			line_q[0] <= host_pixel;
+72         1/1          			for (int i = 1; i < 8; i++)
+73         1/1          				line_q[i] <= line_q[i-1];
+74                      		end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_stats
+
+               Total   Covered  Percent
+Conditions         15       14    93.33
+Logical            15       14    93.33
+Non-Logical         0        0
+Event               0        0
+
+ LINE       26
+ EXPRESSION ((a >= b) ? ((a - b)) : ((b - a)))
+             ----1---
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       65
+ EXPRESSION (pixel_valid && ((!stats_valid)))
+             -----1-----    --------2-------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       45
+ EXPRESSION ((x != 3'b0) ? abs_diff(host_pixel, line_q[0]) : 8'b0)
+             -----1-----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       45
+ SUB-EXPRESSION (x != 3'b0)
+                -----1-----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       46
+ EXPRESSION ((y != 3'b0) ? abs_diff(host_pixel, line_q[7]) : 8'b0)
+             -----1-----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       46
+ SUB-EXPRESSION (y != 3'b0)
+                -----1-----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       47
+ EXPRESSION ((gh > gv) ? gh : gv)
+             ----1----
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_stats
+                Total Covered Percent 
+Totals          16    16      100.00  
+Total Bits      200   200     100.00  
+Total Bits 0->1 100   100     100.00  
+Total Bits 1->0 100   100     100.00  
+
+                              
+Ports          9   9   100.00 
+Port Bits      110 110 100.00 
+Port Bits 0->1 55  55  100.00 
+Port Bits 1->0 55  55  100.00 
+
+                              
+Signals          7  7  100.00 
+Signal Bits      90 90 100.00 
+Signal Bits 0->1 45 45 100.00 
+Signal Bits 1->0 45 45 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst_n           Yes    Yes         Yes         INPUT     
+clear           Yes    Yes         Yes         INPUT     
+pixel_valid     Yes    Yes         Yes         INPUT     
+host_pixel[7:0] Yes    Yes         Yes         INPUT     
+S[13:0]         Yes    Yes         Yes         OUTPUT    
+D[13:0]         Yes    Yes         Yes         OUTPUT    
+G[13:0]         Yes    Yes         Yes         OUTPUT    
+stats_valid     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+count_q[6:0] Yes    Yes         Yes         
+x[2:0]       Yes    Yes         Yes         
+y[2:0]       Yes    Yes         Yes         
+dev[7:0]     Yes    Yes         Yes         
+gh[7:0]      Yes    Yes         Yes         
+gv[7:0]      Yes    Yes         Yes         
+grad[7:0]    Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_stats
+         Line No. Total Covered Percent 
+Branches          12    12      100.00  
+TERNARY  45       2     2       100.00  
+TERNARY  46       2     2       100.00  
+TERNARY  47       2     2       100.00  
+IF       50       4     4       100.00  
+TERNARY  26       2     2       100.00  
+
+
+45         	assign gh   = (x != 3'd0) ? abs_diff(host_pixel, line_q[0]) : 8'd0;
+           	                          -1-  
+           	                          ==>  
+           	                          ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+46         	assign gv   = (y != 3'd0) ? abs_diff(host_pixel, line_q[7]) : 8'd0;
+           	                          -1-  
+           	                          ==>  
+           	                          ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+47         	assign grad = (gh > gv) ? gh : gv;
+           	                        -1-  
+           	                        ==>  
+           	                        ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+50         		if (!rst_n) begin
+           		-1-  
+51         			S       <= '0;
+           			==>
+52         			D       <= '0;
+53         			G       <= '0;
+54         			count_q <= '0;
+55         
+56         			for (int i = 0; i < 8; i++)
+57         				line_q[i] <= 8'd0;
+58         
+59         		end else if (clear) begin
+           		         -2-  
+60         			S       <= '0;
+           			==>
+61         			D       <= '0;
+62         			G       <= '0;
+63         			count_q <= '0;
+64         
+65         		end else if (pixel_valid && !stats_valid) begin
+           		         -3-  
+66         			S       <= S + SUM_W'(host_pixel);
+           			==>
+67         			D       <= D + SUM_W'(dev);
+68         			G       <= G + SUM_W'(grad);
+69         			count_q <= count_q + 7'd1;
+70         
+71         			line_q[0] <= host_pixel;
+72         			for (int i = 1; i < 8; i++)
+73         				line_q[i] <= line_q[i-1];
+74         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+26         		abs_diff = (a >= b) ? (a - b) : (b - a);
+           		                    -1-  
+           		                    ==>  
+           		                    ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_stats
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.33 100.00  93.33 100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.33 100.00  93.33 100.00 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 98.33 100.00  93.33 100.00 --     100.00 --     wm_stats 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_sva
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_sva.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 tb_top.u_sva 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_sva
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS             67       10       10   100.00
+
+66                      	always_ff @(posedge clk or negedge rst_n) begin
+67         1/1          		if (!rst_n) begin
+68         1/1          			npix_q   <= '0;
+69         1/1          			mode_q   <= 1'b0;
+70         1/1          			wr_cnt_q <= '0;
+71         1/1          		end else if (start_ok) begin
+72         1/1          			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+73         1/1          			mode_q   <= mode;
+74         1/1          			wr_cnt_q <= '0;
+75         1/1          		end else if (wr_req && wr_gnt) begin
+76         1/1          			wr_cnt_q <= wr_cnt_q + 17'd1;
+77                      		end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_sva
+
+               Total   Covered  Percent
+Conditions         24       24   100.00
+Logical            24       24   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       75
+ EXPRESSION (wr_req && wr_gnt)
+             ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       49
+ EXPRESSION ((blk_w >= 6'b1) && (blk_w <= 6'd32) && (blk_h >= 6'b1) && (blk_h <= 6'd32) && (alpha_min <= alpha_max) && (beta_min <= beta_max))
+             -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
+
+-1- -2- -3- -4- -5- -6- Status
+ 0   1   1   1   1   1  Covered
+ 1   0   1   1   1   1  Covered
+ 1   1   0   1   1   1  Covered
+ 1   1   1   0   1   1  Covered
+ 1   1   1   1   0   1  Covered
+ 1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1  Covered
+
+ LINE       55
+ EXPRESSION (start && ((!busy)) && cfg_legal)
+             --1--    ----2----    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       56
+ EXPRESSION (start && ((!busy)) && ((!cfg_legal)))
+             --1--    ----2----    -------3------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       82
+ EXPRESSION (wr_req && wr_gnt && ((wr_cnt_q + 17'b1) == npix_q))
+             ---1--    ---2--    ---------------3--------------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       82
+ SUB-EXPRESSION ((wr_cnt_q + 17'b1) == npix_q)
+                ---------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_sva
+                Total Covered Percent 
+Totals          32    31      96.88   
+Total Bits      334   320     95.81   
+Total Bits 0->1 167   160     95.81   
+Total Bits 1->0 167   160     95.81   
+
+                              
+Ports          25  25  100.00 
+Port Bits      256 256 100.00 
+Port Bits 0->1 128 128 100.00 
+Port Bits 1->0 128 128 100.00 
+
+                              
+Signals          7  6  85.71  
+Signal Bits      78 64 82.05  
+Signal Bits 0->1 39 32 82.05  
+Signal Bits 1->0 39 32 82.05  
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+start          Yes    Yes         Yes         INPUT     
+mode           Yes    Yes         Yes         INPUT     
+blk_w[5:0]     Yes    Yes         Yes         INPUT     
+blk_h[5:0]     Yes    Yes         Yes         INPUT     
+alpha_i[7:0]   Yes    Yes         Yes         INPUT     
+alpha_min[7:0] Yes    Yes         Yes         INPUT     
+alpha_max[7:0] Yes    Yes         Yes         INPUT     
+beta_min[7:0]  Yes    Yes         Yes         INPUT     
+beta_max[7:0]  Yes    Yes         Yes         INPUT     
+edge_thr[7:0]  Yes    Yes         Yes         INPUT     
+busy           Yes    Yes         Yes         INPUT     
+done           Yes    Yes         Yes         INPUT     
+cfg_err        Yes    Yes         Yes         INPUT     
+rd_req         Yes    Yes         Yes         INPUT     
+rd_addr[15:0]  Yes    Yes         Yes         INPUT     
+rd_gnt         Yes    Yes         Yes         INPUT     
+rd_valid       Yes    Yes         Yes         INPUT     
+rd_host[7:0]   Yes    Yes         Yes         INPUT     
+rd_wm[7:0]     Yes    Yes         Yes         INPUT     
+wr_req         Yes    Yes         Yes         INPUT     
+wr_addr[15:0]  Yes    Yes         Yes         INPUT     
+wr_data[7:0]   Yes    Yes         Yes         INPUT     
+wr_gnt         Yes    Yes         Yes         INPUT     
+
+Signal Details
+               Toggle Toggle 1->0 Toggle 0->1 
+cfg_legal      Yes    Yes         Yes         
+start_ok       Yes    Yes         Yes         
+start_bad      Yes    Yes         Yes         
+npix_q[5:0]    No     No          No          
+npix_q[13:6]   Yes    Yes         Yes         
+npix_q[14]     No     No          No          
+npix_q[16:15]  Yes    Yes         Yes         
+mode_q         Yes    Yes         Yes         
+wr_cnt_q[16:0] Yes    Yes         Yes         
+last_wr        Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_sva
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       67       4     4       100.00  
+
+
+67         		if (!rst_n) begin
+           		-1-  
+68         			npix_q   <= '0;
+           			==>
+69         			mode_q   <= 1'b0;
+70         			wr_cnt_q <= '0;
+71         		end else if (start_ok) begin
+           		         -2-  
+72         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+           			==>
+73         			mode_q   <= mode;
+74         			wr_cnt_q <= '0;
+75         		end else if (wr_req && wr_gnt) begin
+           		         -3-  
+76         			wr_cnt_q <= wr_cnt_q + 17'd1;
+           			==>
+77         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : wm_sva
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       22    22        100.00  22                100.00  
+Cover properties 9     9         100.00  9                 100.00  
+Cover sequences  0     0                 0                         
+Total            31    31        100.00  31                100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                           Attempts Real Successes Failures Incomplete 
+p_busy_at_done                 1267689  120            0        0          
+p_busy_fall_only_after_done    1267689  120            0        0          
+p_busy_rise_only_after_start   1267689  128            0        0          
+p_cfg_err_only_after_bad_start 1267689  41             0        0          
+p_cfg_err_pulse                1267689  41             0        0          
+p_done_pulse                   1267689  120            0        0          
+p_done_within_16               1267689  120            0        0          
+p_illegal_no_busy_no_req       1267689  41             0        0          
+p_illegal_start_err            1267689  41             0        0          
+p_legal_start_busy             1267689  128            0        0          
+p_no_extra_write               1267689  394032         0        0          
+p_no_long_quiescence           1267689  29625          0        0          
+p_no_req_at_done               1267689  120            0        0          
+p_no_req_when_idle             1267689  793            0        0          
+p_no_x_outputs                 1267689  1267610        0        0          
+p_rd_addr_in_image             1267689  886448         0        0          
+p_rd_hold                      1267689  271078         0        0          
+p_reset_outputs_zero           1267689  79             0        0          
+p_start_while_busy_ignored     1267689  1742           0        0          
+p_wr_addr_in_image             1267689  787297         0        0          
+p_wr_hold                      1267689  393264         0        0          
+p_write_count_at_done          1267689  120            0        0          
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name               Attempts Matches Incomplete 
+c_bad_then_good    1267689  41      0          
+c_done_alg1        1267689  54      0          
+c_done_alg2        1267689  66      0          
+c_illegal_start    1267689  41      0          
+c_legal_start      1267689  128     0          
+c_rd_stall         1267689  271080  0          
+c_start_at_done    1267689  4       0          
+c_start_while_busy 1267689  1742    0          
+c_wr_stall         1267689  393265  0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.u_sva
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 wm_sva 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_cfg_regs
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_cfg_regs.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                  
+100.00 100.00 100.00 100.00 --     100.00 --     tb_top.dut.u_cfg_regs 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_cfg_regs
+
+             Line No.   Total   Covered  Percent
+TOTAL                       20       20   100.00
+ALWAYS             50       20       20   100.00
+
+49                      	always_ff @(posedge clk or negedge rst_n) begin
+50         1/1          		if (!rst_n) begin
+51         1/1          			cfg_mode      <= 1'b0;
+52         1/1          			cfg_blk_w     <= 6'd0;
+53         1/1          			cfg_blk_h     <= 6'd0;
+54         1/1          			cfg_alpha_i   <= 8'd0;
+55         1/1          			cfg_alpha_min <= 8'd0;
+56         1/1          			cfg_alpha_max <= 8'd0;
+57         1/1          			cfg_beta_min  <= 8'd0;
+58         1/1          			cfg_beta_max  <= 8'd0;
+59         1/1          			cfg_edge_thr  <= 8'd0;
+60                      
+61         1/1          		end else if (capture) begin
+62         1/1          			cfg_mode      <= mode;
+63         1/1          			cfg_blk_w     <= blk_w;
+64         1/1          			cfg_blk_h     <= blk_h;
+65         1/1          			cfg_alpha_i   <= alpha_i;
+66         1/1          			cfg_alpha_min <= alpha_min;
+67         1/1          			cfg_alpha_max <= alpha_max;
+68         1/1          			cfg_beta_min  <= beta_min;
+69         1/1          			cfg_beta_max  <= beta_max;
+70         1/1          			cfg_edge_thr  <= edge_thr;
+71                      		end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_cfg_regs
+
+               Total   Covered  Percent
+Conditions          7        7   100.00
+Logical             7        7   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       40
+ EXPRESSION ((blk_w >= 6'b1) && (blk_w <= 6'd32) && (blk_h >= 6'b1) && (blk_h <= 6'd32) && (alpha_min <= alpha_max) && (beta_min <= beta_max))
+             -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
+
+-1- -2- -3- -4- -5- -6- Status
+ 0   1   1   1   1   1  Covered
+ 1   0   1   1   1   1  Covered
+ 1   1   0   1   1   1  Covered
+ 1   1   1   0   1   1  Covered
+ 1   1   1   1   0   1  Covered
+ 1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_cfg_regs
+                Total Covered Percent 
+Totals          22    22      100.00  
+Total Bits      252   252     100.00  
+Total Bits 0->1 126   126     100.00  
+Total Bits 1->0 126   126     100.00  
+
+                              
+Ports          22  22  100.00 
+Port Bits      252 252 100.00 
+Port Bits 0->1 126 126 100.00 
+Port Bits 1->0 126 126 100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst_n              Yes    Yes         Yes         INPUT     
+capture            Yes    Yes         Yes         INPUT     
+mode               Yes    Yes         Yes         INPUT     
+blk_w[5:0]         Yes    Yes         Yes         INPUT     
+blk_h[5:0]         Yes    Yes         Yes         INPUT     
+alpha_i[7:0]       Yes    Yes         Yes         INPUT     
+alpha_min[7:0]     Yes    Yes         Yes         INPUT     
+alpha_max[7:0]     Yes    Yes         Yes         INPUT     
+beta_min[7:0]      Yes    Yes         Yes         INPUT     
+beta_max[7:0]      Yes    Yes         Yes         INPUT     
+edge_thr[7:0]      Yes    Yes         Yes         INPUT     
+cfg_mode           Yes    Yes         Yes         OUTPUT    
+cfg_blk_w[5:0]     Yes    Yes         Yes         OUTPUT    
+cfg_blk_h[5:0]     Yes    Yes         Yes         OUTPUT    
+cfg_alpha_i[7:0]   Yes    Yes         Yes         OUTPUT    
+cfg_alpha_min[7:0] Yes    Yes         Yes         OUTPUT    
+cfg_alpha_max[7:0] Yes    Yes         Yes         OUTPUT    
+cfg_beta_min[7:0]  Yes    Yes         Yes         OUTPUT    
+cfg_beta_max[7:0]  Yes    Yes         Yes         OUTPUT    
+cfg_edge_thr[7:0]  Yes    Yes         Yes         OUTPUT    
+cfg_valid          Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_cfg_regs
+         Line No. Total Covered Percent 
+Branches          3     3       100.00  
+IF       50       3     3       100.00  
+
+
+50         		if (!rst_n) begin
+           		-1-  
+51         			cfg_mode      <= 1'b0;
+           			==>
+52         			cfg_blk_w     <= 6'd0;
+53         			cfg_blk_h     <= 6'd0;
+54         			cfg_alpha_i   <= 8'd0;
+55         			cfg_alpha_min <= 8'd0;
+56         			cfg_alpha_max <= 8'd0;
+57         			cfg_beta_min  <= 8'd0;
+58         			cfg_beta_max  <= 8'd0;
+59         			cfg_edge_thr  <= 8'd0;
+60         
+61         		end else if (capture) begin
+           		         -2-  
+62         			cfg_mode      <= mode;
+           			==>
+63         			cfg_blk_w     <= blk_w;
+64         			cfg_blk_h     <= blk_h;
+65         			cfg_alpha_i   <= alpha_i;
+66         			cfg_alpha_min <= alpha_min;
+67         			cfg_alpha_max <= alpha_max;
+68         			cfg_beta_min  <= beta_min;
+69         			cfg_beta_max  <= beta_max;
+70         			cfg_edge_thr  <= edge_thr;
+71         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_cfg_regs
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 100.00 100.00 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
+100.00 100.00 100.00 100.00 --     100.00 --     wm_cfg_regs 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+100.00 --     --     100.00 --     --     --     tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_top
+                Total Covered Percent 
+Totals          58    58      100.00  
+Total Bits      584   584     100.00  
+Total Bits 0->1 292   292     100.00  
+Total Bits 1->0 292   292     100.00  
+
+                              
+Ports          25  25  100.00 
+Port Bits      256 256 100.00 
+Port Bits 0->1 128 128 100.00 
+Port Bits 1->0 128 128 100.00 
+
+                                
+Signals          33  33  100.00 
+Signal Bits      328 328 100.00 
+Signal Bits 0->1 164 164 100.00 
+Signal Bits 1->0 164 164 100.00 
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+start          Yes    Yes         Yes         INPUT     
+mode           Yes    Yes         Yes         INPUT     
+blk_w[5:0]     Yes    Yes         Yes         INPUT     
+blk_h[5:0]     Yes    Yes         Yes         INPUT     
+alpha_i[7:0]   Yes    Yes         Yes         INPUT     
+alpha_min[7:0] Yes    Yes         Yes         INPUT     
+alpha_max[7:0] Yes    Yes         Yes         INPUT     
+beta_min[7:0]  Yes    Yes         Yes         INPUT     
+beta_max[7:0]  Yes    Yes         Yes         INPUT     
+edge_thr[7:0]  Yes    Yes         Yes         INPUT     
+busy           Yes    Yes         Yes         OUTPUT    
+done           Yes    Yes         Yes         OUTPUT    
+cfg_err        Yes    Yes         Yes         OUTPUT    
+rd_req         Yes    Yes         Yes         OUTPUT    
+rd_addr[15:0]  Yes    Yes         Yes         OUTPUT    
+rd_gnt         Yes    Yes         Yes         INPUT     
+rd_valid       Yes    Yes         Yes         INPUT     
+rd_host[7:0]   Yes    Yes         Yes         INPUT     
+rd_wm[7:0]     Yes    Yes         Yes         INPUT     
+wr_req         Yes    Yes         Yes         OUTPUT    
+wr_addr[15:0]  Yes    Yes         Yes         OUTPUT    
+wr_data[7:0]   Yes    Yes         Yes         OUTPUT    
+wr_gnt         Yes    Yes         Yes         INPUT     
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+cfg_capture        Yes    Yes         Yes         
+cfg_valid          Yes    Yes         Yes         
+cfg_mode           Yes    Yes         Yes         
+cfg_blk_w[5:0]     Yes    Yes         Yes         
+cfg_blk_h[5:0]     Yes    Yes         Yes         
+cfg_alpha_i[7:0]   Yes    Yes         Yes         
+cfg_alpha_min[7:0] Yes    Yes         Yes         
+cfg_alpha_max[7:0] Yes    Yes         Yes         
+cfg_beta_min[7:0]  Yes    Yes         Yes         
+cfg_beta_max[7:0]  Yes    Yes         Yes         
+cfg_edge_thr[7:0]  Yes    Yes         Yes         
+read_advance       Yes    Yes         Yes         
+read_rewind        Yes    Yes         Yes         
+read_last          Yes    Yes         Yes         
+block_read_last    Yes    Yes         Yes         
+write_advance      Yes    Yes         Yes         
+write_last         Yes    Yes         Yes         
+block_write_last   Yes    Yes         Yes         
+block_clear        Yes    Yes         Yes         
+stats_enable       Yes    Yes         Yes         
+stats_valid        Yes    Yes         Yes         
+stat_s[13:0]       Yes    Yes         Yes         
+stat_d[13:0]       Yes    Yes         Yes         
+stat_g[13:0]       Yes    Yes         Yes         
+factor_start       Yes    Yes         Yes         
+factors_valid      Yes    Yes         Yes         
+alpha_k[11:0]      Yes    Yes         Yes         
+beta_k[11:0]       Yes    Yes         Yes         
+pixel_enable       Yes    Yes         Yes         
+f_value[11:0]      Yes    Yes         Yes         
+result_pixel[7:0]  Yes    Yes         Yes         
+result_valid       Yes    Yes         Yes         
+buffer_valid       Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.97 100.00  98.17  95.23  71.43 100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+100.00 --     --     100.00 --     --     --     wm_top 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+100.00 --     --     100.00 --     --     --     u_alg1_f         
+100.00 100.00 100.00 100.00 --     100.00 --     u_cfg_regs       
+ 96.25 100.00 100.00 100.00  81.25 100.00 --     u_controller     
+ 90.49 100.00 100.00  94.11  58.33 100.00 --     u_factor         
+ 97.72 100.00 100.00  90.88 --     100.00 --     u_pixel_datapath 
+ 97.79 100.00 100.00  91.18 --     100.00 --     u_rd_addr_gen    
+ 97.92 100.00  91.67 100.00 --     100.00 --     u_result_buffer  
+ 98.33 100.00  93.33 100.00 --     100.00 --     u_stats          
+ 97.77 100.00 100.00  91.09 --     100.00 --     u_wr_addr_gen    
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : wm_alg1_f
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/rtl/wm_alg1_f.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+100.00 --     --     100.00 --     --     --     tb_top.dut.u_alg1_f 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_alg1_f
+                Total Covered Percent 
+Totals          2     2       100.00  
+Total Bits      40    40      100.00  
+Total Bits 0->1 20    20      100.00  
+Total Bits 1->0 20    20      100.00  
+
+                            
+Ports          2  2  100.00 
+Port Bits      40 40 100.00 
+Port Bits 0->1 20 20 100.00 
+Port Bits 1->0 20 20 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+host_pixel[7:0] Yes    Yes         Yes         INPUT     
+f_value[11:0]   Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_alg1_f
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+100.00 --     --     100.00 --     --     --     wm_alg1_f 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 --     --     100.00 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/fallback/tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 94.19 100.00  98.40  95.28  71.43 100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
+ 92.97 100.00  98.17  95.23  71.43 100.00 --     dut   
+ 99.16 100.00 100.00  95.81 --     100.00 100.00 u_sva 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

@@ -1,0 +1,61 @@
+Command: /project/verif/users/dareenjubran/ws/vlsi-watermark-group40/./simv +TEST=all +SEED=1 -cm line+cond+fsm+tgl+branch+assert -cm_dir simv.vdb -cm_name all_s1 -l logs/test.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Dec 23 02:57 2026
+tb_top: TEST=all SEED=1
+---- TEST default_cfg ----
+TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
+---- TEST real_images ----
+TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |diff| 1, errors 0)
+---- TEST random ----
+TEST random            PASS  (runs 40, refused 0, pixel checks 16576, largest |diff| 1, errors 0)
+---- TEST sizes ----
+TEST sizes             PASS  (runs 12, refused 0, pixel checks 155264, largest |diff| 1, errors 0)
+---- TEST illegal ----
+TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 1, errors 0)
+---- TEST start_while_busy ----
+TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |diff| 1, errors 0)
+---- TEST back_to_back ----
+TEST back_to_back      PASS  (runs 6, refused 0, pixel checks 1024, largest |diff| 1, errors 0)
+---- TEST reset_mid_run ----
+TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 3760, largest |diff| 1, errors 0)
+---- TEST corners ----
+TEST corners           PASS  (runs 22, refused 0, pixel checks 6400, largest |diff| 1, errors 0)
+---- TEST stalls ----
+TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
+---- TEST random_big ----
+TEST random_big        PASS  (runs 6, refused 0, pixel checks 49344, largest |diff| 1, errors 0)
+==================================================================
+TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
+TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |diff| 1, errors 0)
+TEST random            PASS  (runs 40, refused 0, pixel checks 16576, largest |diff| 1, errors 0)
+TEST sizes             PASS  (runs 12, refused 0, pixel checks 155264, largest |diff| 1, errors 0)
+TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 1, errors 0)
+TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |diff| 1, errors 0)
+TEST back_to_back      PASS  (runs 6, refused 0, pixel checks 1024, largest |diff| 1, errors 0)
+TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 3760, largest |diff| 1, errors 0)
+TEST corners           PASS  (runs 22, refused 0, pixel checks 6400, largest |diff| 1, errors 0)
+TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
+TEST random_big        PASS  (runs 6, refused 0, pixel checks 49344, largest |diff| 1, errors 0)
+TOTAL: 11 tests, 11 passed, 0 failed -> PASS
+==================================================================
+[SB] all: 128 runs, 41 refused starts, 394032 pixel checks, largest |diff| 1, 0 errors
+$finish called from file "tb/fallback/tb_top.sv", line 72.
+$finish at simulation time          12676885000
+"tb/wm_sva.sv", 279: tb_top.u_sva.c_legal_start, 1267689 attempts, 128 match
+"tb/wm_sva.sv", 280: tb_top.u_sva.c_illegal_start, 1267689 attempts, 41 match
+"tb/wm_sva.sv", 281: tb_top.u_sva.c_start_while_busy, 1267689 attempts, 1742 match
+"tb/wm_sva.sv", 282: tb_top.u_sva.c_start_at_done, 1267689 attempts, 4 match
+"tb/wm_sva.sv", 285: tb_top.u_sva.c_rd_stall, 1267689 attempts, 271080 match
+"tb/wm_sva.sv", 286: tb_top.u_sva.c_wr_stall, 1267689 attempts, 393265 match
+"tb/wm_sva.sv", 287: tb_top.u_sva.c_done_alg1, 1267689 attempts, 54 match
+"tb/wm_sva.sv", 288: tb_top.u_sva.c_done_alg2, 1267689 attempts, 66 match
+"tb/wm_sva.sv", 283: tb_top.u_sva.c_bad_then_good, 1267689 attempts, 41 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 12676885000 ps
+CPU Time:     14.490 seconds;       Data structure size:   0.1Mb
+Wed Dec 23 02:57:29 2026

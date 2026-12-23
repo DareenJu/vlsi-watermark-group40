@@ -1,0 +1,2458 @@
+Group : tb_top.u_cov::cg_runs
+
+===============================================================================
+Group : tb_top.u_cov::cg_runs
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 77.78  77.78    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+ 77.78 1      100    1        64           64            C14_C15_back_to_back 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_runs
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        2         3       77.78   
+
+
+Variables for Group  tb_top.u_cov::cg_runs
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_gap          3        2         1       33.33   100  1      1        0                    
+cp_mode_changed 1        0         1       100.00  100  1      1        0                    
+cp_after_bad    1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_gap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        2         1       33.33   
+
+
+User Defined Bins for cp_gap
+
+
+Uncovered bins
+
+NAME       COUNT AT LEAST NUMBER 
+many       0     1        1      
+next_cycle 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+few  109   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_changed
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_mode_changed
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+changed 37    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_after_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_after_bad
+
+
+Bins
+
+NAME               COUNT AT LEAST 
+refused_then_legal 1     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C14_C15_back_to_back
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 77.78 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                  
+ 77.78  77.78    1      100    1        1            64           64                    tb_top.u_cov::cg_runs 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C14_C15_back_to_back
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        2         3       77.78   
+
+
+Variables for Group Instance  C14_C15_back_to_back
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_gap          3        2         1       33.33   100  1      1        0                    
+cp_mode_changed 1        0         1       100.00  100  1      1        0                    
+cp_after_bad    1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_gap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        2         1       33.33   
+
+
+User Defined Bins for cp_gap
+
+
+Uncovered bins
+
+NAME       COUNT AT LEAST NUMBER 
+many       0     1        1      
+next_cycle 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+few  109   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_changed
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_mode_changed
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+changed 37    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_after_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_after_bad
+
+
+Bins
+
+NAME               COUNT AT LEAST 
+refused_then_legal 1     1        
+
+
+Group : tb_top.u_cov::cg_reset
+
+===============================================================================
+Group : tb_top.u_cov::cg_reset
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 80.00  80.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME      
+ 80.00 1      100    1        64           64            C20_reset 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_reset
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        1         4       80.00   
+
+
+Variables for Group  tb_top.u_cov::cg_reset
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_phase 5        1         4       80.00   100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_phase
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_phase
+
+
+Uncovered bins
+
+NAME      COUNT AT LEAST NUMBER 
+computing 0     1        1      
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+stalled 3     1        
+writing 1     1        
+reading 4     1        
+idle    11    1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C20_reset
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 80.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                   
+ 80.00  80.00    1      100    1        1            64           64                    tb_top.u_cov::cg_reset 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C20_reset
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        1         4       80.00   
+
+
+Variables for Group Instance  C20_reset
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_phase 5        1         4       80.00   100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_phase
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_phase
+
+
+Uncovered bins
+
+NAME      COUNT AT LEAST NUMBER 
+computing 0     1        1      
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+stalled 3     1        
+writing 1     1        
+reading 4     1        
+idle    11    1        
+
+
+Group : tb_top.u_cov::cg_cfg
+
+===============================================================================
+Group : tb_top.u_cov::cg_cfg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 95.00  95.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+ 95.00 1      100    1        64           64            C1_C11_configuration 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_cfg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 47       4         43      94.29   
+Crosses   10       0         10      100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_cfg
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mode      2        0         2       100.00  100  1      1        0                    
+cp_blk_w     4        0         4       100.00  100  1      1        0                    
+cp_blk_h     4        0         4       100.00  100  1      1        0                    
+cp_w_corner  2        0         2       100.00  100  1      1        0                    
+cp_h_corner  2        0         2       100.00  100  1      1        0                    
+cp_alpha_i   5        0         5       100.00  100  1      1        0                    
+cp_alpha_min 5        1         4       80.00   100  1      1        0                    
+cp_alpha_max 5        1         4       80.00   100  1      1        0                    
+cp_alpha_eq  1        0         1       100.00  100  1      1        0                    
+cp_beta_min  5        0         5       100.00  100  1      1        0                    
+cp_beta_max  5        1         4       80.00   100  1      1        0                    
+cp_beta_eq   1        0         1       100.00  100  1      1        0                    
+cp_edge_thr  5        1         4       80.00   100  1      1        0                    
+cp_default   1        0         1       100.00  100  1      1        0                    
+
+
+Crosses for Group  tb_top.u_cov::cg_cfg
+
+
+CROSS     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_shape   8        0         8       100.00  100  1      1        0                     
+x_default 2        0         2       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode
+
+
+Bins
+
+NAME COUNT AT LEAST 
+alg2 70    1        
+alg1 58    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_w
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_blk_w
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+max    6     1        
+b16_31 4     1        
+b2_15  92    1        
+one    26    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_h
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_blk_h
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+max    8     1        
+b16_31 2     1        
+b2_15  95    1        
+one    23    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_w_corner
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_w_corner
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  6     1        
+one  26    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_h_corner
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_h_corner
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  8     1        
+one  23    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_i
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_alpha_i
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 18    1        
+team 37    1        
+low  1     1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_min
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_alpha_min
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+high 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+team 42    1        
+low  24    1        
+zero 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_max
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_alpha_max
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+high 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  3     1        
+team 47    1        
+low  19    1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_eq
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_alpha_eq
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+equal 4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_min
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_beta_min
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 24    1        
+team 41    1        
+low  1     1        
+zero 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_max
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_beta_max
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+low  0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  4     1        
+high 26    1        
+team 39    1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_eq
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_beta_eq
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+equal 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_edge_thr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_edge_thr
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+low  0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 27    1        
+dflt 40    1        
+zero 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_default
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_default
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+team_default 74    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_shape
+
+
+Samples crossed: cp_mode cp_w_corner cp_h_corner
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_shape
+
+
+Bins
+
+cp_mode cp_w_corner cp_h_corner COUNT AT LEAST 
+alg2    max         one         1     1        
+alg2    max         max         2     1        
+alg2    one         max         2     1        
+alg2    one         one         6     1        
+alg1    max         one         1     1        
+alg1    max         max         2     1        
+alg1    one         max         1     1        
+alg1    one         one         6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_default
+
+
+Samples crossed: cp_mode cp_default
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 2        0         2       100.00          
+
+
+Automatically Generated Cross Bins for x_default
+
+
+Bins
+
+cp_mode cp_default   COUNT AT LEAST 
+alg2    team_default 37    1        
+alg1    team_default 37    1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C1_C11_configuration
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 95.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                 
+ 95.00  95.00    1      100    1        1            64           64                    tb_top.u_cov::cg_cfg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C1_C11_configuration
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 47       4         43      94.29   
+Crosses   10       0         10      100.00  
+
+
+Variables for Group Instance  C1_C11_configuration
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mode      2        0         2       100.00  100  1      1        0                    
+cp_blk_w     4        0         4       100.00  100  1      1        0                    
+cp_blk_h     4        0         4       100.00  100  1      1        0                    
+cp_w_corner  2        0         2       100.00  100  1      1        0                    
+cp_h_corner  2        0         2       100.00  100  1      1        0                    
+cp_alpha_i   5        0         5       100.00  100  1      1        0                    
+cp_alpha_min 5        1         4       80.00   100  1      1        0                    
+cp_alpha_max 5        1         4       80.00   100  1      1        0                    
+cp_alpha_eq  1        0         1       100.00  100  1      1        0                    
+cp_beta_min  5        0         5       100.00  100  1      1        0                    
+cp_beta_max  5        1         4       80.00   100  1      1        0                    
+cp_beta_eq   1        0         1       100.00  100  1      1        0                    
+cp_edge_thr  5        1         4       80.00   100  1      1        0                    
+cp_default   1        0         1       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  C1_C11_configuration
+
+
+CROSS     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_shape   8        0         8       100.00  100  1      1        0                     
+x_default 2        0         2       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode
+
+
+Bins
+
+NAME COUNT AT LEAST 
+alg2 70    1        
+alg1 58    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_w
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_blk_w
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+max    6     1        
+b16_31 4     1        
+b2_15  92    1        
+one    26    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_h
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_blk_h
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+max    8     1        
+b16_31 2     1        
+b2_15  95    1        
+one    23    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_w_corner
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_w_corner
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  6     1        
+one  26    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_h_corner
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_h_corner
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  8     1        
+one  23    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_i
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_alpha_i
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 18    1        
+team 37    1        
+low  1     1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_min
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_alpha_min
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+high 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+team 42    1        
+low  24    1        
+zero 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_max
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_alpha_max
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+high 0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  3     1        
+team 47    1        
+low  19    1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alpha_eq
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_alpha_eq
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+equal 4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_min
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_beta_min
+
+
+Bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 24    1        
+team 41    1        
+low  1     1        
+zero 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_max
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_beta_max
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+low  0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  4     1        
+high 26    1        
+team 39    1        
+zero 1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_beta_eq
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_beta_eq
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+equal 3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_edge_thr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for cp_edge_thr
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+low  0     1        1      
+
+
+Covered bins
+
+NAME COUNT AT LEAST 
+max  1     1        
+high 27    1        
+dflt 40    1        
+zero 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_default
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_default
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+team_default 74    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_shape
+
+
+Samples crossed: cp_mode cp_w_corner cp_h_corner
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_shape
+
+
+Bins
+
+cp_mode cp_w_corner cp_h_corner COUNT AT LEAST 
+alg2    max         one         1     1        
+alg2    max         max         2     1        
+alg2    one         max         2     1        
+alg2    one         one         6     1        
+alg1    max         one         1     1        
+alg1    max         max         2     1        
+alg1    one         max         1     1        
+alg1    one         one         6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_default
+
+
+Samples crossed: cp_mode cp_default
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 2        0         2       100.00          
+
+
+Automatically Generated Cross Bins for x_default
+
+
+Bins
+
+cp_mode cp_default   COUNT AT LEAST 
+alg2    team_default 37    1        
+alg1    team_default 37    1        
+
+
+Group : tb_top.u_cov::cg_rd_stall
+
+===============================================================================
+Group : tb_top.u_cov::cg_rd_stall
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME           
+100.00 1      100    1        64           64            C16_read_stall 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_rd_stall
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_rd_stall
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_len   5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME COUNT  AT LEAST 
+many 773    1        
+mid  1552   1        
+few  28226  1        
+one  70397  1        
+none 514420 1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C16_read_stall
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                      
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_rd_stall 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C16_read_stall
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group Instance  C16_read_stall
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_len   5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME COUNT  AT LEAST 
+many 773    1        
+mid  1552   1        
+few  28226  1        
+one  70397  1        
+none 514420 1        
+
+
+Group : tb_top.u_cov::cg_ports
+
+===============================================================================
+Group : tb_top.u_cov::cg_ports
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                       
+100.00 1      100    1        64           64            C18_C19_read_write_overlap 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_ports
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_ports
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_kind         4        0         4       100.00  100  1      1        0                    
+cp_backpressure 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_kind
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_kind
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+no_request 0     Excluded 
+
+
+Covered bins
+
+NAME       COUNT  AT LEAST 
+waiting    477748 1        
+both       250076 1        
+write_only 143956 1        
+read_only  365292 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_backpressure
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_backpressure
+
+
+Bins
+
+NAME                        COUNT  AT LEAST 
+reads_paused_by_write_stall 274455 1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C18_C19_read_write_overlap
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                   
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_ports 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C18_C19_read_write_overlap
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group Instance  C18_C19_read_write_overlap
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_kind         4        0         4       100.00  100  1      1        0                    
+cp_backpressure 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_kind
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_kind
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+no_request 0     Excluded 
+
+
+Covered bins
+
+NAME       COUNT  AT LEAST 
+waiting    477748 1        
+both       250076 1        
+write_only 143956 1        
+read_only  365292 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_backpressure
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_backpressure
+
+
+Bins
+
+NAME                        COUNT  AT LEAST 
+reads_paused_by_write_stall 274455 1        
+
+
+Group : tb_top.u_cov::cg_pixels
+
+===============================================================================
+Group : tb_top.u_cov::cg_pixels
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+100.00 1      100    1        64           64            C21_C22_pixel_values 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_pixels
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_pixels
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_host  3        0         3       100.00  100  1      1        0                    
+cp_wm    3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_host
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_host
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+white 16071  1        
+grey  584440 1        
+black 14852  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wm
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_wm
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+full  45642  1        
+grey  390353 1        
+empty 179368 1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C21_C22_pixel_values
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                    
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_pixels 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C21_C22_pixel_values
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+
+
+Variables for Group Instance  C21_C22_pixel_values
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_host  3        0         3       100.00  100  1      1        0                    
+cp_wm    3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_host
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_host
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+white 16071  1        
+grey  584440 1        
+black 14852  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wm
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_wm
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+full  45642  1        
+grey  390353 1        
+empty 179368 1        
+
+
+Group : tb_top.u_cov::cg_wr_stall
+
+===============================================================================
+Group : tb_top.u_cov::cg_wr_stall
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME            
+100.00 1      100    1        64           64            C17_write_stall 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_wr_stall
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_wr_stall
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_len   5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME COUNT  AT LEAST 
+many 1445   1        
+mid  2066   1        
+few  40103  1        
+one  55599  1        
+none 294819 1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C17_write_stall
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                      
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_wr_stall 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C17_write_stall
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group Instance  C17_write_stall
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_len   5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_len
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_len
+
+
+Bins
+
+NAME COUNT  AT LEAST 
+many 1445   1        
+mid  2066   1        
+few  40103  1        
+one  55599  1        
+none 294819 1        
+
+
+Group : tb_top.u_cov::cg_alg1
+
+===============================================================================
+Group : tb_top.u_cov::cg_alg1
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                
+100.00 1      100    1        64           64            C23_C24_alg1_pixels 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_alg1
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_alg1
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_branch    2        0         2       100.00  100  1      1        0                    
+cp_saturated 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_branch
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_branch
+
+
+Bins
+
+NAME        COUNT  AT LEAST 
+linear_part 4133   1        
+power_part  167707 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_saturated
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_saturated
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+clamped_at_255 14033 1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C23_C24_alg1_pixels
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                  
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_alg1 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C23_C24_alg1_pixels
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group Instance  C23_C24_alg1_pixels
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_branch    2        0         2       100.00  100  1      1        0                    
+cp_saturated 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_branch
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_branch
+
+
+Bins
+
+NAME        COUNT  AT LEAST 
+linear_part 4133   1        
+power_part  167707 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_saturated
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_saturated
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+clamped_at_255 14033 1        
+
+
+Group : tb_top.u_cov::cg_alg2
+
+===============================================================================
+Group : tb_top.u_cov::cg_alg2
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                
+100.00 1      100    1        64           64            C24_C27_alg2_blocks 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_alg2
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 12       0         12      100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_alg2
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_edge       2        0         2       100.00  100  1      1        0                    
+cp_boundary   2        0         2       100.00  100  1      1        0                    
+cp_dominant   3        0         3       100.00  100  1      1        0                    
+cp_both_terms 1        0         1       100.00  100  1      1        0                    
+cp_ratio      3        0         3       100.00  100  1      1        0                    
+cp_saturated  1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_edge
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_edge
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+edge_block 2073  1        
+non_edge   1372  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_boundary
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_boundary
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS   
+away 0     Excluded 
+
+
+Covered bins
+
+NAME                    COUNT AT LEAST 
+gmu_thr_plus_1_edge     11    1        
+gmu_equals_thr_not_edge 8     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dominant
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_dominant
+
+
+Bins
+
+NAME          COUNT AT LEAST 
+equal         372   1        
+gv_sum_larger 1469  1        
+gh_sum_larger 1604  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_both_terms
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_both_terms
+
+
+Bins
+
+NAME                 COUNT AT LEAST 
+max_differs_from_sum 3251  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ratio
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_ratio
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+r_below_1  100   1        
+r_equals_1 1240  1        
+sigma_zero 32    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_saturated
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_saturated
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+clamped_at_255 244   1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C24_C27_alg2_blocks
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                  
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_alg2 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C24_C27_alg2_blocks
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 12       0         12      100.00  
+
+
+Variables for Group Instance  C24_C27_alg2_blocks
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_edge       2        0         2       100.00  100  1      1        0                    
+cp_boundary   2        0         2       100.00  100  1      1        0                    
+cp_dominant   3        0         3       100.00  100  1      1        0                    
+cp_both_terms 1        0         1       100.00  100  1      1        0                    
+cp_ratio      3        0         3       100.00  100  1      1        0                    
+cp_saturated  1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_edge
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_edge
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+edge_block 2073  1        
+non_edge   1372  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_boundary
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_boundary
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS   
+away 0     Excluded 
+
+
+Covered bins
+
+NAME                    COUNT AT LEAST 
+gmu_thr_plus_1_edge     11    1        
+gmu_equals_thr_not_edge 8     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dominant
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_dominant
+
+
+Bins
+
+NAME          COUNT AT LEAST 
+equal         372   1        
+gv_sum_larger 1469  1        
+gh_sum_larger 1604  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_both_terms
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_both_terms
+
+
+Bins
+
+NAME                 COUNT AT LEAST 
+max_differs_from_sum 3251  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ratio
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_ratio
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+r_below_1  100   1        
+r_equals_1 1240  1        
+sigma_zero 32    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_saturated
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_saturated
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+clamped_at_255 244   1        
+
+
+Group : tb_top.u_cov::cg_bad_start
+
+===============================================================================
+Group : tb_top.u_cov::cg_bad_start
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME              
+100.00 1      100    1        64           64            C12_refused_start 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_bad_start
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       0         13      100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_bad_start
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_reason    7        0         7       100.00  100  1      1        0                    
+cp_blk_w_bad 3        0         3       100.00  100  1      1        0                    
+cp_blk_h_bad 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reason
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 7        0         7       100.00  
+
+
+User Defined Bins for cp_reason
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+several     9     1        
+beta_order  13    1        
+alpha_order 6     1        
+blk_h_big   4     1        
+blk_h_zero  2     1        
+blk_w_big   5     1        
+blk_w_zero  2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_w_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_blk_w_bad
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+far        2     1        
+just_above 5     1        
+zero       4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_h_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_blk_h_bad
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+far        2     1        
+just_above 4     1        
+zero       4     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C12_refused_start
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                       
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_bad_start 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C12_refused_start
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       0         13      100.00  
+
+
+Variables for Group Instance  C12_refused_start
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_reason    7        0         7       100.00  100  1      1        0                    
+cp_blk_w_bad 3        0         3       100.00  100  1      1        0                    
+cp_blk_h_bad 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reason
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 7        0         7       100.00  
+
+
+User Defined Bins for cp_reason
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+several     9     1        
+beta_order  13    1        
+alpha_order 6     1        
+blk_h_big   4     1        
+blk_h_zero  2     1        
+blk_w_big   5     1        
+blk_w_zero  2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_w_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_blk_w_bad
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+far        2     1        
+just_above 5     1        
+zero       4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_blk_h_bad
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_blk_h_bad
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+far        2     1        
+just_above 4     1        
+zero       4     1        
+
+
+Group : tb_top.u_cov::cg_busy_start
+
+===============================================================================
+Group : tb_top.u_cov::cg_busy_start
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_cov.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+100.00 1      100    1        64           64            C13_start_while_busy 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   tb_top.u_cov::cg_busy_start
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group  tb_top.u_cov::cg_busy_start
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_phase 4        0         4       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_phase
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_phase
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+computing      51    1        
+done_cycle     4     1        
+writes_pending 517   1        
+reads_pending  1170  1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : C13_start_while_busy
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                        
+100.00 100.00    1      100    1        1            64           64                    tb_top.u_cov::cg_busy_start 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   C13_start_while_busy
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group Instance  C13_start_while_busy
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_phase 4        0         4       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_phase
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_phase
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+computing      51    1        
+done_cycle     4     1        
+writes_pending 517   1        
+reads_pending  1170  1        
+
+
