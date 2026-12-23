@@ -1,6 +1,6 @@
-<session version="1.1" release="X-2025.06-1" timestp="2026-12-23 01:39:00 GMT">
+<session version="1.1" release="X-2025.06-1" timestp="2026-12-23 09:45:47 GMT">
   <info>
-    <attr name="datetime" value="Wed Dec 23 03:39:03 2026
+    <attr name="datetime" value="Wed Dec 23 11:45:51 2026
 "/>
     <attr name="command" value="urg -dir simv.vdb -report cov_report -format both -log logs/urg.log"/>
     <attr name="top_instance" value="tb_top"/>
@@ -19,8 +19,8 @@
   <old_coverage>
   <scope type="top" name="top">
     <metric name="Line" value="306/306" />
-    <metric name="Cond" value="184/188" />
-    <metric name="Toggle" value="3512/3686" />
+    <metric name="Cond" value="185/188" />
+    <metric name="Toggle" value="3518/3686" />
     <metric name="FSM" value="28/28" />
     <metric name="Branch" value="158/158" />
     <metric name="Assert" value="31/31" />

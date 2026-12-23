@@ -1,7 +1,7 @@
 Command: /project/verif/users/dareenjubran/ws/vlsi-watermark-group40/./simv +TEST=all +SEED=1 -cm line+cond+fsm+tgl+branch+assert -cm_dir simv.vdb -cm_name all_s1 -l logs/test.log
 Chronologic VCS simulator copyright 1991-2025
 Contains Synopsys proprietary information.
-Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Dec 23 03:38 2026
+Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Dec 23 11:44 2026
 tb_top: TEST=all SEED=1
 ---- TEST default_cfg ----
 TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
@@ -27,6 +27,8 @@ TEST corners           PASS  (runs 24, refused 0, pixel checks 7168, largest |di
 TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
 ---- TEST random_big ----
 TEST random_big        PASS  (runs 6, refused 0, pixel checks 110912, largest |diff| 1, errors 0)
+---- TEST exact_cases ----
+TEST exact_cases       PASS  (runs 5, refused 0, pixel checks 24768, largest |diff| 1, errors 0)
 ==================================================================
 TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
 TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |diff| 1, errors 0)
@@ -40,25 +42,26 @@ TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 20930, largest |
 TEST corners           PASS  (runs 24, refused 0, pixel checks 7168, largest |diff| 1, errors 0)
 TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
 TEST random_big        PASS  (runs 6, refused 0, pixel checks 110912, largest |diff| 1, errors 0)
-TOTAL: 12 tests, 12 passed, 0 failed -> PASS
+TEST exact_cases       PASS  (runs 5, refused 0, pixel checks 24768, largest |diff| 1, errors 0)
+TOTAL: 13 tests, 13 passed, 0 failed -> PASS
 ==================================================================
-[SB] all: 732 runs, 41 refused starts, 541999 pixel checks, largest |diff| 1, 0 errors
+[SB] all: 737 runs, 41 refused starts, 566767 pixel checks, largest |diff| 1, 0 errors
 $finish called from file "tb/tb_top.sv", line 72.
-$finish at simulation time          15416005000
-"tb/wm_sva.sv", 279: tb_top.u_sva.c_legal_start, 1541601 attempts, 732 match
-"tb/wm_sva.sv", 280: tb_top.u_sva.c_illegal_start, 1541601 attempts, 41 match
-"tb/wm_sva.sv", 281: tb_top.u_sva.c_start_while_busy, 1541601 attempts, 1637 match
-"tb/wm_sva.sv", 282: tb_top.u_sva.c_start_at_done, 1541601 attempts, 4 match
-"tb/wm_sva.sv", 285: tb_top.u_sva.c_rd_stall, 1541601 attempts, 374654 match
-"tb/wm_sva.sv", 286: tb_top.u_sva.c_wr_stall, 1541601 attempts, 367671 match
-"tb/wm_sva.sv", 287: tb_top.u_sva.c_done_alg1, 1541601 attempts, 189 match
-"tb/wm_sva.sv", 288: tb_top.u_sva.c_done_alg2, 1541601 attempts, 165 match
-"tb/wm_sva.sv", 283: tb_top.u_sva.c_bad_then_good, 1541601 attempts, 41 match
+$finish at simulation time          15666595000
+"tb/wm_sva.sv", 279: tb_top.u_sva.c_legal_start, 1566660 attempts, 737 match
+"tb/wm_sva.sv", 280: tb_top.u_sva.c_illegal_start, 1566660 attempts, 41 match
+"tb/wm_sva.sv", 281: tb_top.u_sva.c_start_while_busy, 1566660 attempts, 1637 match
+"tb/wm_sva.sv", 282: tb_top.u_sva.c_start_at_done, 1566660 attempts, 4 match
+"tb/wm_sva.sv", 285: tb_top.u_sva.c_rd_stall, 1566660 attempts, 374654 match
+"tb/wm_sva.sv", 286: tb_top.u_sva.c_wr_stall, 1566660 attempts, 367671 match
+"tb/wm_sva.sv", 287: tb_top.u_sva.c_done_alg1, 1566660 attempts, 191 match
+"tb/wm_sva.sv", 288: tb_top.u_sva.c_done_alg2, 1566660 attempts, 168 match
+"tb/wm_sva.sv", 283: tb_top.u_sva.c_bad_then_good, 1566660 attempts, 41 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 15416005000 ps
-CPU Time:     16.810 seconds;       Data structure size:   0.1Mb
-Wed Dec 23 03:39:01 2026
+Time: 15666595000 ps
+CPU Time:     53.210 seconds;       Data structure size:   0.1Mb
+Wed Dec 23 11:45:48 2026

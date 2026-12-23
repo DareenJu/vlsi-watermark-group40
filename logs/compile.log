@@ -2,7 +2,7 @@ Command: vcs -full64 -sverilog -timescale=1ns/1ps -assert svaext +incdir+. -f rt
 -f tb/tb.f -top tb_top -cm line+cond+fsm+tgl+branch+assert -cm_hier tb/cm_hier.cfg \
 -cm_dir simv.vdb -o simv -l logs/compile.log
                          Chronologic VCS (TM)
-        Version X-2025.06-1_Full64 -- Wed Dec 23 03:38:41 2026
+        Version X-2025.06-1_Full64 -- Wed Dec 23 11:44:49 2026
 
                     Copyright (c) 1991 - 2025 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -65,7 +65,7 @@ rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/tools/synopsys/vcs/X-2025.06-1/linux64/lib -L/tools/synopsys/vcs/X-2025.06-1/linux64/lib \
--Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _1431972_archive_1.so \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _1059060_archive_1.so \
 SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
 -lvirsim -lerrorinf -lsnpsmalloc -lvfs      -lvcsnew -ldistsimclient -lsimprofile \
 -lreader_common /tools/synopsys/vcs/X-2025.06-1/linux64/lib/libBA.a -luclinative \
@@ -73,4 +73,4 @@ SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm
 -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /tools/synopsys/vcs/X-2025.06-1/linux64/lib/vcs_save_restore_new.o \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
-CPU time: 1.625 seconds to compile + .636 seconds to elab + .744 seconds to link
+CPU time: 3.130 seconds to compile + .953 seconds to elab + .926 seconds to link
