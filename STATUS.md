@@ -12,23 +12,26 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B - Verification | 28 Dec 2026, we submit **27 Dec** | **Nearly done**: one regression, the PDF and the archive are left |
 | C - Synthesis | 11 Jan 2027 | **Not started** |
 
-## Stage A - done
-- [x] RTL in `rtl/` (12 modules, variant 7). Frozen: changes only if we both agree.
-- [x] Report `stageA/stageA.pdf`, submitted
+## What was done
 
-## Stage B
+| Stage | Part | Result | Where | By |
+|---|---|---|---|---|
+| A | RTL design, variant 7 | 12 modules, frozen (changes only if we both agree) | `rtl/` | joint submission |
+| A | Report | submitted 2 Dec | `stageA/stageA.pdf` | joint submission |
+| B | Verification plan | coverage plan C1-C28, checker plan K1-K22 | `docs/verification_plan.md` | Dareen |
+| B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` | Dareen |
+| B | Functional coverage | all groups 100% | `tb/wm_cov.sv` | Dareen |
+| B | Formal | 16 of 20 properties proven at full size, 4 inconclusive, 0 falsified | `formal/`, `formal/results/` | Dareen |
+| B | Testbench | class-based, SV reference model, scoreboard, 13 tests | `tb/` | Dareen |
+| B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` | Dareen |
+| B | VCS regression, first 12 tests | 12/12 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` | Dareen |
+| B | Code coverage (same run) | total 99.02: line, branch, FSM, assertions 100; condition 97.87; toggle 95.28 | `cov_report/` | Dareen |
+| B | Report text, sections 1-7 | drafted, two numbers missing | `docs/stageB_report_draft.md` | Dareen |
+| B | Submission script | ready, waits for `stageB.pdf` and the 13-test log | `make_submission.sh` | Dareen |
 
-Done:
-- [x] Verification plan: `docs/verification_plan.md`
-- [x] Assertions: `tb/wm_sva.sv` (22 safety properties); functional coverage: `tb/wm_cov.sv`
-- [x] Formal: 16 of 20 properties proven at full size, 4 inconclusive, 0 falsified (`formal/results/`)
-- [x] Testbench in `tb/`: class-based, reference model, scoreboard, 13 tests
-- [x] Planted bugs: formal 13/13 protocol bugs, VCS simulation 16/16 (`logs/planted_bugs.txt`)
-- [x] VCS regression with the first 12 tests: 12/12 PASS, coverage 99.02
-- [x] Report text, sections 1-7: `docs/stageB_report_draft.md` (two numbers missing)
-- [x] Submission script: `make_submission.sh`
+## What is not done
 
-Not done:
+### Stage B
 
 | # | Task | Who |
 |---|---|---|
@@ -39,7 +42,7 @@ Not done:
 | 5 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
 | 6 | Submit on Moodle, 27 Dec | Dareen |
 
-## Stage C - not started
+### Stage C - not started
 - [ ] Read the Stage C instructions on Moodle and list the deliverables here
 - [ ] Agree who does what (no split yet)
 - [ ] Everything else
