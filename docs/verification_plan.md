@@ -43,7 +43,7 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 | C16 | Read stall | each accepted read | cycles with `rd_req && !rd_gnt` before the grant | 0, 1, 2–7, 8–63, ≥ 64 | grant always 1, random, and long low bursts ("long stalls") | `wm_cov` |
 | C17 | Write stall | each accepted write | cycles with `wr_req && !wr_gnt` before the grant | 0, 1, 2–7, 8–63, ≥ 64 | same grant patterns on the write side | `wm_cov` |
 | C18 | Read and write together | every busy cycle | cross `rd_req&&rd_gnt` × `wr_req&&wr_gnt` | read only, write only, both, neither-while-requesting | reads and writes overlap in time | `wm_cov` |
-| C19 | Write back-pressure | busy cycle | `wr_req && !wr_gnt && !rd_req` (reading paused) | hit | result buffer full: reads must stop, nothing lost | `wm_cov` |
+| C19 | Write back-pressure | busy cycle | `wr_req && !wr_gnt && !rd_req` (reading paused) | hit | a write waits while reading is paused, seen at the ports; it includes the case of a full result buffer in algorithm 1. Nothing may be lost | `wm_cov` |
 
 ### 1.4 Reset
 
@@ -70,7 +70,7 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 
 | # | Condition | Event | Expected result | Scenario | Checked by |
 |---|---|---|---|---|---|
-| K1 | Reset | every cycle with `rst_n = 0` | every output is 0 | reset at time 0 and while busy | SVA `p_reset_outputs_zero` |
+| K1 | Reset | every clock edge with `rst_n = 0` | every output is 0 | reset at time 0 and while busy | SVA `p_reset_outputs_zero` |
 | K2 | Legal start | accepted start | `busy` = 1 in the next cycle | every legal configuration | SVA `p_legal_start_busy` |
 | K3 | No spontaneous run | `busy` rises | the previous cycle had an accepted start | random start pulses | SVA `p_busy_rise_only_after_start` |
 | K4 | Illegal start | `start && !busy && !legal` | `cfg_err` pulses within 2 cycles | C12 bins | SVA `p_illegal_start_err` |
