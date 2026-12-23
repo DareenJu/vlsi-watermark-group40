@@ -1,0 +1,4 @@
+alg1 exhaustive (16.8M): diff0 16666197 diff1 111019 diff2 0 more 0
+alg2 random (300M pixels): diff0 297877206 diff1 2122794 diff2 0 more 0
+corr max 64, E 3190..4096, t max 906, quotient max 4095, product max 67108864 (2^26=67108864), rem max 8190 shifted max 16380
+alg1 total max 253078321 (2^28=268435456)

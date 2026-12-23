@@ -37,7 +37,7 @@ in formal (attached with `bind`). Each rule of Section 4.2 has at least one prop
 
 | Property | Spec rule | Checks | Sim | Formal |
 |---|---|---|---|---|
-| p_reset_outputs_zero | 1 | every output is 0 while rst_n = 0 | yes | - (1) |
+| p_reset_outputs_zero | 1 | every output is 0 at every clock edge while rst_n = 0 | yes | - (1) |
 | p_legal_start_busy | 2.1 | a legal start makes busy rise in the next cycle | yes | yes |
 | p_busy_rise_only_after_start | 2.1 | busy rises only after an accepted start | yes | yes |
 | p_illegal_start_err | 2.2 | an illegal start makes cfg_err pulse within 2 cycles | yes | yes |
@@ -58,7 +58,7 @@ in formal (attached with `bind`). Each rule of Section 4.2 has at least one prop
 | p_done_within_16 | 6 | done at most 16 cycles after the last accepted write | yes | yes |
 | p_no_req_at_done | 6 | no request in the done cycle | yes | yes |
 | p_no_long_quiescence | 6 | a busy chip with no request asks again or finishes within 32 cycles (no internal deadlock) | yes | yes |
-| p_no_x_outputs | 1-5 | no X/Z on the outputs after reset | yes | - (2) |
+| p_no_x_outputs | 1-5 | after reset the control outputs are never X/Z, nor the address and data of a request | yes | - (2) |
 | p_liveness_start_done | 6 | every accepted start ends with done | watchdog | yes (`wm_live.sv`) |
 | p_done_bounded | 6 | done within N cycles if grants come within K cycles | - | yes (`wm_live.sv`) |
 
@@ -111,7 +111,7 @@ maximum-size image has 65,536 pixels, so a run is far longer than the depth the 
 On one block all but one are proven. We closed all six at full size with two lemmas.
 
 **Address properties proven at full size with a helper lemma.** Run alone, the two address
-properties reached depth 174 (read) and 126 (write) without a violation, which is shorter than
+properties reached depth 174 (read) and 126 (write) without a violation (`report_full_only_*.txt`; 80 when all properties run together), which is shorter than
 some complete runs. We therefore proved them with a lemma (proof decomposition). The lemma
 `h_inv` (`formal/wm_helpers.sv`, formal only, RTL unchanged) states the exact invariant of the
 two address generators: every cycle, `addr = (by·8 + py)·W + bx·8 + px`, the block base is
@@ -159,7 +159,13 @@ it gives an argument for every image size: a run makes at most W·H writes and 2
 (`h_run_ends`), a request is held until it is granted (p_rd_hold, p_wr_hold), and there are never
 more than 21 cycles without a request. If every request is eventually granted, the run must
 therefore reach `done`. This last step is our reasoning on top of the proven properties, not a
-result of the tool.
+result of the tool. It is about runs without a reset: formal holds rst_n = 1 after the reset state, and a
+reset ends a run on purpose (checked in simulation).
+
+**Every pixel exactly once.** The write count alone does not show this: a design could write one
+address twice and skip another. In simulation the scoreboard keeps one bit per pixel. In formal it
+follows from the two lemmas: the accepted writes are numbered 0, 1, 2, ... W·H - 1, `h_run` ties each number to
+one position (block, row, column), and `h_inv` ties each position to one address.
 
 ---
 
@@ -199,13 +205,13 @@ both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 - **A planted bug improved the testbench.** `cfg_err_when_busy` was first missed in simulation:
   the driver sent only legal starts while the chip was busy. It now sends legal and illegal ones.
 
-- **Automatic mutation.** Besides the bugs we chose, a script changed one operator or constant of the
+- **Automatic mutation** (`docs/evidence/auto_mutate_results.txt`)**.** Besides the bugs we chose, a script changed one operator or constant of the
   RTL at a random place, 144 times in the code that is in use, and ran the regression on each
   (Verilator). 121 were caught. We reviewed the other 23. For 22 the output does not change, or a
   pixel changes by no more than the tolerance of 2, so they are not errors under the spec. One is a
   real error that the tests miss: one wrong entry of the f(I) table (I = 168), which makes the pixel 3 off
-  for 74 of the 65,536 combinations of alpha_i and W at that level. Our own table was compared
-  entry by entry with the exact rule, so it does not have this error. The first round also exposed a real gap,
+  for 74 of the 65,536 combinations of alpha_i and W at that level. Our own table does not have this error:
+  algorithm 1 was compared with the exact rule for all 16.8 million inputs (`docs/evidence/arith_check.c`). The first round also exposed a real gap,
   which the test `level_sweep` closes (Section 7, problem 6).
 
 ---
@@ -279,15 +285,16 @@ spec's tolerance).
 | start_while_busy | legal and illegal starts during a run must be ignored |
 | back_to_back | starts in the first idle cycle after done, without reset, with changes of algorithm; one start after a long gap |
 | reset_mid_run | reset during a run, then a full run |
-| reset_sweep | reset after 1, 2, ... 200 cycles of a one-block run, in three variants |
+| reset_sweep | 600 one-block runs, each reset 1 to 200 cycles after it was sent (three variants), then two full runs; the three earliest resets come before the start |
 | corners | flat 0, 128 and 255, checkerboard, gradient; factors and thresholds at their limits |
 | stalls | long grant stalls on each port and on both |
 | level_sweep | every pixel level 0-255 through both algorithms, set up so that saturation or black pixels cannot hide an arithmetic error |
 | exact_cases | four cases that random stimulus reached only by luck, built exactly (Section 6) |
 
 **Result:** 14 of 14 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
-difference from the exact result is 1. The regression ran 742 images
-and 41 refused starts and made 648,687 pixel checks.
+difference from the exact result is 1. The regression accepted 742 starts:
+364 runs completed and 378 were interrupted by a reset on purpose. It also had 41 refused starts and
+648,687 pixel checks.
 
 ---
 
@@ -312,9 +319,10 @@ sigma > E, where the edge rule must win and no division may start.
 
 ### Holes that remain, and why
 
-We looked at every uncovered item. None of them can be reached by a legal use of the chip. The
-bounds below come from the RTL's own arithmetic; we also evaluated the arithmetic of the factor unit
-over all its input values with a small program.
+We looked at every uncovered item. None of them can be reached by a legal use of the chip, for
+one of three reasons: the bit is constant in the RTL (first table); its value has an upper bound, which we
+derived from the arithmetic and evaluated over all input values with a small program (second table,
+`docs/evidence/bounds.c`); or it follows from the proven lemma `h_run` (third table).
 
 **Toggle: bits that are constant by construction**
 
@@ -350,9 +358,10 @@ and synthesis can remove the constant ones.
 | wm_result_buffer: `pop` while empty | `wr_req` is the buffer's own `valid`, so a write is accepted only when a pixel is there |
 | wm_stats: a pixel after the 64th | the controller reads exactly 64 pixels per statistics pass and clears the unit before the next one |
 
-These guards protect the modules if they are reused with another controller. In a separate
-regression with temporary monitors on these three conditions, and on the bits of the second table,
-none of them ever occurred.
+These guards protect the modules if they are reused with another controller. That the three
+conditions cannot occur was proven from `h_inv` and `h_run` with an open-source prover (Yosys and Z3), at every
+image size; it was not a VC Formal run. In a separate regression with temporary monitors on these conditions, and on the
+bits of the second table, none of them occurred.
 
 ---
 

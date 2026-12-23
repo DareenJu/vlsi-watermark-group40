@@ -1,0 +1,174 @@
+Automatic mutation, 23 Dec 2026, Verilator 5.054, +TEST=all +SEED=1 (testbench with level_sweep)
+144 changes in RTL that is in use: 121 caught, 23 not caught (22 harmless, 1 real miss)
+Caught changes found in the first round were not repeated after level_sweep was added.
+
+NOT CAUGHT, with the reason (reviewed by hand; f(I) entries checked over all alpha_i and W):
+  rtl/wm_factor.sv 191 factors_valid <= 1'b1;
+      -> reset value; cleared at every start before use
+  rtl/wm_factor.sv 188 need_div_q    <= 1'b1;
+      -> reset value; written before every use
+  rtl/wm_divider.sv 31 assign fits    = (shifted > {1'b0, denominator});
+      -> quotient at most 1 unit (1/4096) lower
+  rtl/wm_controller.sv 247 ((state_q == DrainBlock) || write_advance && block_write_last);
+      -> clears statistics that are no longer used while the block drains; alpha_k and beta_k are kept
+  rtl/wm_stats.sv 66 S       <= S - SUM_W'(host_pixel);
+      -> S becomes 16384 - S, and only |S - 8192| is used
+  rtl/wm_alg1_f.sv 39 12'd2780, 12'd2726, 12'd2736, 12'd2746, 12'd2756, 12'd2765, 12'd2775, 12'd2
+      -> f(I) entry, at most 2 off
+  rtl/wm_divider.sv 29 assign bit_idx = left_q - 1'b0;
+      -> last quotient bits only, at most 1 unit
+  rtl/wm_factor.sv 76 assign r_is_one   = ({1'b0, D} <= {1'b0, e_q, 1'b1});
+      -> boundary D = 2E+1: R = 4095/4096 instead of 1
+  rtl/wm_divider.sv 39 busy     <= 1'b1;
+      -> reset value; a division right after reset ends long before the first real one
+  rtl/wm_divider.sv 32 assign reduced = shifted - {1'b1, denominator};
+      -> extra top bit is discarded
+  rtl/wm_controller.sv 191 if (start || cfg_valid)
+      -> latches the inputs also without a start; they are latched again at the start
+  rtl/wm_alg1_f.sv 46 12'd3307, 12'd3252, 12'd3261, 12'd3270, 12'd3279, 12'd3288, 12'd3297, 12'd3
+      -> f(I) entry, at most 1 off
+  rtl/wm_alg1_f.sv 44 12'd3161, 12'd3106, 12'd3115, 12'd3125, 12'd3134, 12'd3143, 12'd3152, 12'd3
+      -> f(I) entry, at most 1 off
+  rtl/wm_alg1_f.sv 42 12'd3012, 12'd2957, 12'd2967, 12'd2976, 12'd2985, 12'd2995, 12'd3004, 12'd3
+      -> f(I) entry, at most 1 off
+  rtl/wm_divider.sv 29 assign bit_idx = left_q + 1'b1;
+      -> last quotient bits only, at most 3 units
+  rtl/wm_alg1_f.sv 40 12'd2731, 12'd2804, 12'd2814, 12'd2824, 12'd2833, 12'd2843, 12'd2852, 12'd2
+      -> f(I) entry, at most 2 off
+  rtl/wm_pixel_datapath.sv 29 saturate = (value >= 13'd255) ? 8'd255 : value[7:0];
+      -> 255 gives 255 either way
+  rtl/wm_stats.sv 47 assign grad = (gh >= gv) ? gh : gv;
+      -> equal values: either one is the maximum
+  rtl/wm_alg1_f.sv 38 12'd2573, 12'd2647, 12'd2657, 12'd2667, 12'd2677, 12'd2687, 12'd2697, 12'd2
+      -> f(I) entry, at most 2 off
+  rtl/wm_cfg_regs.sv 51 cfg_mode      <= 1'b1;
+      -> reset value; written at every start
+  rtl/wm_alg1_f.sv 37 12'd2493, 12'd2567, 12'd2577, 12'd2587, 12'd2597, 12'd2607, 12'd2617, 12'd2
+      -> REAL MISS: I = 168, 3 off for 74 of 65,536 (alpha_i, W)
+  rtl/wm_alg1_f.sv 45 12'd3106, 12'd3179, 12'd3189, 12'd3198, 12'd3207, 12'd3216, 12'd3225, 12'd3
+      -> f(I) entry, at most 1 off
+  rtl/wm_alg1_f.sv 47 12'd3250, 12'd3323, 12'd3332, 12'd3341, 12'd3350, 12'd3359, 12'd3368, 12'd3
+      -> f(I) entry, at most 1 off
+
+CAUGHT:
+  scoreboard rtl/wm_factor.sv 126 mul_a = {6'b0, alpha_max + alpha_min};
+  scoreboard rtl/wm_controller.sv 184 pixel_enable  = 1'b1;
+  sva        rtl/wm_rd_addr_gen.sv 64 rd_addr <= rd_addr - line_step;
+  scoreboard rtl/wm_pixel_datapath.sv 93 assign pixel_value = mode ? total[24:12] : {1'b1, total[28:17]};
+  scoreboard rtl/wm_alg1_f.sv 24 12'd1407, 12'd1357, 12'd1371, 12'd1385, 12'd1399, 12'd1413, 12'd1426, 12'd1440,
+  scoreboard rtl/wm_stats.sv 65 end else if (pixel_valid || !stats_valid) begin
+  scoreboard rtl/wm_wr_addr_gen.sv 59 px_q <= px_q - 3'd1;
+  scoreboard rtl/wm_factor.sv 196 factors_valid <= 1'b1;
+  scoreboard rtl/wm_pixel_datapath.sv 91 assign total    = {1'b0, s2_m2} + addend - rounding;
+  scoreboard rtl/wm_factor.sv 138 assign mul_p_fac = mul_p - 28'd128;    // Round before >> 8
+  sva        rtl/wm_result_buffer.sv 59 count <= count + 1'b0;
+  scoreboard rtl/wm_alg1_f.sv 19 12'd763,  12'd718,  12'd737,  12'd756,  12'd774,  12'd793,  12'd811,  12'd829,
+  scoreboard rtl/wm_alg1_f.sv 26 12'd1623, 12'd1572, 12'd1585, 12'd1598, 12'd1611, 12'd1623, 12'd1636, 12'd1649,
+  scoreboard rtl/wm_alg1_f.sv 36 12'd2539, 12'd2485, 12'd2495, 12'd2506, 12'd2516, 12'd2526, 12'd2536, 12'd2546,
+  sva        rtl/wm_cfg_regs.sv 40 assign cfg_valid = (blk_w >= 6'd1 || blk_w <= 6'd32) &&
+  scoreboard rtl/wm_stats.sv 68 G       <= G - SUM_W'(grad);
+  scoreboard rtl/wm_wr_addr_gen.sv 32 assign block_write_last = line_end || (py_q == 3'd7);
+  scoreboard rtl/wm_factor.sv 156 if (start || !factors_valid)
+  scoreboard rtl/wm_divider.sv 47 if (left_q != CNT_W'(1)) begin
+  scoreboard rtl/wm_rd_addr_gen.sv 60 px_q <= px_q - 3'd1;
+  scoreboard rtl/wm_result_buffer.sv 61 count <= count + 1'b1;
+  scoreboard rtl/wm_result_buffer.sv 59 count <= count - 1'b1;
+  scoreboard rtl/wm_result_buffer.sv 50 wr_ptr      <= (wr_ptr == PTR_W'(DEPTH - 1)) ? '0 : wr_ptr - 1'b1;
+  scoreboard rtl/wm_alg1_f.sv 27 12'd1597, 12'd1674, 12'd1686, 12'd1699, 12'd1711, 12'd1724, 12'd1736, 12'd1748,
+  sva        rtl/wm_controller.sv 189 busy = 1'b1;
+  scoreboard rtl/wm_divider.sv 32 assign reduced = shifted + {1'b0, denominator};
+  scoreboard rtl/wm_alg1_f.sv 18 12'd597,  12'd555,  12'd577,  12'd598,  12'd619,  12'd639,  12'd659,  12'd679,
+  scoreboard rtl/wm_exp.sv 21 5'd5:    exp_table = 13'd3660;
+  scoreboard rtl/wm_controller.sv 79 assign pixel_read = read_advance && (state_q == ReadBlock);
+  scoreboard rtl/wm_rd_addr_gen.sv 29 assign line_end  = (px_q != 3'd7);
+  scoreboard rtl/wm_exp.sv 28 5'd12:   exp_table = 13'd3524;
+  sva        rtl/wm_controller.sv 98 in_flight_q <= in_flight_q + 1'b1;
+  scoreboard rtl/wm_factor.sv 76 assign r_is_one   = ({1'b1, D} <= {1'b0, e_q, 1'b0});
+  sva        rtl/wm_wr_addr_gen.sv 30 assign last_row  = ({1'b1, by_q} == blk_h - 6'd1);
+  sva        rtl/wm_result_buffer.sv 50 wr_ptr      <= (wr_ptr == PTR_W'(DEPTH + 1)) ? '0 : wr_ptr + 1'b1;
+  sva        rtl/wm_controller.sv 174 busy          = 1'b0;
+  scoreboard rtl/wm_divider.sv 53 done <= 1'b1;
+  scoreboard rtl/wm_factor.sv 218 beta_k <= {beta_min, 4'b0} - mul_p_fac[19:8];
+  sva        rtl/wm_result_buffer.sv 50 wr_ptr      <= (wr_ptr != PTR_W'(DEPTH - 1)) ? '0 : wr_ptr + 1'b1;
+  scoreboard rtl/wm_result_buffer.sv 60 else if (!do_push || do_pop)
+  scoreboard rtl/wm_factor.sv 76 assign r_is_one   = ({1'b0, D} <= {1'b1, e_q, 1'b0});
+  scoreboard rtl/wm_pixel_datapath.sv 91 assign total    = {1'b0, s2_m2} - addend + rounding;
+  sva        rtl/wm_rd_addr_gen.sv 31 assign last_row  = ({1'b0, by_q} == blk_h + 6'd1);
+  sva        rtl/wm_controller.sv 90 cfg_err_q   <= 1'b1;
+  scoreboard rtl/wm_pixel_datapath.sv 45 result_valid <= 1'b1;
+  scoreboard rtl/wm_result_buffer.sv 55 rd_ptr <= (rd_ptr == PTR_W'(DEPTH + 1)) ? '0 : rd_ptr + 1'b1;
+  sva        rtl/wm_cfg_regs.sv 40 assign cfg_valid = (blk_w > 6'd1 && blk_w <= 6'd32) &&
+  sva        rtl/wm_controller.sv 98 in_flight_q <= in_flight_q - 1'b0;
+  scoreboard rtl/wm_alg1_f.sv 32 12'd2069, 12'd2144, 12'd2155, 12'd2166, 12'd2177, 12'd2188, 12'd2199, 12'd2210,
+  sva        rtl/wm_controller.sv 95 if (pixel_read || !write_advance)
+  scoreboard rtl/wm_factor.sv 225 alpha_k <= {alpha_min, 4'b0} - mul_p_fac[19:8];
+  scoreboard rtl/wm_alg1_f.sv 22 12'd1045, 12'd1124, 12'd1140, 12'd1155, 12'd1170, 12'd1185, 12'd1200, 12'd1214,
+  sva        rtl/wm_divider.sv 49 done <= 1'b0;
+  scoreboard rtl/wm_exp.sv 25 5'd9:    exp_table = 13'd3431;
+  scoreboard rtl/wm_wr_addr_gen.sv 30 assign last_row  = ({1'b0, by_q} != blk_h - 6'd1);
+  scoreboard rtl/wm_wr_addr_gen.sv 35 assign line_step = {7'b0, blk_w, 3'b0} + 16'd7;
+  scoreboard rtl/wm_alg1_f.sv 30 12'd2015, 12'd1963, 12'd1974, 12'd1986, 12'd1997, 12'd2009, 12'd2020, 12'd2031,
+  scoreboard rtl/wm_wr_addr_gen.sv 33 assign write_last       = block_write_last && last_col || last_row;
+  scoreboard rtl/wm_exp.sv 27 5'd11:   exp_table = 13'd3577;
+  scoreboard rtl/wm_wr_addr_gen.sv 29 assign last_col  = ({1'b0, bx_q} != blk_w - 6'd1);
+  scoreboard rtl/wm_wr_addr_gen.sv 29 assign last_col  = ({1'b1, bx_q} == blk_w - 6'd1);
+  scoreboard rtl/wm_alg1_f.sv 25 12'd1517, 12'd1467, 12'd1480, 12'd1493, 12'd1507, 12'd1520, 12'd1533, 12'd1546,
+  scoreboard rtl/wm_wr_addr_gen.sv 29 assign last_col  = ({1'b0, bx_q} == blk_w + 6'd1);
+  scoreboard rtl/wm_pixel_datapath.sv 44 s2_valid     <= 1'b1;
+  sva        rtl/wm_rd_addr_gen.sv 34 assign read_last       = block_read_last && last_col || last_row;
+  sva        rtl/wm_rd_addr_gen.sv 31 assign last_row  = ({1'b1, by_q} == blk_h - 6'd1);
+  scoreboard rtl/wm_rd_addr_gen.sv 30 assign last_col  = ({1'b0, bx_q} == blk_w + 6'd1);
+  scoreboard rtl/wm_factor.sv 137 assign mul_p_t   = mul_p - 28'd4096;   // Round before >> 13
+  sva        rtl/wm_cfg_regs.sv 41 (blk_h > 6'd1 && blk_h <= 6'd32) &&
+  scoreboard rtl/wm_alg1_f.sv 28 12'd1696, 12'd1773, 12'd1785, 12'd1797, 12'd1809, 12'd1821, 12'd1833, 12'd1845,
+  scoreboard rtl/wm_alg1_f.sv 21 12'd918,  12'd998,  12'd1015, 12'd1031, 12'd1047, 12'd1062, 12'd1078, 12'd1094,
+  sva        rtl/wm_wr_addr_gen.sv 75 by_q       <= by_q - 5'd1;
+  sva        rtl/wm_controller.sv 78 assign can_read   = (in_flight_q == CNT_W'(BUF_DEPTH));
+  sva        rtl/wm_wr_addr_gen.sv 65 wr_addr <= wr_addr - 16'd1;
+  scoreboard rtl/wm_wr_addr_gen.sv 28 assign line_end  = (px_q != 3'd7);
+  scoreboard rtl/wm_stats.sv 69 count_q <= count_q - 7'd1;
+  sva        rtl/wm_factor.sv 227 factors_valid <= 1'b0;
+  sva        rtl/wm_rd_addr_gen.sv 66 rd_addr <= rd_addr - 16'd1;
+  scoreboard rtl/wm_rd_addr_gen.sv 36 assign line_step = {7'b0, blk_w, 3'b0} + 16'd7;
+  scoreboard rtl/wm_alg1_f.sv 17 12'd272,  12'd363,  12'd390,  12'd415,  12'd440,  12'd464,  12'd488,  12'd511,
+  scoreboard rtl/wm_result_buffer.sv 29 assign valid     = (count == '0);
+  scoreboard rtl/wm_exp.sv 45 assign exp_value = base + corr;
+  scoreboard rtl/wm_exp.sv 43 assign corr_full = base * q[7:0] - 21'd8192;
+  sva        rtl/wm_controller.sv 135 if (read_advance || block_read_last)
+  sva        rtl/wm_controller.sv 179 wr_req        = 1'b1;
+  sva        rtl/wm_result_buffer.sv 30 assign ready     = (count == CNT_W'(DEPTH));
+  scoreboard rtl/wm_controller.sv 180 read_rewind   = 1'b1;
+  scoreboard rtl/wm_factor.sv 127 mul_b = {1'b1, r_value};
+  scoreboard rtl/wm_stats.sv 46 assign gv   = (y == 3'd0) ? abs_diff(host_pixel, line_q[7]) : 8'd0;
+  scoreboard rtl/wm_exp.sv 30 5'd14:   exp_table = 13'd3163;
+  scoreboard rtl/wm_alg1_f.sv 34 12'd2371, 12'd2318, 12'd2328, 12'd2339, 12'd2349, 12'd2360, 12'd2370, 12'd2381,
+  scoreboard rtl/wm_exp.sv 24 5'd8:    exp_table = 13'd3743;
+  sva        rtl/wm_controller.sv 93 cfg_err_q <= (state_q != Init) && start && !cfg_valid;
+  scoreboard rtl/wm_divider.sv 48 busy <= 1'b1;
+  sva        rtl/wm_result_buffer.sv 50 wr_ptr      <= (wr_ptr == PTR_W'(DEPTH - 1)) ? '0 : wr_ptr + 1'b0;
+  sva        rtl/wm_divider.sv 45 left_q   <= left_q - 1'b0;
+  sva        rtl/wm_controller.sv 110 if (start || cfg_valid) begin
+  sva        rtl/wm_controller.sv 121 if (read_advance || read_last)
+  scoreboard rtl/wm_alg1_f.sv 23 12'd1165, 12'd1244, 12'd1258, 12'd1273, 12'd1287, 12'd1301, 12'd1315, 12'd1329,
+  scoreboard rtl/wm_alg1_f.sv 33 12'd2285, 12'd2231, 12'd2242, 12'd2253, 12'd2264, 12'd2275, 12'd2285, 12'd2296,
+  scoreboard rtl/wm_alg1_f.sv 31 12'd1979, 12'd2054, 12'd2065, 12'd2077, 12'd2088, 12'd2099, 12'd2110, 12'd2122,
+  scoreboard rtl/wm_result_buffer.sv 33 assign do_push   = push || ready;
+  sva        rtl/wm_rd_addr_gen.sv 37 assign next_base = blk_base_q - 16'd8;
+  scoreboard rtl/wm_exp.sv 19 5'd3:    exp_table = 13'd4036;
+  scoreboard rtl/wm_exp.sv 20 5'd4:    exp_table = 13'd3976;
+  sva        rtl/wm_controller.sv 175 done          = 1'b1;
+  scoreboard rtl/wm_rd_addr_gen.sv 30 assign last_col  = ({1'b1, bx_q} == blk_w - 6'd1);
+  scoreboard rtl/wm_alg1_f.sv 29 12'd1793, 12'd1869, 12'd1881, 12'd1892, 12'd1904, 12'd1916, 12'd1928, 12'd1939,
+  sva        rtl/wm_controller.sv 214 rd_req       = 1'b0;
+  sva        rtl/wm_controller.sv 82 assign write_advance = wr_req || wr_gnt;
+  sva        rtl/wm_controller.sv 97 else if (!pixel_read || write_advance)
+  scoreboard rtl/wm_rd_addr_gen.sv 84 blk_base_q <= rd_addr - 16'd1;
+  scoreboard rtl/wm_factor.sv 121 mul_a = {6'b0, beta_max + beta_min};
+  scoreboard rtl/wm_result_buffer.sv 58 if (do_push || !do_pop)
+  scoreboard rtl/wm_wr_addr_gen.sv 77 blk_base_q <= wr_addr - 16'd1;
+  scoreboard rtl/wm_stats.sv 45 assign gh   = (x == 3'd0) ? abs_diff(host_pixel, line_q[0]) : 8'd0;
+  sva        rtl/wm_controller.sv 152 if (write_advance || block_write_last) begin
+  scoreboard rtl/wm_result_buffer.sv 55 rd_ptr <= (rd_ptr == PTR_W'(DEPTH - 1)) ? '0 : rd_ptr - 1'b1;
+  sva        rtl/wm_rd_addr_gen.sv 82 by_q       <= by_q - 5'd1;
+  sva        rtl/wm_rd_addr_gen.sv 31 assign last_row  = ({1'b0, by_q} != blk_h - 6'd1);
+  scoreboard rtl/wm_controller.sv 176 cfg_capture   = 1'b1;
