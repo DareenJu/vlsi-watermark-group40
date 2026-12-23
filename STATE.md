@@ -6,13 +6,12 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 - Stage B due **28 Dec 2026**, we submit **27 Dec**. Stage C (synthesis) due 11 Jan.
 - Submission = repo root as a tar: team.txt, stageB.pdf, rtl/, tb/, logs/test.log, cov_report/, formal/.
 
-## Split (agreed 11 Dec) and status
-- **Dareen:** SVA, formal, coverage, verification plan, coverage report. **Done** (see below).
-- **Nour:** interface, driver, monitor, SV reference model, scoreboard, tb_top, tb/tb.f, regression.
-  GitHub invite still pending (username Noormahamid); no TB and no reply as of 23 Dec.
+## Split (agreed 11 Dec)
+- **Dareen:** SVA, formal, coverage, verification plan, coverage report.
+- **Noor:** interface, driver, monitor, SV reference model, scoreboard, tb_top, tb/tb.f, regression.
 - **Together:** planted bugs, bugs found, stageB.pdf (Google Doc
   "Stage B – Verification – Group 40 (shared draft)").
-- **Testbench: Dareen's TB is the official one, in `tb/`.** It covers every item of Nour's part.
+- All parts are in the repo. Open tasks: `STATUS.md`.
 
 ## Testbench `tb/` (class-based, HW4 template structure)
 - `wm_if.sv` (cb + mon_cb clocking blocks, TB/MON/DUT modports), `wm_tb_pkg.sv` (wm_cfg with
@@ -30,14 +29,12 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 
 ## Results
 **Final VCS regression (23 Dec, 13 tests, in repo): 13/13 PASS, 0 SVA errors, 0 scoreboard errors,
-largest |pixel diff| 1, 737 runs, 566,767 pixel checks.**
+largest |pixel diff| 1, 737 runs, 566,767 pixel checks.** Run before the 23 Dec cleanup of `tb_top.sv` and
+`wm_if.sv` (Verilator after it: 13/13, same results); VCS rerun open, `STATUS.md` task 7.
 
 Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, toggle 95.44,
 FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable
 ones of report section 6 are left.
-- Before reset_sweep: FSM 71.43, groups 95.71 (missing: reset in CalcFactor/DrainBlock and in the
-  factor states; start in first idle cycle / after a long gap; 4 alg-2 config bins). Closed by
-  reset_sweep, the back_to_back fix and 2 more alg-2 corner configs.
 - Test 13, `exact_cases`, builds 4 cases that random data had hit only by luck.
 - All remaining holes are unreachable; each one is explained with its bound in the report draft,
   section 6 (bounds checked exhaustively in C and with temporary monitors in simulation).
@@ -65,10 +62,8 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 
 **Planted bugs (docs/planted_bugs.md, formal/mutants/make_mutant.py, 16 bugs):**
 - Formal: 13/13 protocol bugs caught.
-- Simulation with the TB in `tb/` (Verilator): **16/16 caught**, incl. the 3 data bugs (only the
-  scoreboard sees them). cfg_err_when_busy was missed until the driver also sent illegal starts
-  while busy (fixed). Repeated 23 Dec from tb/: 16/16 (Verilator). **VCS 23 Dec: 16/16, correct
-  RTL passes** (logs/planted_bugs.txt).
+- Simulation (VCS, 23 Dec): 16/16 caught, correct RTL passes (logs/planted_bugs.txt). The 3 data bugs
+  are seen only by the scoreboard.
 
 ## Next (in order)
 1. micron: `git pull`, `verif`, `module load VCFORMAL`, `bash formal/launch.sh run` (two jobs). Then
@@ -77,11 +72,12 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 3. Fill the last **[final run]** mark (report section 3) and the formal numbers here and in STATUS.md.
 4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
    commit.
-5. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on
+5. Rerun the VCS regression if `tb/` changed since the last one (`STATUS.md` task 7), commit the results.
+6. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on
    micron as it prints. Target 26 Dec, submit 27 Dec.
 
 ## Server notes
-- Connect: TAU VPN, then `ssh dareenjubran@micron-x04.eng.tau.ac.il` (full name needed).
+- Connect: TAU VPN, then `ssh <TAU username>@micron-x04.eng.tau.ac.il` (full name needed).
 - Every terminal: `verif`, and for formal `module load VCFORMAL`. Shell is tcsh (`>&`; bash loops
   via `bash -c '...'`).
 - Paste commands **one line at a time**, wait for the prompt (pasting blocks caused double launches).

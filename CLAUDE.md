@@ -19,45 +19,24 @@ layout and the rules we agreed on, then this file.
 Work only in your own files. To change the other person's file or anything in `rtl/`, ask
 first (the RTL is frozen as submitted in Stage A unless we both agree).
 
-**Update 23 Dec:** `tb/` now holds a complete testbench built by Dareen (see STATE.md). Noor: to
-replace or change it, agree with Dareen first.
+The testbench in `tb/` is complete. Agree with each other before changing it: every change there
+means a new VCS regression and new coverage numbers.
 
-## Read before writing the testbench
+## Rules the testbench must keep (spec B.1, `docs/verification_plan.md` section 3)
 
-1. **`docs/verification_plan.md`, section 3**: what the driver, the reference model and the
-   scoreboard must do so that the checkers and the coverage work. In short:
-   - the driver changes all nine config inputs on every busy cycle (the DUT must use its
-     latched copy), and drives random data on `rd_host`/`rd_wm` when `rd_valid = 0`;
-   - grant patterns on `rd_gnt` and `wr_gnt`: always 1, random, and long low bursts (≥ 64 cycles);
-   - directed tests: every illegal start (incl. blk_w = 33 and blk_h = 33 exactly), start while busy (incl. the done cycle), back-to-back
-     runs, reset while busy, flat all-128 / all-0 / all-255 blocks, a checkerboard;
-   - the reference model exposes per block `edge`, `floor(G_mu)`, gh-sum vs gv-sum,
-     `sigma == 0`, `R < 1`, and per pixel the exact value before clamping;
-   - the scoreboard keeps a W·H written-bitmap and reports |got − exact| per pixel;
-   - a watchdog fails a run that never reaches done.
-2. **Spec B.1** (`Stage B` pdf): `tb_top` instantiates `wm_top dut(...)` and uses only its ports,
-   no hierarchical references; class-based with an interface and clocking blocks; reference
-   model in SystemVerilog (real and `$exp` allowed; no DPI, no Python, no pre-computed expected
-   files); ±2 tolerance; `tb/tb.f` lists every TB file and no RTL file; top module `tb_top`.
-3. **Structure the TA expects**: follow Majd's HW4 template (`HW4/starter`: `fifo_if.sv`,
-   `fifo_tb_pkg.sv`, `tb_top.sv`):
-   - interface `wm_if (input logic clk)` with clocking block `cb` for the driver
-     (`default input #1step output #1`), clocking block `mon_cb` for the monitor (all inputs,
-     `#1step`), and modports `TB` (clocking cb, output rst_n), `MON` (clocking mon_cb, input rst_n),
-     `DUT`;
-   - a package `wm_tb_pkg` with the classes: transaction, generator, driver, monitor,
-     reference model, scoreboard (with its covergroup if any), `env` that builds them and
-     forks their `run()` tasks; mailboxes between them;
-   - `tb_top`: clock, interface, `wm_top dut(...)` connected to the interface signals, `env`.
-4. **Hook for Dareen's files:** `tb_top` also instantiates the protocol checker next to the DUT,
-   connected to the same signals: `wm_sva u_sva (.clk(clk), .rst_n(bus.rst_n), .start(bus.start), ...)`
-   with every `wm_top` port. List `tb/wm_sva.sv` in `tb/tb.f`. The coverage collector (`wm_cov`,
-   coming next) is hooked the same way. Do not define `WM_FORMAL` in simulation.
+- `tb_top` instantiates `wm_top dut(...)` and uses only its ports, no hierarchical references. It also
+  instantiates `wm_sva` and `wm_cov` on the same signals. Do not define `WM_FORMAL` in simulation.
+- Class-based, with an interface and clocking blocks, in the structure of Majd's HW4 template.
+- Reference model in SystemVerilog (`real` and `$exp` allowed; no DPI, no Python, no pre-computed
+  expected files). Tolerance +-2 per pixel.
+- `tb/tb.f` lists every TB file and no RTL file; top module `tb_top`.
+- The driver changes all nine config inputs on every busy cycle, and `rd_host`/`rd_wm` are random when
+  `rd_valid = 0`. Grants: always 1, random, and long low bursts (>= 64 cycles).
 
 ## Course server
 
 Every new terminal: `verif` first (loads the tools). Shell is tcsh (`>&` for redirection).
-Compile and run through `qrsh -V -cwd -b y -q normal ...`; VCS has no licence on the login node.
+VCS has no licence on the login node: run `bash tb/run.sh`, which submits the job with `qsub`.
 Compile order: `-f rtl/rtl.f -f tb/tb.f`, top `tb_top`.
 
 ## Golden model

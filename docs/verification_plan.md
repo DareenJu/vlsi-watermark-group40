@@ -75,7 +75,7 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 | K3 | No spontaneous run | `busy` rises | the previous cycle had an accepted start | random start pulses | SVA `p_busy_rise_only_after_start` |
 | K4 | Illegal start | `start && !busy && !legal` | `cfg_err` pulses within 2 cycles | C12 bins | SVA `p_illegal_start_err` |
 | K5 | Illegal start is harmless | same | `busy` stays 0, no `rd_req`/`wr_req` | C12 bins | SVA `p_illegal_no_busy_no_req` |
-| K6 | No false error | `cfg_err` = 1 | it follows a refused start; it lasts one cycle | legal and illegal starts mixed | SVA `p_cfg_err_only_after_bad_start` (+ pulse width, to add) |
+| K6 | No false error | `cfg_err` = 1 | it follows a refused start; it lasts one cycle | legal and illegal starts mixed | SVA `p_cfg_err_only_after_bad_start`, `p_cfg_err_pulse` |
 | K7 | Start while busy | `start && busy` | ignored: no cfg_err, the run continues with its first configuration | C13 | SVA `p_start_while_busy_ignored` + scoreboard |
 | K8 | Configuration is latched | inputs change while busy | output still matches the configuration of the accepted start | driver randomizes every config input on every busy cycle | scoreboard |
 | K9 | Read address | `rd_req` = 1 | `rd_addr` < W·H | all image sizes | SVA `p_rd_addr_in_image` |
