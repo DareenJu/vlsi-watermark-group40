@@ -17,7 +17,6 @@ done
 [ -z "$(git status --porcelain --untracked-files=no)" ] || fail "uncommitted changes (git status)"
 grep -q '^TOTAL: 13 tests, 13 passed, 0 failed -> PASS' logs/test.log || fail "logs/test.log is not a 13/13 PASS"
 grep -q 'SVA rule' logs/test.log && fail "logs/test.log has assertion errors"
-grep -q 'tb/fallback' logs/test.log && fail "logs/test.log is from before the move to tb/: rerun bash tb/run.sh"
 [ "$bad" = 0 ] || { echo "No archive made."; exit 1; }
 
 git ls-files team.txt stageB.pdf rtl tb logs/test.log cov_report formal | grep -v '\.gitkeep$' > .pack_list

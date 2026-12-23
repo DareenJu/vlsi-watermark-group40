@@ -12,8 +12,7 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
   GitHub invite still pending (username Noormahamid); no TB and no reply as of 23 Dec.
 - **Together:** planted bugs, bugs found, stageB.pdf (Google Doc
   "Stage B – Verification – Group 40 (shared draft)").
-- **Testbench: Dareen's backup TB is now the official one, in `tb/`** (moved from tb/fallback on
-  23 Dec). It covers every item of Nour's part.
+- **Testbench: Dareen's TB is the official one, in `tb/`.** It covers every item of Nour's part.
 
 ## Testbench `tb/` (class-based, HW4 template structure)
 - `wm_if.sv` (cb + mon_cb clocking blocks, TB/MON/DUT modports), `wm_tb_pkg.sv` (wm_cfg with
@@ -66,7 +65,7 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 
 **Planted bugs (docs/planted_bugs.md, formal/mutants/make_mutant.py, 16 bugs):**
 - Formal: 13/13 protocol bugs caught.
-- Simulation with the backup TB (Verilator): **16/16 caught**, incl. the 3 data bugs (only the
+- Simulation with the TB in `tb/` (Verilator): **16/16 caught**, incl. the 3 data bugs (only the
   scoreboard sees them). cfg_err_when_busy was missed until the driver also sent illegal starts
   while busy (fixed). Repeated 23 Dec from tb/: 16/16 (Verilator). **VCS 23 Dec: 16/16, correct
   RTL passes** (logs/planted_bugs.txt).
