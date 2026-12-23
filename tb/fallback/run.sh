@@ -32,7 +32,8 @@ inner() {        # runs on the cluster node
 	echo "=== summary ($log)"
 	grep -E '^TEST |^TOTAL' "$log" | sort -u
 	echo "SVA errors: $(grep -cE 'SVA rule' "$log" || true)"
-	echo "Scoreboard / memory errors: $(grep -cE '\[SB\] [a-z]|\[MEM\]' "$log" || true)"
+	# every [SB]/[MEM] line except the scoreboard's final "[SB] <test>: N runs ..." report
+	echo "Scoreboard / memory errors: $(grep -E '\[SB\]|\[MEM\]' "$log" | grep -vcE '\[SB\] [A-Za-z_]+: [0-9]+ runs' || true)"
 }
 
 case "${1:-}" in
