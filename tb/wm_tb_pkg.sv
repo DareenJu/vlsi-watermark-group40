@@ -32,6 +32,7 @@ package wm_tb_pkg;
 	typedef enum {GNT_ALWAYS, GNT_RANDOM, GNT_BURSTS} gnt_e;
 
 	string img_dir = "tb/img";                   // +IMG_DIR=<dir> overrides
+	int    n_sva_errors = 0;                     // failed assertions, counted by wm_sva
 
 	// ------------------------------------------------------------------ transaction
 	class wm_cfg;
@@ -68,6 +69,18 @@ package wm_tb_pkg;
 			blk_w dist {1 := 2, [2:31] :/ 5, 32 := 1};
 			blk_h dist {1 := 2, [2:31] :/ 5, 32 := 1};
 		}
+		// Refused configurations: legal sizes (then the alpha or beta order is wrong) and the
+		// illegal sizes 0, 33 and 34..63
+		constraint c_illegal_sizes {
+			blk_w dist {0 := 2, [1:32] :/ 8, 33 := 2, [34:63] :/ 2};
+			blk_h dist {0 := 2, [1:32] :/ 8, 33 := 2, [34:63] :/ 2};
+		}
+
+		// Only the size distribution that fits the kind is active
+		function void pre_randomize();
+			c_sizes.constraint_mode(kind != CFG_ILLEGAL);
+			c_illegal_sizes.constraint_mode(kind == CFG_ILLEGAL);
+		endfunction
 
 		function bit is_legal();
 			return (blk_w >= 1 && blk_w <= 32 && blk_h >= 1 && blk_h <= 32 &&
@@ -148,6 +161,9 @@ package wm_tb_pkg;
 		static function void load_file(ref byte unsigned img[], input string file);
 			logic [7:0] mem [0:65535];
 			string path = {img_dir, "/", file};
+			int    fd   = $fopen(path, "r");
+			if (fd == 0) $fatal(1, "image file %s not found (run from the repo root, or set +IMG_DIR)", path);
+			$fclose(fd);
 			foreach (mem[i]) mem[i] = 8'h00;
 			$readmemh(path, mem);
 			foreach (img[i]) img[i] = mem[i];
@@ -775,6 +791,7 @@ package wm_tb_pkg;
 			int e0 = env.sb.n_errors, r0 = env.sb.n_runs, c0 = env.sb.n_refused;
 			longint k0 = env.sb.n_checks;
 			longint bad0 = env.mem.n_bad_reads;
+			int sva0 = n_sva_errors, n_err;
 			string line;
 			$display("---- TEST %s ----", name);
 			env.drv.spam_start = 0; env.drv.back_to_back = 0;
@@ -800,11 +817,13 @@ package wm_tb_pkg;
 			endcase
 			env.cycles(5);
 			n_tests++;
-			if (env.sb.n_errors != e0 || env.mem.n_bad_reads != bad0) n_failed++;
+			// a test passes only without scoreboard, memory and assertion errors
+			n_err = env.sb.n_errors - e0 + int'(env.mem.n_bad_reads - bad0) + n_sva_errors - sva0;
+			if (n_err != 0) n_failed++;
 			line = $sformatf("TEST %-17s %s  (runs %0d, refused %0d, pixel checks %0d, largest |diff| %0d, errors %0d)",
-			                 name, (env.sb.n_errors != e0 || env.mem.n_bad_reads != bad0) ? "FAIL" : "PASS",
+			                 name, (n_err != 0) ? "FAIL" : "PASS",
 			                 env.sb.n_runs - r0, env.sb.n_refused - c0, env.sb.n_checks - k0,
-			                 env.sb.max_diff, env.sb.n_errors - e0 + int'(env.mem.n_bad_reads - bad0));
+			                 env.sb.max_diff, n_err);
 			summary.push_back(line);
 			$display("%s", line);
 		endtask
@@ -967,6 +986,7 @@ package wm_tb_pkg;
 					c.host_kind = (v == 1) ? IMG_FLAT : IMG_SMOOTH;
 					c.host_flat = 0;
 					c.make_images();
+					if (v == 2) foreach (c.host[i]) c.host[i] = 128;   // D = 0: R = 1, never divides
 					env.gen.send(c);
 					env.cycles(k);
 					env.reset(2);

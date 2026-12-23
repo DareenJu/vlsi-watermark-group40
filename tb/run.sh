@@ -36,6 +36,8 @@ inner() {        # runs on the cluster node
 	echo "SVA errors: $(grep -cE 'SVA rule' "$log" || true)"
 	# every [SB]/[MEM] line except the scoreboard's final "[SB] <test>: N runs ..." report
 	echo "Scoreboard / memory errors: $(grep -E '\[SB\]|\[MEM\]' "$log" | grep -vcE '\[SB\] [A-Za-z_]+: [0-9]+ runs' || true)"
+	# the job itself fails when the regression is not clean
+	grep -qE '^TOTAL: .* 0 failed -> PASS' "$log" && ! grep -q 'SVA rule' "$log"
 }
 
 case "${1:-}" in

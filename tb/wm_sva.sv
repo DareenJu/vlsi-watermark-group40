@@ -7,6 +7,14 @@
 //
 // Each property has a comment saying, in plain words, which rule it checks.
 
+// Every failed assertion prints its rule. In simulation it is also counted, so the testbench can
+// fail the test (formal has no testbench package, there the action block is not used).
+`ifdef WM_FORMAL
+	`define SVA_FAIL(MSG) $error(MSG);
+`else
+	`define SVA_FAIL(MSG) begin wm_tb_pkg::n_sva_errors++; $error(MSG); end
+`endif
+
 module wm_sva (
 	input logic        clk,
 	input logic        rst_n,
@@ -92,7 +100,7 @@ module wm_sva (
 	p_reset_outputs_zero: assert property (@(posedge clk)
 		!rst_n |-> (!busy && !done && !cfg_err && !rd_req && rd_addr == '0 &&
 		            !wr_req && wr_addr == '0 && wr_data == '0))
-		else $error("SVA rule 1: an output is not 0 during reset");
+		else `SVA_FAIL("SVA rule 1: an output is not 0 during reset")
 `endif
 
 	// ------------------------------------------------------------------------------------
@@ -102,40 +110,40 @@ module wm_sva (
 	// 2.1 A legal start with busy = 0 makes busy rise in the next cycle.
 	p_legal_start_busy: assert property (@(posedge clk) disable iff (!rst_n)
 		start_ok |=> busy)
-		else $error("SVA rule 2.1: busy did not rise after a legal start");
+		else `SVA_FAIL("SVA rule 2.1: busy did not rise after a legal start")
 
 	// busy rises only in the cycle after an accepted start.
 	p_busy_rise_only_after_start: assert property (@(posedge clk) disable iff (!rst_n)
 		$rose(busy) |-> $past(start_ok))
-		else $error("SVA rule 2.1: busy rose without an accepted start");
+		else `SVA_FAIL("SVA rule 2.1: busy rose without an accepted start")
 
 	// 2.2 An illegal start makes cfg_err pulse within 2 cycles.
 	p_illegal_start_err: assert property (@(posedge clk) disable iff (!rst_n)
 		start_bad |-> ##[1:2] cfg_err)
-		else $error("SVA rule 2.2: no cfg_err within 2 cycles of an illegal start");
+		else `SVA_FAIL("SVA rule 2.2: no cfg_err within 2 cycles of an illegal start")
 
 	// 2.2 After an illegal start busy stays 0 and no request is made.
 	p_illegal_no_busy_no_req: assert property (@(posedge clk) disable iff (!rst_n)
 		start_bad |=> (!busy && !rd_req && !wr_req))
-		else $error("SVA rule 2.2: busy or a request after an illegal start");
+		else `SVA_FAIL("SVA rule 2.2: busy or a request after an illegal start")
 
 	// cfg_err comes only 1 or 2 cycles after an illegal start, never during a run.
 	p_cfg_err_only_after_bad_start: assert property (@(posedge clk) disable iff (!rst_n)
 		cfg_err |-> (!busy && ($past(start_bad, 1) || $past(start_bad, 2))))
-		else $error("SVA rule 2.2: cfg_err without an illegal start");
+		else `SVA_FAIL("SVA rule 2.2: cfg_err without an illegal start")
 
 	// cfg_err is a one-cycle pulse: one pulse per refused start. It may be 1 again in the
 	// next cycle only if another refused start came in this cycle.
 	p_cfg_err_pulse: assert property (@(posedge clk) disable iff (!rst_n)
 		cfg_err |=> (!cfg_err || $past(start_bad)))
-		else $error("SVA rule 2.2: cfg_err longer than one cycle");
+		else `SVA_FAIL("SVA rule 2.2: cfg_err longer than one cycle")
 
 	// 2.3 A start while busy = 1 is ignored: no cfg_err, and the run goes on. The one
 	// exception is the done cycle: there busy falls next as usual (rule 6), and the start
 	// must not begin a new run (p_busy_rise_only_after_start catches that).
 	p_start_while_busy_ignored: assert property (@(posedge clk) disable iff (!rst_n)
 		(start && busy) |=> (!cfg_err && (busy || $past(done))))
-		else $error("SVA rule 2.3: a start while busy was not ignored");
+		else `SVA_FAIL("SVA rule 2.3: a start while busy was not ignored")
 
 	// ------------------------------------------------------------------------------------
 	// Rule 3: every address is inside the image (pixel (X, Y) at Y*W + X < W*H)
@@ -143,11 +151,11 @@ module wm_sva (
 
 	p_rd_addr_in_image: assert property (@(posedge clk) disable iff (!rst_n)
 		rd_req |-> (17'(rd_addr) < npix_q))
-		else $error("SVA rule 3: read address outside the image");
+		else `SVA_FAIL("SVA rule 3: read address outside the image")
 
 	p_wr_addr_in_image: assert property (@(posedge clk) disable iff (!rst_n)
 		wr_req |-> (17'(wr_addr) < npix_q))
-		else $error("SVA rule 3/5: write address outside the image");
+		else `SVA_FAIL("SVA rule 3/5: write address outside the image")
 
 	// ------------------------------------------------------------------------------------
 	// Rule 4: reads
@@ -156,7 +164,7 @@ module wm_sva (
 	// Once rd_req is 1, rd_req and rd_addr stay unchanged until the read is accepted.
 	p_rd_hold: assert property (@(posedge clk) disable iff (!rst_n)
 		(rd_req && !rd_gnt) |=> (rd_req && $stable(rd_addr)))
-		else $error("SVA rule 4: rd_req or rd_addr changed before the read was accepted");
+		else `SVA_FAIL("SVA rule 4: rd_req or rd_addr changed before the read was accepted")
 
 	// ------------------------------------------------------------------------------------
 	// Rule 5: writes
@@ -165,17 +173,17 @@ module wm_sva (
 	// Once wr_req is 1, wr_req, wr_addr and wr_data stay unchanged until accepted.
 	p_wr_hold: assert property (@(posedge clk) disable iff (!rst_n)
 		(wr_req && !wr_gnt) |=> (wr_req && $stable(wr_addr) && $stable(wr_data)))
-		else $error("SVA rule 5: a write changed before it was accepted");
+		else `SVA_FAIL("SVA rule 5: a write changed before it was accepted")
 
 	// Never more writes than pixels in the image.
 	p_no_extra_write: assert property (@(posedge clk) disable iff (!rst_n)
 		(wr_req && wr_gnt) |-> (wr_cnt_q < npix_q))
-		else $error("SVA rule 5: more writes than pixels");
+		else `SVA_FAIL("SVA rule 5: more writes than pixels")
 
 	// When done comes, exactly W*H writes were accepted.
 	p_write_count_at_done: assert property (@(posedge clk) disable iff (!rst_n)
 		done |-> (wr_cnt_q == npix_q))
-		else $error("SVA rule 5: done came before every pixel was written");
+		else `SVA_FAIL("SVA rule 5: done came before every pixel was written")
 
 	// ------------------------------------------------------------------------------------
 	// Rule 6: done
@@ -184,32 +192,32 @@ module wm_sva (
 	// done is a one-cycle pulse.
 	p_done_pulse: assert property (@(posedge clk) disable iff (!rst_n)
 		done |=> !done)
-		else $error("SVA rule 6: done longer than one cycle");
+		else `SVA_FAIL("SVA rule 6: done longer than one cycle")
 
 	// busy is 1 in the done cycle and 0 in the next.
 	p_busy_at_done: assert property (@(posedge clk) disable iff (!rst_n)
 		done |-> busy ##1 !busy)
-		else $error("SVA rule 6: busy is wrong around done");
+		else `SVA_FAIL("SVA rule 6: busy is wrong around done")
 
 	// busy falls only right after done.
 	p_busy_fall_only_after_done: assert property (@(posedge clk) disable iff (!rst_n)
 		$fell(busy) |-> $past(done))
-		else $error("SVA rule 6: busy fell without done");
+		else `SVA_FAIL("SVA rule 6: busy fell without done")
 
 	// No request while busy = 0 (so none after done, and none after an illegal start).
 	p_no_req_when_idle: assert property (@(posedge clk) disable iff (!rst_n)
 		!busy |-> (!rd_req && !wr_req))
-		else $error("SVA rule 6: a request while busy = 0");
+		else `SVA_FAIL("SVA rule 6: a request while busy = 0")
 
 	// done comes at most 16 cycles after the last write is accepted.
 	p_done_within_16: assert property (@(posedge clk) disable iff (!rst_n)
 		last_wr |-> ##[1:16] done)
-		else $error("SVA rule 6: no done within 16 cycles of the last write");
+		else `SVA_FAIL("SVA rule 6: no done within 16 cycles of the last write")
 
 	// No request in the done cycle itself: the run is over when done pulses.
 	p_no_req_at_done: assert property (@(posedge clk) disable iff (!rst_n)
 		done |-> (!rd_req && !wr_req))
-		else $error("SVA rule 6: a request in the done cycle");
+		else `SVA_FAIL("SVA rule 6: a request in the done cycle")
 
 	// No internal deadlock: a busy chip that requests nothing (computing the block factors,
 	// draining the pipeline) must request again or finish within 32 cycles. The longest such
@@ -217,7 +225,7 @@ module wm_sva (
 	// handshake properties and fair grants this makes a run end (liveness, compositionally).
 	p_no_long_quiescence: assert property (@(posedge clk) disable iff (!rst_n)
 		(busy && !done && !rd_req && !wr_req) |-> ##[1:32] (done || rd_req || wr_req))
-		else $error("SVA rule 6: busy for more than 32 cycles with no request and no done");
+		else `SVA_FAIL("SVA rule 6: busy for more than 32 cycles with no request and no done")
 
 `ifndef WM_FORMAL
 	// Simulation only (formal has no X): after reset, the control outputs are never X/Z,
@@ -226,7 +234,7 @@ module wm_sva (
 		!$isunknown({busy, done, cfg_err, rd_req, wr_req}) &&
 		(!rd_req || !$isunknown(rd_addr)) &&
 		(!wr_req || !$isunknown({wr_addr, wr_data})))
-		else $error("SVA rules 1-5: an output is X or Z");
+		else `SVA_FAIL("SVA rules 1-5: an output is X or Z")
 `endif
 
 `ifdef WM_FORMAL
