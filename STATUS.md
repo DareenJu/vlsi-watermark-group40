@@ -58,6 +58,24 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | `wm_live` | formal only: liveness (every start ends with `done`) |
 | `wm_helpers` | formal only: lemma that proves the address properties |
 
+## The split: who took what, and where it stands (Stage B, agreed 11 Dec)
+
+| Part | Agreed | Status | Done by |
+|---|---|---|---|
+| Verification plan | Dareen | done | Dareen |
+| Assertions (SVA) | Dareen | done | Dareen |
+| Formal | Dareen | done | Dareen |
+| Functional coverage, coverage report | Dareen | done; report to refresh after the final run | Dareen |
+| Interface, clocking blocks, `tb_top`, `tb/tb.f` | Noor | done | Dareen |
+| Transaction, generator, driver, monitor | Noor | done | Dareen |
+| Reference model | Noor | done | Dareen |
+| Scoreboard | Noor | done | Dareen |
+| Regression, `logs/test.log` | Noor | 12 tests done; final 13-test run **to do** | Dareen |
+| Planted bugs | together | done | Dareen |
+| Bugs found (report section 7) | together | drafted | Dareen |
+| `stageB.pdf` | together | text drafted; Google Doc, review and export **to do** | Dareen (draft) |
+| Stage C | not agreed yet | **to do** | - |
+
 ## What is not done
 
 ### Stage B
