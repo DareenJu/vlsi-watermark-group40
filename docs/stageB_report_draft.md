@@ -130,6 +130,22 @@ assertion violation was observed. This adds confidence but is not an exhaustive 
 Covers and vacuity checks show that the properties are really triggered (all non-vacuous) and
 that a complete run is reachable in each algorithm.
 
+**The other four properties: a second lemma.** `p_no_extra_write`, `p_write_count_at_done`,
+`p_done_within_16` and `p_no_long_quiescence` depend on a whole run, up to 65,536 pixels, so
+searching deeper cannot settle them. The lemma `h_run` (`formal/wm_helpers_run.sv`) describes every state of
+the controller exactly: the in-flight counter equals the pixels in the pipeline plus the buffer;
+the write position equals the number of accepted writes; the read position is ahead of it by the
+in-flight pixels; and the time without a request is followed step by step through the factor unit
+and the divider (at most 21 cycles). One clock step preserves it, so it is provable by induction
+for every image size. As before: step 2 proves `h_run` with `h_inv` assumed, step 3 proves the four
+properties with both assumed. The first version of the lemma was refused by the prover, because
+three of its own sums could overflow; that was corrected in the lemma, not in the RTL. As a check
+that it is not trivially true, it fails on four of our planted bugs, and with the bound 20 instead
+of 21 it fails in simulation.
+**[final run: VC Formal, `bash formal/launch.sh run`. If run_prove and full_run are all proven, write
+20 of 20 here, add the row to the table, and delete the sentence "16 of the 20 ... remain
+inconclusive" above. If not, keep 16 of 20 and describe the lemma as an attempt.]**
+
 **Liveness.** "Every accepted start ends with done" is checked as an unbounded property
 (`s_eventually done`) under request fairness. The fairness is sound because the design holds
 each request until it is granted (p_rd_hold, p_wr_hold, proven). A bounded version checks that
@@ -140,7 +156,12 @@ rounded up to 550. Both stayed inconclusive with no violation; the bounded one w
 the full 550-cycle depth. The bounded form would not replace the unbounded requirement: it
 says nothing about longer stalls. Separately, p_no_long_quiescence checks bounded progress
 when the chip has no request pending (a run cannot stop silently for more than 32 cycles); it
-is a check of internal progress, not a proof of liveness on its own.
+is a check of internal progress, not a proof of liveness on its own. Together with the second lemma
+it gives an argument for every image size: a run makes at most W·H writes and 2·W·H reads
+(`h_run_ends`), a request is held until it is granted (p_rd_hold, p_wr_hold), and there are never
+more than 21 cycles without a request. If every request is eventually granted, the run must
+therefore reach `done`. This last step is our reasoning on top of the proven properties, not a
+result of the tool.
 
 ---
 
@@ -257,20 +278,18 @@ spec's tolerance).
 | exact_cases | four cases that random stimulus reached only by luck, built exactly (Section 6) |
 
 **Result:** 13 of 13 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
-difference from the exact result is 1. **[final run: confirm 13/13 and add the number of runs and
-pixel checks from the last lines of logs/test.log; the 12-test VCS run had 732 runs, 41 refused
-starts and 541,999 pixel checks]**
+difference from the exact result is 1. The regression ran 737 images,
+41 refused starts and 566,767 pixel checks.
 
 ---
 
 ## 6. Coverage results
 
-**[final run: replace the numbers with cov_report/dashboard.txt after the 13-test regression. Values
-below: 12-test VCS run, 23 Dec 03:39. Condition and toggle should rise slightly.]**
+Final VCS regression, 23 Dec 2026, 13 tests:
 
 | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|
-| 99.02 | 100 | 97.87 | 95.28 | 100 | 100 | 100 | 100 |
+| 99.12 | 100 | 98.40 | 95.44 | 100 | 100 | 100 | 100 |
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every

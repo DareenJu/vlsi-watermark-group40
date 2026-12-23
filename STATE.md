@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 11:50)
+# STATE - Stage B, group 40 (updated 23 Dec 2026, 12:30)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -30,18 +30,17 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
   +MAX_RUN_CYCLES, +DEBUG.
 
 ## Results
-**VCS regression (23 Dec 03:39, in repo): 12/12 PASS, 0 SVA errors, 0 scoreboard errors, largest
-|pixel diff| 1, 732 runs, 541,999 pixel checks.**
+**Final VCS regression (23 Dec, 13 tests, in repo): 13/13 PASS, 0 SVA errors, 0 scoreboard errors,
+largest |pixel diff| 1, 737 runs, 566,767 pixel checks.**
 
-Coverage (cov_report/dashboard.txt): **total 99.02** - line 100, cond 97.87, toggle 95.28,
-**FSM 100**, branch 100, assert 100, **functional groups 100**.
+Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, toggle 95.44,
+FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable
+ones of report section 6 are left.
 - Before reset_sweep: FSM 71.43, groups 95.71 (missing: reset in CalcFactor/DrainBlock and in the
   factor states; start in first idle cycle / after a long gap; 4 alg-2 config bins). Closed by
   reset_sweep, the back_to_back fix and 2 more alg-2 corner configs.
-- That run left 4 REACHABLE items open that random data had hit before (npix_q[13]; wm_exp corr[6]
-  and corr_full[20]; edge block with sigma > E). Added test 13, `exact_cases` (last, so the random
-  stream of the others is unchanged). Passed in Verilator (13/13), **not yet in VCS**.
-- After it, all remaining holes should be the unreachable ones; each one is explained with its bound in the report draft,
+- Test 13, `exact_cases`, builds 4 cases that random data had hit only by luck.
+- All remaining holes are unreachable; each one is explained with its bound in the report draft,
   section 6 (bounds checked exhaustively in C and with temporary monitors in simulation).
 
 **Formal (all reports in formal/results/):**
@@ -57,6 +56,11 @@ Coverage (cov_report/dashboard.txt): **total 99.02** - line 100, cond 97.87, tog
 | Helper lemma h_inv (formal/wm_helpers.sv) | **h_inv proven** | 0 | 0 |
 | Addr props assuming h_inv | **rd + wr proven** (non-vacuous) | 0 | 0 |
 | **=> Full size overall** | **16/20** | 4 | 0 |
+**Second lemma h_run (formal/wm_helpers_run.sv), 23 Dec, for the last 4 (p_no_extra_write,
+p_write_count_at_done, p_done_within_16, p_no_long_quiescence): inductive with yosys-smtbmc + z3 on
+the real control logic at full size (statistics values left free, pixel arithmetic cut), and holds in
+the full simulation regression. NOT yet run in VC Formal: `bash formal/launch.sh run`. Until then
+the official number is 16/20.**
 h_inv = exact address-generator invariant, formal only (internal signals), RTL untouched; also
 checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up in the draft.
 
@@ -68,10 +72,10 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
   RTL passes** (logs/planted_bugs.txt).
 
 ## Next (in order)
-1. micron: `git pull`, `verif`, `bash tb/run.sh`; when qstat is empty, `tail -20 logs/run_job.log`
-   must show 13/13 PASS; commit logs/test.log, logs/compile.log, cov_report (never `git add -A`).
-2. Compare the open items in cov_report with report section 6: only the listed ones may remain.
-3. Fill the two **[final run]** marks in docs/stageB_report_draft.md (5.4 and 6).
+1. micron: `git pull`, `verif`, `module load VCFORMAL`, `bash formal/launch.sh run` (two jobs). Then
+   copy ../wm_fv_run_prove and ../wm_fv_full_run formal/results/report_* into formal/results/.
+2. run_prove must show h_run PROVEN (then full_run counts); full_run must show 5 proven.
+3. Fill the last **[final run]** mark (report section 3) and the formal numbers here and in STATUS.md.
 4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
    commit.
 5. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on

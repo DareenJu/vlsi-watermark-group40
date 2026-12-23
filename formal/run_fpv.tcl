@@ -26,6 +26,11 @@
 #     setenv WM_FV_HELPERS prove   ... tag helpers_prove: proves only h_inv. Must be PROVEN.
 #     setenv WM_FV_HELPERS assume  ... tag full_hlp: h_inv assumed, proves only the two
 #                                      address properties (or the WM_FV_ONLY list).
+#   Second lemma, a whole run (formal/wm_helpers_run.sv), for the four counting/time properties:
+#     setenv WM_FV_HELPERS prove_run   ... tag run_prove: h_inv assumed, proves only h_run.
+#     setenv WM_FV_HELPERS assume_run  ... tag full_run : h_inv and h_run assumed, proves the four
+#                                          properties and h_run_ends.
+#     Or: bash formal/launch.sh run
 #   Or simply: bash formal/launch.sh helpers   (both at once; step 2 counts only if step 1 is proven)
 #
 # Results go to formal/results/report_<tag>.txt and report_<tag>_verbose.txt.
@@ -70,6 +75,16 @@ if {[info exists ::env(WM_FV_HELPERS)]} {
 		set tag   full_hlp
 		set extra "$extra +define+WM_HLP_ASSUME"
 		set only  "p_rd_addr_in_image p_wr_addr_in_image"
+	} elseif {$::env(WM_FV_HELPERS) eq "prove_run"} {
+		set tag   run_prove
+		set files "$files formal/wm_helpers_run.sv"
+		set extra "$extra +define+WM_HLP_ASSUME"
+		set only  "h_run"
+	} elseif {$::env(WM_FV_HELPERS) eq "assume_run"} {
+		set tag   full_run
+		set files "$files formal/wm_helpers_run.sv"
+		set extra "$extra +define+WM_HLP_ASSUME +define+WM_HLP_RUN_ASSUME"
+		set only  "p_no_extra_write p_write_count_at_done p_done_within_16 p_no_long_quiescence h_run_ends"
 	} else {
 		set tag   helpers_prove
 		set only  "h_inv"
