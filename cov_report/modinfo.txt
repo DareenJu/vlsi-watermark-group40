@@ -2322,28 +2322,28 @@ Total            31    31        100.00  31                100.00
 Assertion Details
 
 Name                           Attempts Real Successes Failures Incomplete 
-p_busy_at_done                 1566660  356            0        0          
-p_busy_fall_only_after_done    1566660  356            0        0          
-p_busy_rise_only_after_start   1566660  734            0        0          
-p_cfg_err_only_after_bad_start 1566660  41             0        0          
-p_cfg_err_pulse                1566660  41             0        0          
-p_done_pulse                   1566660  356            0        0          
-p_done_within_16               1566660  359            0        0          
-p_illegal_no_busy_no_req       1566660  41             0        0          
-p_illegal_start_err            1566660  41             0        0          
-p_legal_start_busy             1566660  734            0        0          
-p_no_extra_write               1566660  566767         0        0          
-p_no_long_quiescence           1566660  35564          0        0          
-p_no_req_at_done               1566660  359            0        0          
-p_no_req_when_idle             1566660  13977          0        0          
-p_no_x_outputs                 1566660  1565371        0        0          
-p_rd_addr_in_image             1566660  1204567        0        0          
-p_rd_hold                      1566660  374651         0        0          
-p_reset_outputs_zero           1566660  1289           0        0          
-p_start_while_busy_ignored     1566660  1637           0        0          
-p_wr_addr_in_image             1566660  934438         0        0          
-p_wr_hold                      1566660  367670         0        0          
-p_write_count_at_done          1566660  359            0        0          
+p_busy_at_done                 1709271  361            0        0          
+p_busy_fall_only_after_done    1709271  361            0        0          
+p_busy_rise_only_after_start   1709271  739            0        0          
+p_cfg_err_only_after_bad_start 1709271  41             0        0          
+p_cfg_err_pulse                1709271  41             0        0          
+p_done_pulse                   1709271  361            0        0          
+p_done_within_16               1709271  364            0        0          
+p_illegal_no_busy_no_req       1709271  41             0        0          
+p_illegal_start_err            1709271  41             0        0          
+p_legal_start_busy             1709271  739            0        0          
+p_no_extra_write               1709271  648687         0        0          
+p_no_long_quiescence           1709271  43216          0        0          
+p_no_req_at_done               1709271  364            0        0          
+p_no_req_when_idle             1709271  14004          0        0          
+p_no_x_outputs                 1709271  1707977        0        0          
+p_rd_addr_in_image             1709271  1335639        0        0          
+p_rd_hold                      1709271  374651         0        0          
+p_reset_outputs_zero           1709271  1294           0        0          
+p_start_while_busy_ignored     1709271  1637           0        0          
+p_wr_addr_in_image             1709271  1016358        0        0          
+p_wr_hold                      1709271  367670         0        0          
+p_write_count_at_done          1709271  364            0        0          
 
 
 -------------------------------------------------------------------------------
@@ -2351,15 +2351,15 @@ p_write_count_at_done          1566660  359            0        0
 Cover Directives for Properties: Details
 
 Name               Attempts Matches Incomplete 
-c_bad_then_good    1566660  41      0          
-c_done_alg1        1566660  191     0          
-c_done_alg2        1566660  168     0          
-c_illegal_start    1566660  41      0          
-c_legal_start      1566660  737     0          
-c_rd_stall         1566660  374654  0          
-c_start_at_done    1566660  4       0          
-c_start_while_busy 1566660  1637    0          
-c_wr_stall         1566660  367671  0          
+c_bad_then_good    1709271  41      0          
+c_done_alg1        1709271  193     0          
+c_done_alg2        1709271  171     0          
+c_illegal_start    1709271  41      0          
+c_legal_start      1709271  742     0          
+c_rd_stall         1709271  374654  0          
+c_start_at_done    1709271  4       0          
+c_start_while_busy 1709271  1637    0          
+c_wr_stall         1709271  367671  0          
 
 
 -------------------------------------------------------------------------------
