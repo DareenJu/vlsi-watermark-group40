@@ -24,8 +24,10 @@ Team: Noor Mahameed (213534613), Dareen Jubran (207110891). Variant 7.
 
 ## Running on the course server
 
-Compile and run through qrsh (VCS will not get a licence on the login machine), for example:
+Jobs run on the cluster (VCS will not get a licence on the login machine), after `verif`:
 
-    qrsh -V -cwd -b y -q normal make test
+    bash tb/run.sh                      # full regression (qsub): logs/test.log, cov_report/
+    bash formal/mutants/run_sim.sh      # planted bugs in simulation: logs/planted_bugs.txt
+    bash make_submission.sh             # Stage B archive, after stageB.pdf is committed
 
 Dareen's server clone: /project/verif/users/dareenjubran/ws/vlsi-watermark-group40

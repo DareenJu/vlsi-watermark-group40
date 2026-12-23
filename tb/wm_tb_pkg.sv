@@ -31,7 +31,7 @@ package wm_tb_pkg;
 	              IMG_MIXED, IMG_FILE} img_kind_e;
 	typedef enum {GNT_ALWAYS, GNT_RANDOM, GNT_BURSTS} gnt_e;
 
-	string img_dir = "tb/fallback/img";          // +IMG_DIR=<dir> overrides
+	string img_dir = "tb/img";                   // +IMG_DIR=<dir> overrides
 
 	// ------------------------------------------------------------------ transaction
 	class wm_cfg;
@@ -866,7 +866,7 @@ package wm_tb_pkg;
 
 		// size limits, both modes
 		task t_sizes();
-			int s[6][2] = '{'{1, 1}, '{32, 1}, '{1, 32}, '{2, 31}, '{31, 2}, '{32, 32}};
+			int s[7][2] = '{'{1, 1}, '{32, 1}, '{1, 32}, '{2, 31}, '{31, 2}, '{32, 16}, '{32, 32}};
 			for (int m = 0; m < 2; m++)
 				foreach (s[i]) begin
 					random_grants();
@@ -958,9 +958,11 @@ package wm_tb_pkg;
 				for (int k = 1; k <= 200; k += 1) begin
 					wm_cfg c = new();
 					if (v == 0) c.set_default(0, 1, 1);
-					else if (v == 1) c.set(1, 1, 1, 6, 228, 246, 7, 33, 255);   // never edge: R < 1, divide
 					else c.set_default(1, 1, 1);
-					c.host_kind = (v == 1) ? IMG_CHECKER : IMG_SMOOTH;
+					// v = 1: flat black block: D = 8192 > 2E = 6380, so sigma > E, R < 1: divide.
+					// (A checkerboard has mu near 0.5: D = 8160 <= 2E = 8192, so it never divides.)
+					c.host_kind = (v == 1) ? IMG_FLAT : IMG_SMOOTH;
+					c.host_flat = 0;
 					c.make_images();
 					env.gen.send(c);
 					env.cycles(k);

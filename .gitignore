@@ -29,3 +29,5 @@ vcst_rtdb/
 *~
 .DS_Store
 !formal/results/*.log
+sim_mut/
+*.tar

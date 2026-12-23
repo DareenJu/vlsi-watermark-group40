@@ -1,7 +1,7 @@
-# Stage B report - Dareen's sections (draft)
+# Stage B report (draft)
 
-Draft text for the shared Google Doc. Numbers marked **[final run]** are filled in from the
-reports of the final formal runs. The verification plan tables are in
+Draft text for the shared Google Doc. Places marked **[final run]** are filled in from the
+final VCS runs (regression and planted bugs) and the mark is then deleted. The verification plan tables are in
 `docs/verification_plan.md` and go into the document as they are.
 
 ---
@@ -124,8 +124,8 @@ simulation (3 million cycles, 351 runs): no failure, and a deliberately wrong ve
 failed at once, so the check is live. With this, 16 of the 20 properties are proven at full
 size and 4 remain inconclusive, with no violation. The size sweep reaches deeper on larger images (the address counters at
 maximum width and height with 32×1 and 1×32 blocks) without violations, but does not prove them.
-In simulation, the same properties were checked on the 50 Stage A tests, which include the
-maximum sizes 256×256, 256×8 and 8×256, both algorithms, and tests with grant stalls; no
+In simulation, the same properties were checked in the full Stage B regression (Section 5), which
+includes the maximum sizes 256×256, 256×8 and 8×256, both algorithms, grant stalls and resets; no
 assertion violation was observed. This adds confidence but is not an exhaustive proof.
 Covers and vacuity checks show that the properties are really triggered (all non-vacuous) and
 that a complete run is reachable in each algorithm.
@@ -144,7 +144,198 @@ is a check of internal progress, not a proof of liveness on its own.
 
 ---
 
-## 4. Planted bugs
+## 4. Planted bugs (B.5)
 
-[from docs/planted_bugs.md] Formal: 13/13 protocol bugs caught. Simulation (old Stage A tests
-+ SVA): 11/13; the 2 misses are untested illegal starts, now in the test plan (C12, value 33).
+We planted 16 bugs, each one small, realistic change in a copy of the RTL
+(`formal/mutants/make_mutant.py`; `rtl/` itself is never touched). 13 break the protocol; 3 are
+data bugs that leave the protocol correct and only change pixel values.
+
+| Bug | What it breaks | Formal | Simulation | First check that fired in simulation |
+|---|---|---|---|---|
+| no_cfg_err | an illegal start never raises cfg_err | caught | caught | p_illegal_start_err |
+| cfg_err_when_busy | an illegal start while busy raises cfg_err | caught | caught | p_cfg_err_only_after_bad_start |
+| cfg_err_2cyc | cfg_err lasts two cycles | caught | caught | p_cfg_err_pulse |
+| accept_blk_w_33 | blk_w = 33 is accepted | caught | caught | p_rd_addr_in_image |
+| refuse_blk_h_32 | the legal blk_h = 32 is refused | caught | caught | p_cfg_err_only_after_bad_start |
+| no_beta_check | beta_min > beta_max is accepted | caught | caught | p_rd_addr_in_image |
+| rd_req_idle | rd_req = 1 while idle | caught | caught | p_reset_outputs_zero |
+| rd_addr_no_wait | rd_addr moves on before rd_gnt | caught | caught | p_rd_hold |
+| wr_pop_no_wait | write address and data change before wr_gnt | caught | caught | p_wr_hold |
+| busy_low_at_done | busy is already 0 in the done cycle | caught | caught | p_busy_fall_only_after_done |
+| no_done | the run ends without done | caught | caught | p_busy_fall_only_after_done |
+| done_after_first_write | alg 1 ends after the first write | caught | caught | p_write_count_at_done |
+| factor_deadlock | alg 2 never leaves the factor step | caught | caught | p_no_long_quiescence |
+| edge_sum | edge operator gh + gv instead of max(gh, gv) | - | caught | scoreboard |
+| edge_ge | edge rule >= instead of > | - | caught | scoreboard |
+| alpha_i_not_latched | alg 1 uses the live alpha_i input | - | caught | scoreboard |
+
+Formal catches 13 of 13 protocol bugs and simulation catches 16 of 16. The unchanged RTL passes
+both. **[final run: the simulation column is from Verilator, 23 Dec; confirm it with the VCS table
+in logs/planted_bugs.txt]**
+
+- **The two methods complement each other.** The data bugs are not formal targets, because the
+  properties check the protocol and not pixel values; only the scoreboard sees them. In the other
+  direction, formal found `accept_blk_w_33` and `no_beta_check` without anyone writing a test for
+  them, while our Stage A tests plus the assertions missed both (11 of 13), because those tests
+  never tried these illegal starts.
+- **A planted bug improved the testbench.** `cfg_err_when_busy` was first missed in simulation:
+  the driver sent only legal starts while the chip was busy. It now sends legal and illegal ones.
+
+---
+
+## 5. Testbench (B.1)
+
+### 5.1 Architecture
+
+`tb_top` holds the clock, the interface `wm_if`, the DUT, and next to it the protocol checker
+`wm_sva` and the coverage collector `wm_cov`. All three modules are connected to the same interface
+signals. The testbench uses only the ports of `wm_top`; it has no hierarchical reference into the
+design. The classes are in the package `wm_tb_pkg`:
+
+| Class | Role |
+|---|---|
+| `wm_cfg` | transaction: one start, with the nine configuration values and the two images; constraints for legal, illegal and team-default configurations |
+| `wm_generator` | creates random configurations and sends configurations to the driver through a mailbox |
+| `wm_driver` | drives `start` and the configuration inputs |
+| `wm_mem` | memory model: grants on both ports, read data one cycle after each accepted read |
+| `wm_monitor` | turns port activity into events (start, busy, write, done, cfg_err, reset) and sends them to the scoreboard through a mailbox |
+| `wm_ref` | reference model |
+| `wm_scoreboard` | checks every event |
+| `wm_env`, `wm_test` | build and start everything; the tests |
+
+The driver and the memory model use the clocking block `cb` (inputs sampled `#1step` before the
+clock edge, outputs driven 1 ns after it), and the monitor uses `mon_cb`, so there are no races with
+the DUT.
+
+Two choices make hidden bugs visible:
+
+- **The configuration inputs are random in every cycle in which no start is driven**, including
+  while the chip is busy. A design that reads a live input instead of its latched copy gives wrong
+  pixels (this is how `alpha_i_not_latched` is caught).
+- **`rd_host` and `rd_wm` are random whenever `rd_valid` = 0**, so a design that samples them in
+  the wrong cycle fails.
+
+Grants follow one of three patterns, chosen for each port separately: always 1, random with a given
+probability, or random with bursts of 64-200 cycles without a grant.
+
+### 5.2 Reference model
+
+`wm_ref` computes the exact result in SystemVerilog with `real`, `$pow` and `$exp`, with no DPI, no
+Python and no file of expected results. Algorithm 1 is computed per pixel. Algorithm 2 computes S, D
+and G for each 8x8 block, then mu, sigma, E = e^-q, R, and from them alpha_k and beta_k, with the
+rules of our variant 7: g = max(gh, gv), an edge block takes (alpha_min, beta_max), and
+q = (mu - 0.5)^2. Before we used it as the judge, we compared it with the course's golden model on
+three starter images in both modes: all 147,456 pixels were identical.
+
+The design itself works in fixed point, so it may differ from the exact result by up to 2 (the
+spec's tolerance).
+
+### 5.3 What the scoreboard checks
+
+- `busy` rises in the cycle after a legal start, and never without one.
+- A refused start gives `cfg_err` within 2 cycles, and `cfg_err` never appears otherwise.
+- Each write is inside the image, inside a run, and to a pixel that was not written before.
+- Each written pixel is within 2 of the reference model.
+- At `done` every pixel has been written, at most 16 cycles after the last write.
+- A watchdog, scaled to the image size and the grant pattern, fails a run that never ends.
+
+### 5.4 Tests
+
+| Test | What it does |
+|---|---|
+| default_cfg | team configuration, both algorithms, random grants |
+| real_images | the starter images, 64x64 and 256x256, both algorithms |
+| random | 40 random legal configurations and grant patterns, up to 4x4 blocks |
+| random_big | 6 random configurations, up to 32x32 blocks |
+| sizes | 1x1, 32x1, 1x32, 2x31, 31x2, 32x16 and 32x32 blocks, both algorithms |
+| illegal | each reason for a refusal (0, 33 and 63 blocks, alpha and beta order), combinations, 20 random ones, then legal runs |
+| start_while_busy | legal and illegal starts during a run must be ignored |
+| back_to_back | starts in the first idle cycle after done, without reset, with changes of algorithm; one start after a long gap |
+| reset_mid_run | reset during a run, then a full run |
+| reset_sweep | reset after 1, 2, ... 200 cycles of a one-block run, in three variants |
+| corners | flat 0, 128 and 255, checkerboard, gradient; factors and thresholds at their limits |
+| stalls | long grant stalls on each port and on both |
+
+**Result:** 12 of 12 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
+difference from the exact result is 1. **[final run: confirm; add the number of runs and pixel checks
+from the last lines of logs/test.log]**
+
+---
+
+## 6. Coverage results
+
+**[final run: replace the numbers with cov_report/dashboard.txt after the next regression. Values
+below: VCS, 23 Dec 03:06. FSM should become 100, and npix_q[15] should no longer be open.]**
+
+| Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
+|---|---|---|---|---|---|---|---|
+| 98.60 | 100 | 98.40 | 95.39 | 96.43 | 100 | 100 | 100 |
+
+The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
+The report showed which situations were missing, and we added tests for them: a reset in every
+state of both state machines, a start in the first idle cycle after done and one after a long gap,
+extreme factor values, and an image with 512 blocks.
+
+### Holes that remain, and why
+
+We looked at every uncovered item. None of them can be reached by a legal use of the chip. The
+bounds below come from the RTL's own arithmetic; we also evaluated the arithmetic of the factor unit
+over all its input values with a small program.
+
+**Toggle: bits that are constant by construction**
+
+| Signal | Reason |
+|---|---|
+| wm_divider `numerator[12:0]` | the numerator is E followed by 13 zeros |
+| address generators: `blk_base_q[2:0]`, `next_base[2:0]` | a block always starts at a multiple of 8 |
+| address generators: `line_step[2:0]` | the step is 8·blk_w - 7, so its low bits are always 001 |
+| wm_sva `npix_q[5:0]` | the image has 64·blk_w·blk_h pixels, a multiple of 64 |
+| wm_pixel_datapath `rounding` except bits 11 and 16 | it is 2^11 or 2^16, depending on the algorithm |
+| wm_pixel_datapath `addend[28:25]` | the added term has at most 25 bits |
+
+**Toggle: bits above the largest possible value**
+
+| Signal | Largest value | Needed to set the bit |
+|---|---|---|
+| wm_factor `t_q[11:10]` | sigma·(1 - E) = 906 (D = 8192, E = 3190) | 1024 |
+| wm_factor `mul_p[27]`, `mul_p_t[27]`, `mul_p_fac[27]` | product 8192² = 2^26, plus rounding | 2^27 |
+| wm_factor / wm_divider `quotient[12]` | 4095: it divides only when sigma > E, so R < 1 | 4096 |
+| wm_divider `rem_q[13]` | 8190: the remainder is smaller than D, at most 8192 | 8192 |
+| wm_divider `shifted[14]` | 16380 | 16384 |
+| wm_exp `corr[12:7]` | 64 | 128 |
+| wm_pixel_datapath `total[28]` | 253,078,321 (I = W = alpha_i = 255) | 2^28 = 268,435,456 |
+
+We kept these bits because they come from the natural width of each operation. They cost little,
+and synthesis can remove the constant ones.
+
+**Condition: guards that never have to act**
+
+| Condition not seen | Why it cannot happen |
+|---|---|
+| wm_result_buffer: `push` while full | the controller allows at most 8 pixels between read and write, the depth of the buffer |
+| wm_result_buffer: `pop` while empty | `wr_req` is the buffer's own `valid`, so a write is accepted only when a pixel is there |
+| wm_stats: a pixel after the 64th | the controller reads exactly 64 pixels per statistics pass and clears the unit before the next one |
+
+These guards protect the modules if they are reused with another controller. In a separate
+regression with temporary monitors on these three conditions, and on the bits of the second table,
+none of them ever occurred.
+
+---
+
+## 7. Bugs found
+
+**In the RTL: none in Stage B.** The design submitted in Stage A passed every test and no property
+was falsified, so `rtl/` is unchanged. The planted bugs (Section 4) show that the environment would
+have reported a fault of these kinds.
+
+**In the verification environment:**
+
+| # | Problem | How it was found | Fix |
+|---|---|---|---|
+| 1 | The time limit of a run used `disable fork`, which also stopped the driver, monitor and scoreboard threads | while building the testbench | the limit is isolated in its own fork block |
+| 2 | Starts while busy were always legal, so a wrong `cfg_err` during a run went unnoticed | planted bug `cfg_err_when_busy` was not caught | half of these starts are now illegal |
+| 3 | `back_to_back` prepared each run only after the previous one ended, so no start came in the first idle cycle | the functional coverage bin for that gap was empty | all runs are queued in advance |
+| 4 | `reset_sweep` used a checkerboard to force a division, but its mean is almost 0.5, so sigma = 8160/8192 = 0.996 is below E ≈ 1 and nothing is divided. A reset during a division happened only by luck | the FSM transition from the division state to idle was not covered | a flat black block: sigma = 1 > E = 0.779 always divides |
+
+Problems 2 to 4 have the same lesson: all tests passed while they existed. Only the planted bugs and
+the coverage report showed that a situation was not being tested.

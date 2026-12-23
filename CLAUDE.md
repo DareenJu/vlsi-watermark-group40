@@ -15,6 +15,9 @@ layout and the rules we agreed on, then this file.
 Work only in your own files. To change the other person's file or anything in `rtl/`, ask
 first (the RTL is frozen as submitted in Stage A unless we both agree).
 
+**Update 23 Dec:** `tb/` now holds a complete testbench built by Dareen (see STATE.md). Noor: to
+replace or change it, agree with Dareen first.
+
 ## Read before writing the testbench
 
 1. **`docs/verification_plan.md`, section 3**: what the driver, the reference model and the

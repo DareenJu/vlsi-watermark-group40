@@ -68,7 +68,7 @@ missed, because formal tries every illegal start.
 The 3 data bugs are not formal targets (the properties check the protocol, not pixel values);
 the scoreboard catches them in simulation.
 
-## Simulation with the class-based testbench (tb/fallback, 22 Dec, Verilator 5.054)
+## Simulation with the class-based testbench (tb/, 22 Dec, Verilator 5.054)
 
 Each bug in a copy of the RTL, full regression (`+TEST=all +SEED=1`), stop after 30 errors.
 Correct RTL: 11/11 tests PASS, 0 errors. **16 of 16 bugs caught.**
@@ -94,4 +94,6 @@ Correct RTL: 11/11 tests PASS, 0 errors. **16 of 16 bugs caught.**
 
 The 3 data bugs (edge_sum, edge_ge, alpha_i_not_latched) keep the protocol correct, so only the
 scoreboard against the SV reference model catches them. cfg_err_when_busy was missed until the
-driver also sent *illegal* starts while busy (fixed 22 Dec). To be repeated with VCS on micron.
+driver also sent *illegal* starts while busy (fixed 22 Dec). Repeated on
+23 Dec after the move to `tb/`: 16/16 again (Verilator 5.054, stopped at the first error). To be
+repeated with VCS on micron: `bash formal/mutants/run_sim.sh`, result in `logs/planted_bugs.txt`.
