@@ -1,7 +1,6 @@
 # Stage B report (draft)
 
-Draft text for the shared Google Doc. Places marked **[final run]** are filled in from the
-final VCS runs (regression and planted bugs) and the mark is then deleted. The verification plan tables are in
+Final text for the shared Google Doc; all numbers are from the final runs of 23 Dec 2026. The verification plan tables are in
 `docs/verification_plan.md` and go into the document as they are.
 
 ---
@@ -286,13 +285,13 @@ spec's tolerance).
 
 **Result:** 14 of 14 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
 difference from the exact result is 1. The regression ran 742 images
-and 41 refused starts. **[final run: pixel checks and 14/14 from logs/test.log]**
+and 41 refused starts and made 648,687 pixel checks.
 
 ---
 
 ## 6. Coverage results
 
-Final VCS regression, 23 Dec 2026, 14 tests: **[final run: confirm the numbers]**
+Final VCS regression, 23 Dec 2026, 14 tests:
 
 | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|

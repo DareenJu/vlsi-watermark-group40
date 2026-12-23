@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 13:40)
+# STATE - Stage B, group 40 (updated 23 Dec 2026, 14:00)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -28,9 +28,8 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
   +MAX_RUN_CYCLES, +DEBUG.
 
 ## Results
-**Final VCS regression (23 Dec, 13 tests, in repo): 13/13 PASS, 0 SVA errors, 0 scoreboard errors,
-largest |pixel diff| 1, 737 runs, 566,767 pixel checks.** Run before the 23 Dec cleanup of `tb_top.sv` and
-`wm_if.sv` (Verilator after it: 13/13, same results); VCS rerun open, `STATUS.md` task 7.
+**Final VCS regression (23 Dec, 14 tests, in repo): 14/14 PASS, 0 SVA errors, 0 scoreboard errors,
+largest |pixel diff| 1, 742 runs, 648,687 pixel checks.**
 
 Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, toggle 95.44,
 FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable
@@ -61,8 +60,8 @@ ones of report section 6 are left.
 p_write_count_at_done, p_done_within_16, p_no_long_quiescence): inductive with yosys-smtbmc + z3 on
 the real control logic at full size (statistics values left free, pixel arithmetic cut), and holds in
 the full simulation regression. **VC Formal, 23 Dec: h_run proven, then all four + h_run_ends
-proven, non-vacuous. => 20/20 safety properties at full size.** Reports still to be copied into
-formal/results/. (Only the two liveness runs stay inconclusive.)**
+proven, non-vacuous. => 20/20 safety properties at full size.** Reports:
+report_run_prove.txt, report_full_run.txt. (Only the two liveness runs stay inconclusive.)**
 h_inv = exact address-generator invariant, formal only (internal signals), RTL untouched; also
 checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up in the draft.
 
@@ -72,9 +71,7 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
   are seen only by the scoreboard.
 
 ## Next (in order)
-1. micron: rerun `bash tb/run.sh` (test 14, `level_sweep`, added 23 Dec; Verilator 14/14), expect 14/14.
-2. micron: copy the lemma reports from ../wm_fv_run_prove and ../wm_fv_full_run into formal/results/.
-3. Fill the last **[final run]** marks (report 5.4, 6).
+1-3. DONE 23 Dec (final regression 14/14, lemma reports, report numbers). Do not change tb/ or rtl/ any more.
 4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
    commit.
 5. Rerun the VCS regression if `tb/` changed since the last one (`STATUS.md` task 7), commit the results.
