@@ -200,6 +200,13 @@ both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 - **A planted bug improved the testbench.** `cfg_err_when_busy` was first missed in simulation:
   the driver sent only legal starts while the chip was busy. It now sends legal and illegal ones.
 
+- **Automatic mutation.** Besides the bugs we chose, a script changed one operator or constant of the
+  RTL at a random place, 92 times in the code that is in use, and ran the regression on each
+  (Verilator). 78 were caught. We reviewed the other 14: they either do not change any output (for example the
+  reset value of a register that is cleared before use) or change a pixel by no more than the
+  tolerance of 2, so they are not errors under the spec. The first round also exposed a real gap,
+  which the test `level_sweep` closes (Section 7, problem 6).
+
 ---
 
 ## 5. Testbench (B.1)

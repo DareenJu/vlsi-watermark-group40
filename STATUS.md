@@ -85,13 +85,12 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Last VCS regression with test 14 (`bash tb/run.sh`), and copy the two lemma reports to `formal/results/` | Dareen |
+| 1 | Last VCS regression (`bash tb/run.sh`), with test 14 and Noor's cleanup of `tb_top.sv` and `wm_if.sv`; Verilator 14/14. No `tb/` changes after it, and copy the two lemma reports to `formal/results/` | Dareen |
 | 2 | Fill the last **[final run]** marks in the report (sections 5.4 and 6) | Dareen |
 | 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
 | 5 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
 | 6 | Submit on Moodle, 27 Dec | Dareen |
-| 7 | Rerun the VCS regression and coverage (`bash tb/run.sh`): `tb_top.sv` and `wm_if.sv` got a layout and naming cleanup from Noor on 23 Dec, after the final run. Verilator 13/13, same results; not yet run in VCS. Do this before task 5 | Noor / Dareen, to agree |
 
 ### Stage C - not started
 - [ ] Read the Stage C instructions on Moodle and list the deliverables here
