@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 14:00)
+# STATE - Stage B, group 40 (updated 23 Dec 2026, 16:30)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -29,7 +29,8 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 
 ## Results
 **Final VCS regression (23 Dec, 14 tests, in repo): 14/14 PASS, 0 SVA errors, 0 scoreboard errors,
-largest |pixel diff| 1, 742 runs, 648,687 pixel checks.**
+largest |pixel diff| 1, 742 runs (368 completed, 374 reset on purpose), 580,736 pixel checks; planted bugs
+16/16 with the same testbench.**
 
 Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, toggle 95.44,
 FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable

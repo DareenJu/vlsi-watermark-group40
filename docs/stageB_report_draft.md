@@ -296,8 +296,8 @@ spec's tolerance).
 
 **Result:** 14 of 14 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
 difference from the exact result is 1. The regression accepted 742 starts:
-364 runs completed and 378 were interrupted by a reset on purpose. It also had 41 refused starts and
-648,687 pixel checks.
+368 runs completed and 374 were interrupted by a reset on purpose. It also had 41 refused starts and
+580,736 pixel checks.
 
 ---
 

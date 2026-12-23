@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 23 Dec 2026, 14:00)
+# STATUS - whole project, group 40 (updated 23 Dec 2026, 16:30)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -26,6 +26,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
 | B | VCS regression, final | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
 | B | Code coverage (same run) | total 99.12: line, branch, FSM, assertions 100; condition 98.40; toggle 95.44 | `cov_report/` |
+| B | Golden model comparison | reference model identical on 1,772,608 pixels, chip at most 1 off | `docs/evidence/golden_results.txt` |
 | B | Report text, sections 1-7 | final text, ready for the Google Doc | `docs/stageB_report_draft.md` |
 | B | Submission script | tested in a clean folder, waits for `stageB.pdf` | `make_submission.sh` |
 
@@ -85,7 +86,6 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 0 | Rerun `bash tb/run.sh` and `bash formal/mutants/run_sim.sh` after the testbench fixes of 23 Dec 14:30 (assertion failures now fail a test), then update the numbers in the report | Dareen |
 | 1 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 2 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
 | 3 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
