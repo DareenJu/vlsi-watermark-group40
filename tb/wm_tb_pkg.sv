@@ -760,7 +760,8 @@ package wm_tb_pkg;
 		task run(string name);
 			string all[$] = '{"default_cfg", "real_images", "random", "sizes", "illegal",
 			                  "start_while_busy", "back_to_back", "reset_mid_run", "reset_sweep",
-			                  "corners", "stalls", "random_big", "exact_cases"};
+			                  "corners", "stalls", "random_big", "exact_cases",
+			                  "level_sweep"};
 			if (name == "all") foreach (all[i]) one(all[i]);
 			else one(name);
 			$display("==================================================================");
@@ -794,6 +795,7 @@ package wm_tb_pkg;
 				"corners":          t_corners();
 				"stalls":           t_stalls();
 				"exact_cases":      t_exact_cases();
+				"level_sweep":      t_level_sweep();
 				default: $fatal(1, "unknown test %s", name);
 			endcase
 			env.cycles(5);
@@ -1032,6 +1034,36 @@ package wm_tb_pkg;
 			for (int y = 0; y < 8; y++) c.host[8 * y + 3] = 255;
 			env.do_run(c);
 			legal(1, 1, 1);
+		endtask
+
+		// Every pixel level 0..255 through the arithmetic of both algorithms, set up so that an
+		// arithmetic error is not hidden by saturation or by black pixels (found by automatic
+		// mutation of the RTL: a wrong divider and a wrong e^-q table entry had passed).
+		task t_level_sweep();
+			wm_cfg c;
+			// Algorithm 1: every host level against 64 watermark levels, two strengths
+			for (int k = 0; k < 2; k++) begin
+				c = new(); c.set(0, 32, 8, k ? 255 : 60, 0, 0, 0, 0, 0);
+				c.make_images();
+				foreach (c.host[a]) begin c.host[a] = a % 256; c.wm[a] = (a / 256) * 4 + 3; end
+				env.do_run(c);
+			end
+			// Algorithm 2: 256 blocks, block n flat at level n (never an edge block)
+			//   k = 0: only beta_k * W  (alpha = 0): sigma * (1 - E) for every mean
+			//   k = 1: only alpha_k * I (beta = 0) : R for every mean, with the division
+			//   k = 2: like k = 1, with the pixels spread around the level
+			for (int k = 0; k < 3; k++) begin
+				c = new();
+				if (k == 0) c.set(1, 32, 8, 0, 0, 0, 0, 255, 255);
+				else        c.set(1, 32, 8, 0, 0, 255, 0, 0, 255);
+				c.make_images();
+				foreach (c.host[a]) begin
+					int n = (a / 2048) * 32 + (a % 256) / 8;
+					c.host[a] = (k == 2) ? wm_cfg::clip(n + ((a & 1) ? 24 : -24)) : n;
+					c.wm[a]   = 255;
+				end
+				env.do_run(c);
+			end
 		endtask
 	endclass
 

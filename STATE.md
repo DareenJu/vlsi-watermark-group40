@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 12:30)
+# STATE - Stage B, group 40 (updated 23 Dec 2026, 13:40)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -16,12 +16,12 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 ## Testbench `tb/` (class-based, HW4 template structure)
 - `wm_if.sv` (cb + mon_cb clocking blocks, TB/MON/DUT modports), `wm_tb_pkg.sv` (wm_cfg with
   constraints, generator, driver, memory model, monitor, wm_ref reference model, scoreboard, env,
-  13 tests), `tb_top.sv` (wm_top dut + wm_sva + wm_cov on the same ports), `tb.f`, `img/` (starter
+  14 tests), `tb_top.sv` (wm_top dut + wm_sva + wm_cov on the same ports), `tb.f`, `img/` (starter
   images as input hex), `run.sh`, `cm_hier.cfg`.
 - Reference model `wm_ref`: **bit-identical to golden/wm_golden.py** (scene64, checker64,
   scene256, both modes: 147,456/147,456 pixels identical).
 - Tests: default_cfg, real_images, random, random_big, sizes, illegal, start_while_busy,
-  back_to_back, reset_mid_run, reset_sweep, corners, stalls, exact_cases (`+TEST=all` = regression).
+  back_to_back, reset_mid_run, reset_sweep, corners, stalls, exact_cases, level_sweep (`+TEST=all` = regression).
 - Run on micron: `bash tb/run.sh` (qsub job tb_reg, refuses a double launch)
   -> logs/test.log, logs/compile.log, cov_report/. One test: `bash tb/run.sh <test> [seed]`.
 - Plusargs: +TEST, +SEED, +IMG_DIR (default tb/img),
@@ -36,6 +36,10 @@ Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, tog
 FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable
 ones of report section 6 are left.
 - Test 13, `exact_cases`, builds 4 cases that random data had hit only by luck.
+- Audit 23 Dec: 21 random seeds (1-21) and WM_SHARE=0 pass (Verilator); no latches, no
+  combinational loops, no multiple drivers (Yosys); fixed-point arithmetic vs exact rule: alg 1 all
+  16.8M inputs, alg 2 300M random pixels, never more than 1 off. Automatic mutation found a testbench gap
+  (divider, e^-q table), closed by test 14 `level_sweep`.
 - All remaining holes are unreachable; each one is explained with its bound in the report draft,
   section 6 (bounds checked exhaustively in C and with temporary monitors in simulation).
 
@@ -51,12 +55,14 @@ ones of report section 6 are left.
 | Addr props alone, full size | - | rd depth 174, wr depth 126 | 0 |
 | Helper lemma h_inv (formal/wm_helpers.sv) | **h_inv proven** | 0 | 0 |
 | Addr props assuming h_inv | **rd + wr proven** (non-vacuous) | 0 | 0 |
-| **=> Full size overall** | **16/20** | 4 | 0 |
+| Second lemma h_run, then 4 run properties + h_run_ends | **all proven** | 0 | 0 |
+| **=> Full size overall** | **20/20** | 0 | 0 |
 **Second lemma h_run (formal/wm_helpers_run.sv), 23 Dec, for the last 4 (p_no_extra_write,
 p_write_count_at_done, p_done_within_16, p_no_long_quiescence): inductive with yosys-smtbmc + z3 on
 the real control logic at full size (statistics values left free, pixel arithmetic cut), and holds in
-the full simulation regression. NOT yet run in VC Formal: `bash formal/launch.sh run`. Until then
-the official number is 16/20.**
+the full simulation regression. **VC Formal, 23 Dec: h_run proven, then all four + h_run_ends
+proven, non-vacuous. => 20/20 safety properties at full size.** Reports still to be copied into
+formal/results/. (Only the two liveness runs stay inconclusive.)**
 h_inv = exact address-generator invariant, formal only (internal signals), RTL untouched; also
 checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up in the draft.
 
@@ -66,10 +72,9 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
   are seen only by the scoreboard.
 
 ## Next (in order)
-1. micron: `git pull`, `verif`, `module load VCFORMAL`, `bash formal/launch.sh run` (two jobs). Then
-   copy ../wm_fv_run_prove and ../wm_fv_full_run formal/results/report_* into formal/results/.
-2. run_prove must show h_run PROVEN (then full_run counts); full_run must show 5 proven.
-3. Fill the last **[final run]** mark (report section 3) and the formal numbers here and in STATUS.md.
+1. micron: rerun `bash tb/run.sh` (test 14, `level_sweep`, added 23 Dec; Verilator 14/14), expect 14/14.
+2. micron: copy the lemma reports from ../wm_fv_run_prove and ../wm_fv_full_run into formal/results/.
+3. Fill the last **[final run]** marks (report 5.4, 6).
 4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
    commit.
 5. Rerun the VCS regression if `tb/` changed since the last one (`STATUS.md` task 7), commit the results.

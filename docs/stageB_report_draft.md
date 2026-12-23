@@ -8,7 +8,7 @@ final VCS runs (regression and planted bugs) and the mark is then deleted. The v
 
 ## 1. Verification plan
 
-The plan has two tables (B.2): the functional coverage plan (rows C1-C27) and the checker plan
+The plan has two tables (B.2): the functional coverage plan (rows C1-C28) and the checker plan
 (rows K1-K22, K19b, K20b). Every row says where it lives in the environment: a covergroup of `wm_cov`, a
 property of `wm_sva`, or the scoreboard. The plan was written first, and the checkers and the
 coverage were built from it.
@@ -94,8 +94,10 @@ formal; the result of each run is below.
 
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
-| Safety | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
+| Safety, without lemmas | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
+| Four run properties and h_run_ends, with the second lemma | all legal sizes | 5 (+ lemma) | 5 + lemma | 0 | 0 |
+| **All safety properties, combined** | **all legal sizes** | **20** | **20** | **0** | **0** |
 | Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
 | Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
 | Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
@@ -105,9 +107,9 @@ formal; the result of each run is below.
 No property was falsified in any run.
 
 **Proof convergence.** The properties that depend on address progression, on counting the
-writes, or on the end of a run did not converge at full size within the time given. A
+writes, or on the end of a run did not converge at full size on their own within the time given. A
 maximum-size image has 65,536 pixels, so a run is far longer than the depth the tool reaches.
-On one block they are proven.
+On one block all but one are proven. We closed all six at full size with two lemmas.
 
 **Address properties proven at full size with a helper lemma.** Run alone, the two address
 properties reached depth 174 (read) and 126 (write) without a violation, which is shorter than
@@ -121,9 +123,8 @@ Step 2 assumed `h_inv` and proved `p_rd_addr_in_image` and `p_wr_addr_in_image` 
 internal signals, so it is kept apart from the ports-only checker `wm_sva`, which remains the
 portable check of the protocol. Before the formal run, `h_inv` was also checked in a random
 simulation (3 million cycles, 351 runs): no failure, and a deliberately wrong version of it
-failed at once, so the check is live. With this, 16 of the 20 properties are proven at full
-size and 4 remain inconclusive, with no violation. The size sweep reaches deeper on larger images (the address counters at
-maximum width and height with 32×1 and 1×32 blocks) without violations, but does not prove them.
+failed at once, so the check is live. The size sweep (32×1, 1×32 and 2×2
+blocks) was run before the lemmas and is kept in the table as a comparison.
 In simulation, the same properties were checked in the full Stage B regression (Section 5), which
 includes the maximum sizes 256×256, 256×8 and 8×256, both algorithms, grant stalls and resets; no
 assertion violation was observed. This adds confidence but is not an exhaustive proof.
@@ -137,14 +138,12 @@ the controller exactly: the in-flight counter equals the pixels in the pipeline 
 the write position equals the number of accepted writes; the read position is ahead of it by the
 in-flight pixels; and the time without a request is followed step by step through the factor unit
 and the divider (at most 21 cycles). One clock step preserves it, so it is provable by induction
-for every image size. As before: step 2 proves `h_run` with `h_inv` assumed, step 3 proves the four
-properties with both assumed. The first version of the lemma was refused by the prover, because
+for every image size. As before, VC Formal first proved `h_run` with `h_inv` assumed, and then the four
+properties and `h_run_ends` with both assumed (all proven, the properties non-vacuous). **With this, all 20 safety
+properties are proven for every legal image size.** The first version of the lemma was refused by the prover, because
 three of its own sums could overflow; that was corrected in the lemma, not in the RTL. As a check
 that it is not trivially true, it fails on four of our planted bugs, and with the bound 20 instead
 of 21 it fails in simulation.
-**[final run: VC Formal, `bash formal/launch.sh run`. If run_prove and full_run are all proven, write
-20 of 20 here, add the row to the table, and delete the sentence "16 of the 20 ... remain
-inconclusive" above. If not, keep 16 of 20 and describe the lemma as an attempt.]**
 
 **Liveness.** "Every accepted start ends with done" is checked as an unbounded property
 (`s_eventually done`) under request fairness. The fairness is sound because the design holds
@@ -275,17 +274,18 @@ spec's tolerance).
 | reset_sweep | reset after 1, 2, ... 200 cycles of a one-block run, in three variants |
 | corners | flat 0, 128 and 255, checkerboard, gradient; factors and thresholds at their limits |
 | stalls | long grant stalls on each port and on both |
+| level_sweep | every pixel level 0-255 through both algorithms, set up so that saturation or black pixels cannot hide an arithmetic error |
 | exact_cases | four cases that random stimulus reached only by luck, built exactly (Section 6) |
 
-**Result:** 13 of 13 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
-difference from the exact result is 1. The regression ran 737 images,
-41 refused starts and 566,767 pixel checks.
+**Result:** 14 of 14 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
+difference from the exact result is 1. The regression ran 742 images
+and 41 refused starts. **[final run: pixel checks and 14/14 from logs/test.log]**
 
 ---
 
 ## 6. Coverage results
 
-Final VCS regression, 23 Dec 2026, 13 tests:
+Final VCS regression, 23 Dec 2026, 14 tests: **[final run: confirm the numbers]**
 
 | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|
@@ -363,6 +363,7 @@ have reported a fault of these kinds.
 | 3 | `back_to_back` prepared each run only after the previous one ended, so no start came in the first idle cycle | the functional coverage bin for that gap was empty | all runs are queued in advance |
 | 4 | `reset_sweep` used a checkerboard to force a division, but its mean is almost 0.5, so sigma = 8160/8192 = 0.996 is below E ≈ 1 and nothing is divided. A reset during a division happened only by luck | the FSM transition from the division state to idle was not covered | a flat black block: sigma = 1 > E = 0.779 always divides |
 | 5 | Some corner cases of the factor unit and of the image size were covered only when the random data happened to hit them | they were covered in one regression and open in the next | the directed test `exact_cases` |
+| 6 | An arithmetic error in the divider or in one entry of the e^-q table could pass, because most blocks that use the division are black, where alpha_k has no effect | automatic mutation: single operators and constants of the RTL changed at random | the test `level_sweep` |
 
-Problems 2 to 5 have the same lesson: all tests passed while they existed. Only the planted bugs and
+Problems 2 to 6 have the same lesson: all tests passed while they existed. Only the planted bugs, the mutations and
 the coverage report showed that a situation was not being tested.

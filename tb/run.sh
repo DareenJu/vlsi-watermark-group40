@@ -9,7 +9,7 @@
 # Check a running job with `qstat`; the job is named tb_reg.
 #
 # Tests: default_cfg real_images random sizes illegal start_while_busy back_to_back reset_sweep
-#        reset_mid_run corners stalls random_big exact_cases   (all = every test)
+#        reset_mid_run corners stalls random_big exact_cases level_sweep   (all = every test)
 
 set -e
 cd "$(dirname "$0")/.."

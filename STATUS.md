@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 23 Dec 2026, 12:30)
+# STATUS - whole project, group 40 (updated 23 Dec 2026, 13:40)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -9,7 +9,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | Stage | Due | Status |
 |---|---|---|
 | A - RTL design | 2 Dec 2026 | **Done**, submitted 2 Dec |
-| B - Verification | 28 Dec 2026, we submit **27 Dec** | **Nearly done**: one formal run, the PDF and the archive are left |
+| B - Verification | 28 Dec 2026, we submit **27 Dec** | **Nearly done**: one regression, the PDF and the archive are left |
 | C - Synthesis | 11 Jan 2027 | **Not started** |
 
 ## What was done
@@ -21,12 +21,12 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Verification plan | coverage plan C1-C28, checker plan K1-K22 | `docs/verification_plan.md` |
 | B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` |
 | B | Functional coverage | all groups 100% | `tb/wm_cov.sv` |
-| B | Formal | 16 of 20 properties proven at full size, 4 inconclusive, 0 falsified | `formal/`, `formal/results/` |
-| B | Testbench | class-based, SV reference model, scoreboard, 13 tests | `tb/` |
+| B | Formal | all 20 safety properties proven at full size; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
+| B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
-| B | VCS regression | 13/13 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
+| B | VCS regression, first 13 tests | 13/13 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
 | B | Code coverage (same run) | total 99.12: line, branch, FSM, assertions 100; condition 98.40; toggle 95.44 | `cov_report/` |
-| B | Report text, sections 1-7 | drafted; the formal result of the second lemma is missing | `docs/stageB_report_draft.md` |
+| B | Report text, sections 1-7 | drafted; numbers of the last regression missing | `docs/stageB_report_draft.md` |
 | B | Submission script | ready, waits for `stageB.pdf` | `make_submission.sh` |
 
 ### Design modules (`rtl/`, Stage A)
@@ -67,7 +67,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 |---|---|---|
 | Verification plan | Dareen | done |
 | Assertions (SVA) | Dareen | done |
-| Formal | Dareen | done; second lemma to run on micron |
+| Formal | Dareen | done |
 | Functional coverage, coverage report | Dareen | done |
 | Interface, clocking blocks, `tb_top`, `tb/tb.f` | Noor | done |
 | Transaction, generator, driver, monitor | Noor | done |
@@ -85,8 +85,8 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Formal, second lemma: `bash formal/launch.sh run`, copy the two reports to `formal/results/` | Dareen |
-| 2 | Fill the last **[final run]** mark in the report (section 3) | Dareen |
+| 1 | Last VCS regression with test 14 (`bash tb/run.sh`), and copy the two lemma reports to `formal/results/` | Dareen |
+| 2 | Fill the last **[final run]** marks in the report (sections 5.4 and 6) | Dareen |
 | 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
 | 5 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
