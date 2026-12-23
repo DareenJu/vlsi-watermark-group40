@@ -1,6 +1,6 @@
 # STATE - Stage B, group 40 (updated 23 Dec 2026, 11:50)
 
-Read this first in a new chat. Details live in the files it points to.
+Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
 ## Deadlines
 - Stage B due **28 Dec 2026**, we submit **27 Dec**. Stage C (synthesis) due 11 Jan.
@@ -13,8 +13,7 @@ Read this first in a new chat. Details live in the files it points to.
 - **Together:** planted bugs, bugs found, stageB.pdf (Google Doc
   "Stage B – Verification – Group 40 (shared draft)").
 - **Testbench: Dareen's backup TB is now the official one, in `tb/`** (moved from tb/fallback on
-  23 Dec). It covers every item of Nour's part. Still open: the email to Majd (To) + lecturer (CC),
-  facts only (split, dates, what is in the repo), asking how each part is evaluated.
+  23 Dec). It covers every item of Nour's part.
 
 ## Testbench `tb/` (class-based, HW4 template structure)
 - `wm_if.sv` (cb + mon_cb clocking blocks, TB/MON/DUT modports), `wm_tb_pkg.sv` (wm_cfg with
@@ -77,7 +76,6 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
    commit.
 5. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on
    micron as it prints. Target 26 Dec, submit 27 Dec.
-6. Email to Majd about the split (Dareen decides).
 
 ## Server notes
 - Connect: TAU VPN, then `ssh dareenjubran@micron-x04.eng.tau.ac.il` (full name needed).

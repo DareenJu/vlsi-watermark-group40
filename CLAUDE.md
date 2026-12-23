@@ -1,10 +1,14 @@
 # Notes for whoever works in this repo (Noor, Dareen, and any Claude helping either of us)
 
+**Required first step: read `STATUS.md` (what is done and what is not, for the whole project) before
+any other work here, and tell the person you are helping which open tasks are theirs. If your work
+changes a status, update `STATUS.md` in the same commit.**
+
 VLSI 2026 course project, group 40, variant 7: the visible-watermarking processor `wm_top`.
 Stage B (verification) is due 28 Dec 2026; we submit on 27 Dec. Read `README.md` for the
 layout and the rules we agreed on, then this file.
 
-## Who does what in Stage B (agreed)
+## Who does what in Stage B (agreed 11 Dec; current open tasks are in `STATUS.md`)
 
 - **Noor:** interface with clocking blocks, transaction, generator, driver, monitor,
   SystemVerilog reference model, scoreboard, regression (`logs/test.log`), `tb/tb.f`, `tb_top`.
