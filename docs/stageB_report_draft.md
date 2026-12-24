@@ -99,7 +99,7 @@ formal; the result of each run is below.
 |---|---|---|---|---|---|
 | Safety, ports only, no lemma | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
-| Four run properties and h_run_ends, with the second lemma | all legal sizes | 5 (+ lemma) | 5 + lemma | 0 | 0 |
+| Five run properties (with p_run_ends) and h_run_ends, with the second lemma | all legal sizes | 6 (+ lemma) | 6 + lemma | 0 | 0 |
 | **All safety properties, combined** | **all legal sizes** | **21** | **[final run]** | | **0** |
 | Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | **[final run]** | | |
 | Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
@@ -110,7 +110,7 @@ formal; the result of each run is below.
 
 No property was falsified in any run. **[final run: the rows with 20 properties are from the version before
 24 Dec, when p_run_ends did not exist and p_no_long_quiescence had a limit of 32; replace them with the new
-reports: full, small, full_run, live_full]**
+reports: full, small, live_full. The two rows with lemmas are already from 24 Dec.]**
 
 **Ports only (B.3).** All properties, including p_run_ends, use only the ports of `wm_top`. The two lemmas
 are not properties of the interface but steps of the proof: they look at internal registers, are used only in
@@ -141,15 +141,15 @@ assertion violation was observed. This adds confidence but is not an exhaustive 
 Covers and vacuity checks show that the properties are really triggered (all non-vacuous) and
 that a complete run is reachable in each algorithm.
 
-**The other four properties: a second lemma.** `p_no_extra_write`, `p_write_count_at_done`,
-`p_done_within_16` and `p_no_long_quiescence` depend on a whole run, up to 65,536 pixels, so
+**The other five properties: a second lemma.** `p_no_extra_write`, `p_write_count_at_done`,
+`p_done_within_16`, `p_no_long_quiescence` and `p_run_ends` depend on a whole run, up to 65,536 pixels, so
 searching deeper cannot settle them. The lemma `h_run` (`formal/wm_helpers_run.sv`) describes every state of
 the controller exactly: the in-flight counter equals the pixels in the pipeline plus the buffer;
 the write position equals the number of accepted writes; the read position is ahead of it by the
 in-flight pixels; and the time without a request is followed step by step through the factor unit
 and the divider (at most 21 cycles). It also bounds the work of a run by its reads, writes and blocks, which
 proves p_run_ends. One clock step preserves it, so it is provable by induction
-for every image size. As before, VC Formal first proved `h_run` with `h_inv` assumed, and then the four
+for every image size. As before, VC Formal first proved `h_run` with `h_inv` assumed, and then the five
 properties and `h_run_ends` with both assumed (all proven, the properties non-vacuous). **With this, all safety
 properties are proven for every legal image size.** The first version of the lemma was refused by the prover, because
 three of its own sums could overflow; that was corrected in the lemma, not in the RTL. As a check

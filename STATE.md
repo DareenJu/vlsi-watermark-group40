@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:05)
+# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:20)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -18,7 +18,7 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 - 6.4: reset changes away from the clock edge. No oral exam. Stages weigh 20 / 20 / 60.
 
 ## Read this before trusting the results below
-**The results below are from 23 Dec, before the checker changed on 24 Dec (commit 17bbb7d).** They have to be
+**The formal results below are from 23 Dec, before the checker changed on 24 Dec (commit 17bbb7d).** They have to be
 rerun on micron (see "Next"). "20/20" is for the old set of 20 properties; there are 21 now.
 
 ## Split (agreed 11 Dec)
@@ -45,7 +45,7 @@ rerun on micron (see "Next"). "20/20" is for the old set of 20 properties; there
 ## Results
 **Final VCS regression (24 Dec, 14 tests, new checker, in repo): 14/14 PASS, 0 SVA errors, 0 scoreboard errors,
 largest |pixel diff| 1, 742 runs (368 completed, 374 reset on purpose), 580,639 pixel checks.** Planted bugs 16/16
-on 23 Dec; rerun with the new checker started 24 Dec 14:58.
+with the new checker too (VCS, 24 Dec 15:03), correct RTL passes.
 
 Coverage (cov_report/dashboard.txt): **total 98.74** - line 100, cond 96.83, toggle 94.94,
 FSM 100, branch 99.39, assert 100, functional groups 100. Open items checked: only the unreachable
@@ -86,7 +86,7 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 
 **Planted bugs (docs/planted_bugs.md, formal/mutants/make_mutant.py, 16 bugs):**
 - Formal: 13/13 protocol bugs caught.
-- Simulation (VCS, 23 Dec): 16/16 caught, correct RTL passes (logs/planted_bugs.txt). The 3 data bugs
+- Simulation (VCS, 24 Dec, new checker): 16/16 caught, correct RTL passes (logs/planted_bugs.txt). The 3 data bugs
   are seen only by the scoreboard.
 
 ## Next (in order) - after the check against the Stage B PDF, 24 Dec
@@ -94,8 +94,9 @@ What changed on 24 Dec: p_no_long_quiescence limit 32 -> 1024 (a slower correct 
 (liveness as a ports-only safety property); reset away from the clock edge; a missing image no longer stops the run;
 archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 14/14
 (docs/evidence/other_design), both lemmas and all run properties inductive at full size (Yosys + Z3).
-1. DONE 24 Dec: regression. Running since 24 Dec 15:00: planted bugs (tb_mut) and all formal jobs of step 2.
-2. micron: `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
+1. DONE 24 Dec: regression; planted bugs in VCS 16/16; formal helpers_prove (h_inv), run_prove (h_run, 417 s),
+   full_hlp (2/2), full_run (6/6, with p_run_ends): all proven. Still running at 15:15: full, small, live_full, 13 mutants.
+2. Already started, do not start again (kept for reference): `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
    `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
 3. Copy the reports into formal/results/, fill the **[final run]** marks of the report.
 4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics

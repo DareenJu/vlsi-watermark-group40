@@ -96,5 +96,5 @@ The 3 data bugs (edge_sum, edge_ge, alpha_i_not_latched) keep the protocol corre
 scoreboard against the SV reference model catches them. cfg_err_when_busy was missed until the
 driver also sent *illegal* starts while busy (fixed 22 Dec). Repeated on
 23 Dec after the move to `tb/`: 16/16 again (Verilator 5.054, stopped at the first error). **VCS on micron,
-23 Dec 03:40: 16/16 caught, correct RTL passes** (`bash formal/mutants/run_sim.sh`,
+24 Dec 15:03, new checker: 16/16 caught, correct RTL passes** (`bash formal/mutants/run_sim.sh`,
 `logs/planted_bugs.txt`).

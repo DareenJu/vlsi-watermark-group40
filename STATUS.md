@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 24 Dec 2026, 15:30)
+# STATUS - whole project, group 40 (updated 24 Dec 2026, 15:20)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -86,7 +86,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Planted bugs and formal after the changes of 24 Dec: running since 15:00 (commands in `STATE.md`) | Dareen |
+| 1 | Formal after the changes of 24 Dec: both lemmas and all 7 properties that need them proven; still running: full, small, live_full, 13 planted bugs (commands in `STATE.md`) | Dareen |
 | 2 | Fill the **[final run]** marks, add waveform or key prints and schematics to the report (required by Section 8.1) | Dareen |
 | 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
