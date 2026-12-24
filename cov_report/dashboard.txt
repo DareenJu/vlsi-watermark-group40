@@ -1,6 +1,6 @@
 Dashboard
 
-Date: Wed Dec 23 14:48:38 2026
+Date: Thu Dec 24 15:01:18 2026
 
 User: dareenjubran
 
@@ -11,19 +11,19 @@ Number of tests: 1
 -------------------------------------------------------------------------------
 Total Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
- 99.12 100.00  98.40  95.44 100.00 100.00 100.00 100.00 
+ 98.74 100.00  96.83  94.94 100.00  99.39 100.00 100.00 
 
 
 -------------------------------------------------------------------------------
 Hierarchical coverage data for top-level instances 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
- 98.97 100.00  98.40  95.44 100.00 100.00 100.00 tb_top 
+ 98.53 100.00  96.83  94.94 100.00  99.39 100.00 tb_top 
 
 
 -------------------------------------------------------------------------------
 Total Module Definition Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.97 100.00  98.40  95.44 100.00 100.00 100.00 
+ 98.53 100.00  96.83  94.94 100.00  99.39 100.00 
 
 
 -------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
-<session version="1.1" release="X-2025.06-1" timestp="2026-12-23 12:48:35 GMT">
+<session version="1.1" release="X-2025.06-1" timestp="2026-12-24 13:01:16 GMT">
   <info>
-    <attr name="datetime" value="Wed Dec 23 14:48:38 2026
+    <attr name="datetime" value="Thu Dec 24 15:01:18 2026
 "/>
     <attr name="command" value="urg -dir simv.vdb -report cov_report -format both -log logs/urg.log"/>
     <attr name="top_instance" value="tb_top"/>
@@ -18,12 +18,12 @@
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="306/306" />
-    <metric name="Cond" value="185/188" />
-    <metric name="Toggle" value="3518/3686" />
+    <metric name="Line" value="316/316" />
+    <metric name="Cond" value="214/221" />
+    <metric name="Toggle" value="3566/3756" />
     <metric name="FSM" value="28/28" />
-    <metric name="Branch" value="158/158" />
-    <metric name="Assert" value="31/31" />
+    <metric name="Branch" value="164/165" />
+    <metric name="Assert" value="32/32" />
     <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
@@ -65,15 +65,15 @@
   </scope>
   <scope type="assert" name="Statistics">
     <scorelist type="total" name="Design Hierarchy Assert">
-      <score name="Assert" value="31/31" />
+      <score name="Assert" value="32/32" />
       <score name="Score" value="100.00" />
     </scorelist>
     <scorelist type="total" name="Module List Assert">
-      <score name="Assert" value="31/31" />
+      <score name="Assert" value="32/32" />
       <score name="Score" value="100.00" />
     </scorelist>
     <scorelist type="total" name="Assertion">
-      <score name="Assert" value="31/31" />
+      <score name="Assert" value="32/32" />
       <score name="Score" value="100.00" />
     </scorelist>
   </scope>

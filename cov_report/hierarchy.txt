@@ -3,7 +3,7 @@ Design Hierarchy
 
 ----------------
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
- 98.97 100.00  98.40  95.44 100.00 100.00 100.00 tb_top 
+ 98.53 100.00  96.83  94.94 100.00  99.39 100.00 tb_top 
   
   ----------------
   SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
@@ -31,5 +31,5 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
   
   ----------------
   SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT       
-   99.28 100.00 100.00  96.41 --     100.00 100.00 u_sva 
+   95.10 100.00  92.98  91.58 --      90.91 100.00 u_sva 
 

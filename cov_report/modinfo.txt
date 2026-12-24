@@ -1,4 +1,475 @@
 ===============================================================================
+Module : wm_sva
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 
+
+Source File(s) : 
+
+/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_sva.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 tb_top.u_sva 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : wm_sva
+
+             Line No.   Total   Covered  Percent
+TOTAL                       20       20   100.00
+ALWAYS             75       10       10   100.00
+ALWAYS            101       10       10   100.00
+
+74                      	always_ff @(posedge clk or negedge rst_n) begin
+75         1/1          		if (!rst_n) begin
+76         1/1          			npix_q   <= '0;
+77         1/1          			mode_q   <= 1'b0;
+78         1/1          			wr_cnt_q <= '0;
+79         1/1          		end else if (start_ok) begin
+80         1/1          			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+81         1/1          			mode_q   <= mode;
+82         1/1          			wr_cnt_q <= '0;
+83         1/1          		end else if (wr_req && wr_gnt) begin
+84         1/1          			wr_cnt_q <= wr_cnt_q + 17'd1;
+85                      		end
+                        MISSING_ELSE
+86                      	end
+87                      
+88                      	// Liveness bookkeeping: quiet_q = busy cycles in a row, up to now, with no request and no done;
+89                      	// work_q = busy cycles of this run in which the chip was not just waiting for a grant.
+90                      `ifndef WM_QUIET_MAX
+91                      	`define WM_QUIET_MAX 1024
+92                      `endif
+93                      	localparam int QUIET_MAX = `WM_QUIET_MAX;
+94                      	logic        waiting;
+95                      	logic [10:0] quiet_q;
+96                      	logic [22:0] work_q;
+97                      
+98                      	assign waiting = (rd_req || wr_req) && !(rd_req && rd_gnt) && !(wr_req && wr_gnt);
+99                      
+100                     	always_ff @(posedge clk or negedge rst_n) begin
+101        1/1          		if (!rst_n) begin
+102        1/1          			quiet_q <= '0;
+103        1/1          			work_q  <= '0;
+104                     		end else begin
+105        1/1          			if (busy && !done && !rd_req && !wr_req)
+106        1/1          				quiet_q <= (quiet_q == 11'(QUIET_MAX)) ? 11'd0 : quiet_q + 11'd1;
+107                     			else
+108        1/1          				quiet_q <= '0;
+109                     
+110        1/1          			if (start_ok)
+111        1/1          				work_q <= '0;
+112        1/1          			else if (busy && !done && !waiting && work_q != '1)
+113        1/1          				work_q <= work_q + 23'd1;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : wm_sva
+
+               Total   Covered  Percent
+Conditions         57       53    92.98
+Logical            57       53    92.98
+Non-Logical         0        0
+Event               0        0
+
+ LINE       83
+ EXPRESSION (wr_req && wr_gnt)
+             ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       105
+ EXPRESSION (busy && ((!done)) && ((!rd_req)) && ((!wr_req)))
+             --1-    ----2----    -----3-----    -----4-----
+
+-1- -2- -3- -4- Status
+ 0   1   1   1  Covered
+ 1   0   1   1  Covered
+ 1   1   0   1  Covered
+ 1   1   1   0  Covered
+ 1   1   1   1  Covered
+
+ LINE       106
+ EXPRESSION ((quiet_q == 11'(QUIET_MAX)) ? 11'b0 : ((quiet_q + 11'b1)))
+             -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       106
+ SUB-EXPRESSION (quiet_q == 11'(QUIET_MAX))
+                -------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       112
+ EXPRESSION (busy && ((!done)) && ((!waiting)) && (work_q != '1))
+             --1-    ----2----    ------3-----    -------4------
+
+-1- -2- -3- -4- Status
+ 0   1   1   1  Covered
+ 1   0   1   1  Covered
+ 1   1   0   1  Covered
+ 1   1   1   0  Not Covered
+ 1   1   1   1  Covered
+
+ LINE       112
+ SUB-EXPRESSION (work_q != '1)
+                -------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       57
+ EXPRESSION ((blk_w >= 6'b1) && (blk_w <= 6'd32) && (blk_h >= 6'b1) && (blk_h <= 6'd32) && (alpha_min <= alpha_max) && (beta_min <= beta_max))
+             -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
+
+-1- -2- -3- -4- -5- -6- Status
+ 0   1   1   1   1   1  Covered
+ 1   0   1   1   1   1  Covered
+ 1   1   0   1   1   1  Covered
+ 1   1   1   0   1   1  Covered
+ 1   1   1   1   0   1  Covered
+ 1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1  Covered
+
+ LINE       63
+ EXPRESSION (start && ((!busy)) && cfg_legal)
+             --1--    ----2----    ----3----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       64
+ EXPRESSION (start && ((!busy)) && ((!cfg_legal)))
+             --1--    ----2----    -------3------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       98
+ EXPRESSION ((rd_req || wr_req) && ( ! (rd_req && rd_gnt) ) && ( ! (wr_req && wr_gnt) ))
+             ---------1--------    ------------2-----------    ------------3-----------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       98
+ SUB-EXPRESSION (rd_req || wr_req)
+                 ---1--    ---2--
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       98
+ SUB-EXPRESSION ( ! (rd_req && rd_gnt) )
+                    ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       98
+ SUB-EXPRESSION (rd_req && rd_gnt)
+                 ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       98
+ SUB-EXPRESSION ( ! (wr_req && wr_gnt) )
+                    ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       98
+ SUB-EXPRESSION (wr_req && wr_gnt)
+                 ---1--    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       119
+ EXPRESSION (wr_req && wr_gnt && ((wr_cnt_q + 17'b1) == npix_q))
+             ---1--    ---2--    ---------------3--------------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       119
+ SUB-EXPRESSION ((wr_cnt_q + 17'b1) == npix_q)
+                ---------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : wm_sva
+                Total Covered Percent 
+Totals          35    32      91.43   
+Total Bits      404   370     91.58   
+Total Bits 0->1 202   185     91.58   
+Total Bits 1->0 202   185     91.58   
+
+                              
+Ports          25  25  100.00 
+Port Bits      256 256 100.00 
+Port Bits 0->1 128 128 100.00 
+Port Bits 1->0 128 128 100.00 
+
+                                
+Signals          10  7   70.00  
+Signal Bits      148 114 77.03  
+Signal Bits 0->1 74  57  77.03  
+Signal Bits 1->0 74  57  77.03  
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+rst_n          Yes    Yes         Yes         INPUT     
+start          Yes    Yes         Yes         INPUT     
+mode           Yes    Yes         Yes         INPUT     
+blk_w[5:0]     Yes    Yes         Yes         INPUT     
+blk_h[5:0]     Yes    Yes         Yes         INPUT     
+alpha_i[7:0]   Yes    Yes         Yes         INPUT     
+alpha_min[7:0] Yes    Yes         Yes         INPUT     
+alpha_max[7:0] Yes    Yes         Yes         INPUT     
+beta_min[7:0]  Yes    Yes         Yes         INPUT     
+beta_max[7:0]  Yes    Yes         Yes         INPUT     
+edge_thr[7:0]  Yes    Yes         Yes         INPUT     
+busy           Yes    Yes         Yes         INPUT     
+done           Yes    Yes         Yes         INPUT     
+cfg_err        Yes    Yes         Yes         INPUT     
+rd_req         Yes    Yes         Yes         INPUT     
+rd_addr[15:0]  Yes    Yes         Yes         INPUT     
+rd_gnt         Yes    Yes         Yes         INPUT     
+rd_valid       Yes    Yes         Yes         INPUT     
+rd_host[7:0]   Yes    Yes         Yes         INPUT     
+rd_wm[7:0]     Yes    Yes         Yes         INPUT     
+wr_req         Yes    Yes         Yes         INPUT     
+wr_addr[15:0]  Yes    Yes         Yes         INPUT     
+wr_data[7:0]   Yes    Yes         Yes         INPUT     
+wr_gnt         Yes    Yes         Yes         INPUT     
+
+Signal Details
+               Toggle Toggle 1->0 Toggle 0->1 
+cfg_legal      Yes    Yes         Yes         
+start_ok       Yes    Yes         Yes         
+start_bad      Yes    Yes         Yes         
+npix_q[5:0]    No     No          No          
+npix_q[16:6]   Yes    Yes         Yes         
+mode_q         Yes    Yes         Yes         
+wr_cnt_q[16:0] Yes    Yes         Yes         
+waiting        Yes    Yes         Yes         
+quiet_q[4:0]   Yes    Yes         Yes         
+quiet_q[10:5]  No     No          No          
+work_q[17:0]   Yes    Yes         Yes         
+work_q[22:18]  No     No          No          
+last_wr        Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : wm_sva
+         Line No. Total Covered Percent 
+Branches          11    10      90.91   
+IF       75       4     4       100.00  
+IF       101      7     6       85.71   
+
+
+75         		if (!rst_n) begin
+           		-1-  
+76         			npix_q   <= '0;
+           			==>
+77         			mode_q   <= 1'b0;
+78         			wr_cnt_q <= '0;
+79         		end else if (start_ok) begin
+           		         -2-  
+80         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
+           			==>
+81         			mode_q   <= mode;
+82         			wr_cnt_q <= '0;
+83         		end else if (wr_req && wr_gnt) begin
+           		         -3-  
+84         			wr_cnt_q <= wr_cnt_q + 17'd1;
+           			==>
+85         		end
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+101        		if (!rst_n) begin
+           		-1-  
+102        			quiet_q <= '0;
+           			==>
+103        			work_q  <= '0;
+104        		end else begin
+105        			if (busy && !done && !rd_req && !wr_req)
+           			-2-  
+106        				quiet_q <= (quiet_q == 11'(QUIET_MAX)) ? 11'd0 : quiet_q + 11'd1;
+           				                                       -3-  
+           				                                       ==>  
+           				                                       ==>  
+107        			else
+108        				quiet_q <= '0;
+           				==>
+109        
+110        			if (start_ok)
+           			-4-  
+111        				work_q <= '0;
+           				==>
+112        			else if (busy && !done && !waiting && work_q != '1)
+           			     -5-  
+113        				work_q <= work_q + 23'd1;
+           				==>
+           				MISSING_ELSE
+           				==>
+
+Branches:
+
+-1- -2- -3- -4- -5- Status      
+1   -   -   -   -   Covered     
+0   1   1   -   -   Not Covered 
+0   1   0   -   -   Covered     
+0   0   -   -   -   Covered     
+0   -   -   1   -   Covered     
+0   -   -   0   1   Covered     
+0   -   -   0   0   Covered     
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : wm_sva
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       23    23        100.00  23                100.00  
+Cover properties 9     9         100.00  9                 100.00  
+Cover sequences  0     0                 0                         
+Total            32    32        100.00  32                100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                           Attempts Real Successes Failures Incomplete 
+p_busy_at_done                 2119171  365            0        0          
+p_busy_fall_only_after_done    2119171  365            0        0          
+p_busy_rise_only_after_start   2119171  739            0        0          
+p_cfg_err_only_after_bad_start 2119171  41             0        0          
+p_cfg_err_pulse                2119171  41             0        0          
+p_done_pulse                   2119171  365            0        0          
+p_done_within_16               2119171  368            0        0          
+p_illegal_no_busy_no_req       2119171  41             0        0          
+p_illegal_start_err            2119171  41             0        0          
+p_legal_start_busy             2119171  739            0        0          
+p_no_extra_write               2119171  580639         0        0          
+p_no_long_quiescence           2119171  2117877        0        0          
+p_no_req_at_done               2119171  368            0        0          
+p_no_req_when_idle             2119171  14549          0        0          
+p_no_x_outputs                 2119171  2117877        0        0          
+p_rd_addr_in_image             2119171  1837451        0        0          
+p_rd_hold                      2119171  977890         0        0          
+p_reset_outputs_zero           2119171  1294           0        0          
+p_run_ends                     2119171  2102960        0        0          
+p_start_while_busy_ignored     2119171  2571           0        0          
+p_wr_addr_in_image             2119171  853559         0        0          
+p_wr_hold                      2119171  272919         0        0          
+p_write_count_at_done          2119171  368            0        0          
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name               Attempts Matches Incomplete 
+c_bad_then_good    2119171  41      0          
+c_done_alg1        2119171  195     0          
+c_done_alg2        2119171  173     0          
+c_illegal_start    2119171  41      0          
+c_legal_start      2119171  742     0          
+c_rd_stall         2119171  977894  0          
+c_start_at_done    2119171  4       0          
+c_start_while_busy 2119171  2571    0          
+c_wr_stall         2119171  272920  0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.u_sva
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 wm_sva 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : wm_divider
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
@@ -2105,302 +2576,6 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : wm_sva
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.28 100.00 100.00  96.41 --     100.00 100.00 
-
-Source File(s) : 
-
-/project/verif/users/dareenjubran/ws/vlsi-watermark-group40/tb/wm_sva.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
- 99.28 100.00 100.00  96.41 --     100.00 100.00 tb_top.u_sva 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : wm_sva
-
-             Line No.   Total   Covered  Percent
-TOTAL                       10       10   100.00
-ALWAYS             75       10       10   100.00
-
-74                      	always_ff @(posedge clk or negedge rst_n) begin
-75         1/1          		if (!rst_n) begin
-76         1/1          			npix_q   <= '0;
-77         1/1          			mode_q   <= 1'b0;
-78         1/1          			wr_cnt_q <= '0;
-79         1/1          		end else if (start_ok) begin
-80         1/1          			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
-81         1/1          			mode_q   <= mode;
-82         1/1          			wr_cnt_q <= '0;
-83         1/1          		end else if (wr_req && wr_gnt) begin
-84         1/1          			wr_cnt_q <= wr_cnt_q + 17'd1;
-85                      		end
-                        MISSING_ELSE
-
--------------------------------------------------------------------------------
-Cond Coverage for Module : wm_sva
-
-               Total   Covered  Percent
-Conditions         24       24   100.00
-Logical            24       24   100.00
-Non-Logical         0        0
-Event               0        0
-
- LINE       83
- EXPRESSION (wr_req && wr_gnt)
-             ---1--    ---2--
-
--1- -2- Status
- 0   1  Covered
- 1   0  Covered
- 1   1  Covered
-
- LINE       57
- EXPRESSION ((blk_w >= 6'b1) && (blk_w <= 6'd32) && (blk_h >= 6'b1) && (blk_h <= 6'd32) && (alpha_min <= alpha_max) && (beta_min <= beta_max))
-             -------1-------    --------2-------    -------3-------    --------4-------    ------------5-----------    -----------6----------
-
--1- -2- -3- -4- -5- -6- Status
- 0   1   1   1   1   1  Covered
- 1   0   1   1   1   1  Covered
- 1   1   0   1   1   1  Covered
- 1   1   1   0   1   1  Covered
- 1   1   1   1   0   1  Covered
- 1   1   1   1   1   0  Covered
- 1   1   1   1   1   1  Covered
-
- LINE       63
- EXPRESSION (start && ((!busy)) && cfg_legal)
-             --1--    ----2----    ----3----
-
--1- -2- -3- Status
- 0   1   1  Covered
- 1   0   1  Covered
- 1   1   0  Covered
- 1   1   1  Covered
-
- LINE       64
- EXPRESSION (start && ((!busy)) && ((!cfg_legal)))
-             --1--    ----2----    -------3------
-
--1- -2- -3- Status
- 0   1   1  Covered
- 1   0   1  Covered
- 1   1   0  Covered
- 1   1   1  Covered
-
- LINE       90
- EXPRESSION (wr_req && wr_gnt && ((wr_cnt_q + 17'b1) == npix_q))
-             ---1--    ---2--    ---------------3--------------
-
--1- -2- -3- Status
- 0   1   1  Covered
- 1   0   1  Covered
- 1   1   0  Covered
- 1   1   1  Covered
-
- LINE       90
- SUB-EXPRESSION ((wr_cnt_q + 17'b1) == npix_q)
-                ---------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : wm_sva
-                Total Covered Percent 
-Totals          32    31      96.88   
-Total Bits      334   322     96.41   
-Total Bits 0->1 167   161     96.41   
-Total Bits 1->0 167   161     96.41   
-
-                              
-Ports          25  25  100.00 
-Port Bits      256 256 100.00 
-Port Bits 0->1 128 128 100.00 
-Port Bits 1->0 128 128 100.00 
-
-                              
-Signals          7  6  85.71  
-Signal Bits      78 66 84.62  
-Signal Bits 0->1 39 33 84.62  
-Signal Bits 1->0 39 33 84.62  
-
-Port Details
-               Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk            Yes    Yes         Yes         INPUT     
-rst_n          Yes    Yes         Yes         INPUT     
-start          Yes    Yes         Yes         INPUT     
-mode           Yes    Yes         Yes         INPUT     
-blk_w[5:0]     Yes    Yes         Yes         INPUT     
-blk_h[5:0]     Yes    Yes         Yes         INPUT     
-alpha_i[7:0]   Yes    Yes         Yes         INPUT     
-alpha_min[7:0] Yes    Yes         Yes         INPUT     
-alpha_max[7:0] Yes    Yes         Yes         INPUT     
-beta_min[7:0]  Yes    Yes         Yes         INPUT     
-beta_max[7:0]  Yes    Yes         Yes         INPUT     
-edge_thr[7:0]  Yes    Yes         Yes         INPUT     
-busy           Yes    Yes         Yes         INPUT     
-done           Yes    Yes         Yes         INPUT     
-cfg_err        Yes    Yes         Yes         INPUT     
-rd_req         Yes    Yes         Yes         INPUT     
-rd_addr[15:0]  Yes    Yes         Yes         INPUT     
-rd_gnt         Yes    Yes         Yes         INPUT     
-rd_valid       Yes    Yes         Yes         INPUT     
-rd_host[7:0]   Yes    Yes         Yes         INPUT     
-rd_wm[7:0]     Yes    Yes         Yes         INPUT     
-wr_req         Yes    Yes         Yes         INPUT     
-wr_addr[15:0]  Yes    Yes         Yes         INPUT     
-wr_data[7:0]   Yes    Yes         Yes         INPUT     
-wr_gnt         Yes    Yes         Yes         INPUT     
-
-Signal Details
-               Toggle Toggle 1->0 Toggle 0->1 
-cfg_legal      Yes    Yes         Yes         
-start_ok       Yes    Yes         Yes         
-start_bad      Yes    Yes         Yes         
-npix_q[5:0]    No     No          No          
-npix_q[16:6]   Yes    Yes         Yes         
-mode_q         Yes    Yes         Yes         
-wr_cnt_q[16:0] Yes    Yes         Yes         
-last_wr        Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : wm_sva
-         Line No. Total Covered Percent 
-Branches          4     4       100.00  
-IF       75       4     4       100.00  
-
-
-75         		if (!rst_n) begin
-           		-1-  
-76         			npix_q   <= '0;
-           			==>
-77         			mode_q   <= 1'b0;
-78         			wr_cnt_q <= '0;
-79         		end else if (start_ok) begin
-           		         -2-  
-80         			npix_q   <= 17'(blk_w) * 17'(blk_h) * 17'd64;
-           			==>
-81         			mode_q   <= mode;
-82         			wr_cnt_q <= '0;
-83         		end else if (wr_req && wr_gnt) begin
-           		         -3-  
-84         			wr_cnt_q <= wr_cnt_q + 17'd1;
-           			==>
-85         		end
-           		MISSING_ELSE
-           		==>
-
-Branches:
-
--1- -2- -3- Status  
-1   -   -   Covered 
-0   1   -   Covered 
-0   0   1   Covered 
-0   0   0   Covered 
-
-
--------------------------------------------------------------------------------
-Assert Coverage for Module : wm_sva
-                 Total Attempted Percent Succeeded/Matched Percent 
-Assertions       22    22        100.00  22                100.00  
-Cover properties 9     9         100.00  9                 100.00  
-Cover sequences  0     0                 0                         
-Total            31    31        100.00  31                100.00  
-
-
-
--------------------------------------------------------------------------------
-
-Assertion Details
-
-Name                           Attempts Real Successes Failures Incomplete 
-p_busy_at_done                 2120166  365            0        0          
-p_busy_fall_only_after_done    2120166  365            0        0          
-p_busy_rise_only_after_start   2120166  739            0        0          
-p_cfg_err_only_after_bad_start 2120166  41             0        0          
-p_cfg_err_pulse                2120166  41             0        0          
-p_done_pulse                   2120166  365            0        0          
-p_done_within_16               2120166  368            0        0          
-p_illegal_no_busy_no_req       2120166  41             0        0          
-p_illegal_start_err            2120166  41             0        0          
-p_legal_start_busy             2120166  739            0        0          
-p_no_extra_write               2120166  580736         0        0          
-p_no_long_quiescence           2120166  42079          0        0          
-p_no_req_at_done               2120166  368            0        0          
-p_no_req_when_idle             2120166  14548          0        0          
-p_no_x_outputs                 2120166  2118872        0        0          
-p_rd_addr_in_image             2120166  1839926        0        0          
-p_rd_hold                      2120166  980212         0        0          
-p_reset_outputs_zero           2120166  1294           0        0          
-p_start_while_busy_ignored     2120166  2562           0        0          
-p_wr_addr_in_image             2120166  852093         0        0          
-p_wr_hold                      2120166  271357         0        0          
-p_write_count_at_done          2120166  368            0        0          
-
-
--------------------------------------------------------------------------------
-
-Cover Directives for Properties: Details
-
-Name               Attempts Matches Incomplete 
-c_bad_then_good    2120166  41      0          
-c_done_alg1        2120166  195     0          
-c_done_alg2        2120166  173     0          
-c_illegal_start    2120166  41      0          
-c_legal_start      2120166  742     0          
-c_rd_stall         2120166  980216  0          
-c_start_at_done    2120166  3       0          
-c_start_while_busy 2120166  2562    0          
-c_wr_stall         2120166  271357  0          
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.u_sva
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.28 100.00 100.00  96.41 --     100.00 100.00 
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.28 100.00 100.00  96.41 --     100.00 100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
- 99.28 100.00 100.00  96.41 --     100.00 100.00 wm_sva 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
---     --     --     --     --     --     --     tb_top 
-
-
-Subtrees :
-
-
-no children
-----------------
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
 Module : wm_factor
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
@@ -4165,7 +4340,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.97 100.00  98.40  95.44 100.00 100.00 100.00 
+ 98.53 100.00  96.83  94.94 100.00  99.39 100.00 
 
 
 Module : 
@@ -4184,7 +4359,7 @@ Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
  98.70 100.00  98.17  95.35 100.00 100.00 --     dut   
- 99.28 100.00 100.00  96.41 --     100.00 100.00 u_sva 
+ 95.10 100.00  92.98  91.58 --      90.91 100.00 u_sva 
 
 
 

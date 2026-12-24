@@ -1128,10 +1128,10 @@ Bins
 
 NAME COUNT  AT LEAST 
 many 1886   1        
-mid  20721  1        
-few  112414 1        
-one  100114 1        
-none 624575 1        
+mid  20722  1        
+few  112224 1        
+one  100423 1        
+none 624302 1        
 
 
 -------------------------------------------------------------------------------
@@ -1182,10 +1182,10 @@ Bins
 
 NAME COUNT  AT LEAST 
 many 1886   1        
-mid  20721  1        
-few  112414 1        
-one  100114 1        
-none 624575 1        
+mid  20722  1        
+few  112224 1        
+one  100423 1        
+none 624302 1        
 
 
 Group : tb_top.u_cov::cg_ports
@@ -1248,10 +1248,10 @@ no_request 0     Excluded
 Covered bins
 
 NAME       COUNT  AT LEAST 
-waiting    990802 1        
-both       369638 1        
-write_only 211098 1        
-read_only  490072 1        
+waiting    990273 1        
+both       369854 1        
+write_only 210785 1        
+read_only  489703 1        
 
 
 -------------------------------------------------------------------------------
@@ -1269,7 +1269,7 @@ User Defined Bins for cp_backpressure
 Bins
 
 NAME                        COUNT  AT LEAST 
-reads_paused_by_write_stall 156521 1        
+reads_paused_by_write_stall 158123 1        
 
 
 -------------------------------------------------------------------------------
@@ -1326,10 +1326,10 @@ no_request 0     Excluded
 Covered bins
 
 NAME       COUNT  AT LEAST 
-waiting    990802 1        
-both       369638 1        
-write_only 211098 1        
-read_only  490072 1        
+waiting    990273 1        
+both       369854 1        
+write_only 210785 1        
+read_only  489703 1        
 
 
 -------------------------------------------------------------------------------
@@ -1347,7 +1347,7 @@ User Defined Bins for cp_backpressure
 Bins
 
 NAME                        COUNT  AT LEAST 
-reads_paused_by_write_stall 156521 1        
+reads_paused_by_write_stall 158123 1        
 
 
 Group : tb_top.u_cov::cg_pixels
@@ -1405,7 +1405,7 @@ Bins
 
 NAME  COUNT  AT LEAST 
 white 19019  1        
-grey  806401 1        
+grey  806248 1        
 black 33967  1        
 
 
@@ -1425,7 +1425,7 @@ Bins
 
 NAME  COUNT  AT LEAST 
 full  144471 1        
-grey  536179 1        
+grey  536026 1        
 empty 178737 1        
 
 
@@ -1478,7 +1478,7 @@ Bins
 
 NAME  COUNT  AT LEAST 
 white 19019  1        
-grey  806401 1        
+grey  806248 1        
 black 33967  1        
 
 
@@ -1498,7 +1498,7 @@ Bins
 
 NAME  COUNT  AT LEAST 
 full  144471 1        
-grey  536179 1        
+grey  536026 1        
 empty 178737 1        
 
 
@@ -1555,11 +1555,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 855    1        
-mid  1124   1        
-few  32041  1        
-one  53347  1        
-none 493369 1        
+many 863    1        
+mid  1119   1        
+few  31977  1        
+one  53371  1        
+none 493309 1        
 
 
 -------------------------------------------------------------------------------
@@ -1609,11 +1609,11 @@ User Defined Bins for cp_len
 Bins
 
 NAME COUNT  AT LEAST 
-many 855    1        
-mid  1124   1        
-few  32041  1        
-one  53347  1        
-none 493369 1        
+many 863    1        
+mid  1119   1        
+few  31977  1        
+one  53371  1        
+none 493309 1        
 
 
 Group : tb_top.u_cov::cg_alg1
@@ -2337,10 +2337,10 @@ User Defined Bins for cp_phase
 Bins
 
 NAME           COUNT AT LEAST 
-computing      46    1        
-done_cycle     3     1        
-writes_pending 959   1        
-reads_pending  1554  1        
+computing      50    1        
+done_cycle     4     1        
+writes_pending 757   1        
+reads_pending  1760  1        
 
 
 -------------------------------------------------------------------------------
@@ -2390,9 +2390,9 @@ User Defined Bins for cp_phase
 Bins
 
 NAME           COUNT AT LEAST 
-computing      46    1        
-done_cycle     3     1        
-writes_pending 959   1        
-reads_pending  1554  1        
+computing      50    1        
+done_cycle     4     1        
+writes_pending 757   1        
+reads_pending  1760  1        
 
 

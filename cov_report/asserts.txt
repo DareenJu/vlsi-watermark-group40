@@ -3,23 +3,23 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total          22          9         0
-Category 0     22          9         0
+Total          23          9         0
+Category 0     23          9         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total          22          9         0
-Severity 0     22          9         0
+Total          23          9         0
+Severity 0     23          9         0
 
 -------------------------------------------------------------------------------
 
 Summary for Assertions
                  NUMBER PERCENT
-Total Number         22  100.00
+Total Number         23  100.00
 Uncovered             0    0.00
-Success              22  100.00
+Success              23  100.00
 Failure               0    0.00
 Incomplete            0    0.00
 Without Attempts      0    0.00
@@ -38,28 +38,29 @@ Detail Report for Assertions
 
 Assertions Success:
                  ASSERTIONS                 CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-tb_top.u_sva.p_busy_at_done                        0        0  2120166            365        0          0
-tb_top.u_sva.p_busy_fall_only_after_done           0        0  2120166            365        0          0
-tb_top.u_sva.p_busy_rise_only_after_start          0        0  2120166            739        0          0
-tb_top.u_sva.p_cfg_err_only_after_bad_start        0        0  2120166             41        0          0
-tb_top.u_sva.p_cfg_err_pulse                       0        0  2120166             41        0          0
-tb_top.u_sva.p_done_pulse                          0        0  2120166            365        0          0
-tb_top.u_sva.p_done_within_16                      0        0  2120166            368        0          0
-tb_top.u_sva.p_illegal_no_busy_no_req              0        0  2120166             41        0          0
-tb_top.u_sva.p_illegal_start_err                   0        0  2120166             41        0          0
-tb_top.u_sva.p_legal_start_busy                    0        0  2120166            739        0          0
-tb_top.u_sva.p_no_extra_write                      0        0  2120166         580736        0          0
-tb_top.u_sva.p_no_long_quiescence                  0        0  2120166          42079        0          0
-tb_top.u_sva.p_no_req_at_done                      0        0  2120166            368        0          0
-tb_top.u_sva.p_no_req_when_idle                    0        0  2120166          14548        0          0
-tb_top.u_sva.p_no_x_outputs                        0        0  2120166        2118872        0          0
-tb_top.u_sva.p_rd_addr_in_image                    0        0  2120166        1839926        0          0
-tb_top.u_sva.p_rd_hold                             0        0  2120166         980212        0          0
-tb_top.u_sva.p_reset_outputs_zero                  0        0  2120166           1294        0          0
-tb_top.u_sva.p_start_while_busy_ignored            0        0  2120166           2562        0          0
-tb_top.u_sva.p_wr_addr_in_image                    0        0  2120166         852093        0          0
-tb_top.u_sva.p_wr_hold                             0        0  2120166         271357        0          0
-tb_top.u_sva.p_write_count_at_done                 0        0  2120166            368        0          0
+tb_top.u_sva.p_busy_at_done                        0        0  2119171            365        0          0
+tb_top.u_sva.p_busy_fall_only_after_done           0        0  2119171            365        0          0
+tb_top.u_sva.p_busy_rise_only_after_start          0        0  2119171            739        0          0
+tb_top.u_sva.p_cfg_err_only_after_bad_start        0        0  2119171             41        0          0
+tb_top.u_sva.p_cfg_err_pulse                       0        0  2119171             41        0          0
+tb_top.u_sva.p_done_pulse                          0        0  2119171            365        0          0
+tb_top.u_sva.p_done_within_16                      0        0  2119171            368        0          0
+tb_top.u_sva.p_illegal_no_busy_no_req              0        0  2119171             41        0          0
+tb_top.u_sva.p_illegal_start_err                   0        0  2119171             41        0          0
+tb_top.u_sva.p_legal_start_busy                    0        0  2119171            739        0          0
+tb_top.u_sva.p_no_extra_write                      0        0  2119171         580639        0          0
+tb_top.u_sva.p_no_long_quiescence                  0        0  2119171        2117877        0          0
+tb_top.u_sva.p_no_req_at_done                      0        0  2119171            368        0          0
+tb_top.u_sva.p_no_req_when_idle                    0        0  2119171          14549        0          0
+tb_top.u_sva.p_no_x_outputs                        0        0  2119171        2117877        0          0
+tb_top.u_sva.p_rd_addr_in_image                    0        0  2119171        1837451        0          0
+tb_top.u_sva.p_rd_hold                             0        0  2119171         977890        0          0
+tb_top.u_sva.p_reset_outputs_zero                  0        0  2119171           1294        0          0
+tb_top.u_sva.p_run_ends                            0        0  2119171        2102960        0          0
+tb_top.u_sva.p_start_while_busy_ignored            0        0  2119171           2571        0          0
+tb_top.u_sva.p_wr_addr_in_image                    0        0  2119171         853559        0          0
+tb_top.u_sva.p_wr_hold                             0        0  2119171         272919        0          0
+tb_top.u_sva.p_write_count_at_done                 0        0  2119171            368        0          0
 
 -------------------------------------------------------------------------------
 
@@ -67,14 +68,14 @@ Detail Report for Cover Properties
 
 Cover Properties Matches:
         COVER PROPERTIES        CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-tb_top.u_sva.c_bad_then_good           0        0  2120166      41          0
-tb_top.u_sva.c_done_alg1               0        0  2120166     195          0
-tb_top.u_sva.c_done_alg2               0        0  2120166     173          0
-tb_top.u_sva.c_illegal_start           0        0  2120166      41          0
-tb_top.u_sva.c_legal_start             0        0  2120166     742          0
-tb_top.u_sva.c_rd_stall                0        0  2120166  980216          0
-tb_top.u_sva.c_start_at_done           0        0  2120166       3          0
-tb_top.u_sva.c_start_while_busy        0        0  2120166    2562          0
-tb_top.u_sva.c_wr_stall                0        0  2120166  271357          0
+tb_top.u_sva.c_bad_then_good           0        0  2119171      41          0
+tb_top.u_sva.c_done_alg1               0        0  2119171     195          0
+tb_top.u_sva.c_done_alg2               0        0  2119171     173          0
+tb_top.u_sva.c_illegal_start           0        0  2119171      41          0
+tb_top.u_sva.c_legal_start             0        0  2119171     742          0
+tb_top.u_sva.c_rd_stall                0        0  2119171  977894          0
+tb_top.u_sva.c_start_at_done           0        0  2119171       4          0
+tb_top.u_sva.c_start_while_busy        0        0  2119171    2571          0
+tb_top.u_sva.c_wr_stall                0        0  2119171  272920          0
 
 
