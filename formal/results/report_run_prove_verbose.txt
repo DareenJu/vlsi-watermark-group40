@@ -14,8 +14,8 @@
      - # found        : 4
 
    > Disabled
-     - # found        : 29
-     - # assert       : 20
+     - # found        : 30
+     - # assert       : 21
      - # cover        : 9
 
 
@@ -29,12 +29,12 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - update_time   : 12:11:34 - Dec 23
-      - elapsed_time  : 00:00:45
-      - converge_time : 00:00:43
-      - location      : formal/wm_helpers_run.sv:202
-      - engine        : e2
-      - safe_depth    : 46
+      - update_time   : 15:11:28 - Dec 24
+      - elapsed_time  : 00:06:42
+      - converge_time : 00:06:39
+      - location      : formal/wm_helpers_run.sv:219
+      - engine        : rp1
+      - safe_depth    : 110
 
 
    > Constraint
@@ -51,7 +51,7 @@
       - language      : SVA
       - type          : assume
       - usage         : assume
-      - location      : tb/wm_sva.sv:241
+      - location      : tb/wm_sva.sv:288
 
      > ID: [3] constrained 
       - name          : wm_top.u_sva.a_start_pulse
@@ -59,26 +59,27 @@
       - language      : SVA
       - type          : assume
       - usage         : assume
-      - location      : tb/wm_sva.sv:245
+      - location      : tb/wm_sva.sv:292
       - vacuity_engine: rf1
+      - vacuity_safe_depth: 0
       - vacuity_depth : 1
 
-     > ID: [33] constrained 
-      - name          : constant_33
+     > ID: [34] constrained 
+      - name          : constant_34
       - type          : constconstraint
       - expression    : rst_n==1
       - usage         : assume
 
 
    > Disabled
-     # Disabled: 29
+     # Disabled: 30
      > ID: [13] not_run 
       - name          : wm_top.u_sva.p_busy_at_done
       - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:190
+      - location      : tb/wm_sva.sv:227
 
      > ID: [14] not_run 
       - name          : wm_top.u_sva.p_busy_fall_only_after_done
@@ -86,7 +87,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:195
+      - location      : tb/wm_sva.sv:232
 
      > ID: [15] not_run 
       - name          : wm_top.u_sva.p_busy_rise_only_after_start
@@ -94,7 +95,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:108
+      - location      : tb/wm_sva.sv:145
 
      > ID: [16] not_run 
       - name          : wm_top.u_sva.p_cfg_err_only_after_bad_start
@@ -102,7 +103,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:123
+      - location      : tb/wm_sva.sv:160
 
      > ID: [17] not_run 
       - name          : wm_top.u_sva.p_cfg_err_pulse
@@ -110,7 +111,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:129
+      - location      : tb/wm_sva.sv:166
 
      > ID: [18] not_run 
       - name          : wm_top.u_sva.p_done_pulse
@@ -118,7 +119,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:185
+      - location      : tb/wm_sva.sv:222
 
      > ID: [19] not_run 
       - name          : wm_top.u_sva.p_done_within_16
@@ -126,7 +127,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:205
+      - location      : tb/wm_sva.sv:242
 
      > ID: [20] not_run 
       - name          : wm_top.u_sva.p_illegal_no_busy_no_req
@@ -134,7 +135,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:118
+      - location      : tb/wm_sva.sv:155
 
      > ID: [21] not_run 
       - name          : wm_top.u_sva.p_illegal_start_err
@@ -142,7 +143,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:113
+      - location      : tb/wm_sva.sv:150
 
      > ID: [22] not_run 
       - name          : wm_top.u_sva.p_legal_start_busy
@@ -150,7 +151,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:103
+      - location      : tb/wm_sva.sv:140
 
      > ID: [23] not_run 
       - name          : wm_top.u_sva.p_no_extra_write
@@ -158,15 +159,14 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:171
+      - location      : tb/wm_sva.sv:208
 
      > ID: [24] not_run 
       - name          : wm_top.u_sva.p_no_long_quiescence
-      - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:218
+      - location      : tb/wm_sva.sv:258
 
      > ID: [25] not_run 
       - name          : wm_top.u_sva.p_no_req_at_done
@@ -174,7 +174,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:210
+      - location      : tb/wm_sva.sv:247
 
      > ID: [26] not_run 
       - name          : wm_top.u_sva.p_no_req_when_idle
@@ -182,7 +182,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:200
+      - location      : tb/wm_sva.sv:237
 
      > ID: [27] not_run 
       - name          : wm_top.u_sva.p_rd_addr_in_image
@@ -190,7 +190,7 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:144
+      - location      : tb/wm_sva.sv:181
 
      > ID: [28] not_run 
       - name          : wm_top.u_sva.p_rd_hold
@@ -198,102 +198,110 @@
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:157
+      - location      : tb/wm_sva.sv:194
 
      > ID: [29] not_run 
+      - name          : wm_top.u_sva.p_run_ends
+      - vacuity       : not_run
+      - language      : SVA
+      - type          : assert
+      - usage         : assert
+      - location      : tb/wm_sva.sv:265
+
+     > ID: [30] not_run 
       - name          : wm_top.u_sva.p_start_while_busy_ignored
       - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:136
+      - location      : tb/wm_sva.sv:173
 
-     > ID: [30] not_run 
+     > ID: [31] not_run 
       - name          : wm_top.u_sva.p_wr_addr_in_image
       - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:148
+      - location      : tb/wm_sva.sv:185
 
-     > ID: [31] not_run 
+     > ID: [32] not_run 
       - name          : wm_top.u_sva.p_wr_hold
       - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:166
+      - location      : tb/wm_sva.sv:203
 
-     > ID: [32] not_run 
+     > ID: [33] not_run 
       - name          : wm_top.u_sva.p_write_count_at_done
       - vacuity       : not_run
       - language      : SVA
       - type          : assert
       - usage         : assert
-      - location      : tb/wm_sva.sv:176
+      - location      : tb/wm_sva.sv:213
 
      > ID: [4] not_run 
       - name          : wm_top.u_sva.c_bad_then_good
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:283
+      - location      : tb/wm_sva.sv:330
 
      > ID: [5] not_run 
       - name          : wm_top.u_sva.c_done_alg1
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:287
+      - location      : tb/wm_sva.sv:334
 
      > ID: [6] not_run 
       - name          : wm_top.u_sva.c_done_alg2
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:288
+      - location      : tb/wm_sva.sv:335
 
      > ID: [7] not_run 
       - name          : wm_top.u_sva.c_illegal_start
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:280
+      - location      : tb/wm_sva.sv:327
 
      > ID: [8] not_run 
       - name          : wm_top.u_sva.c_legal_start
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:279
+      - location      : tb/wm_sva.sv:326
 
      > ID: [9] not_run 
       - name          : wm_top.u_sva.c_rd_stall
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:285
+      - location      : tb/wm_sva.sv:332
 
      > ID: [10] not_run 
       - name          : wm_top.u_sva.c_start_at_done
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:282
+      - location      : tb/wm_sva.sv:329
 
      > ID: [11] not_run 
       - name          : wm_top.u_sva.c_start_while_busy
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:281
+      - location      : tb/wm_sva.sv:328
 
      > ID: [12] not_run 
       - name          : wm_top.u_sva.c_wr_stall
       - language      : SVA
       - type          : cover
       - usage         : cover
-      - location      : tb/wm_sva.sv:286
+      - location      : tb/wm_sva.sv:333
 
 
 
