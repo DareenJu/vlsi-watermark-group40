@@ -35,7 +35,7 @@ for name in $(python3 -I "$mk" --list | awk '$2 == "formal" {print $1}'); do
 	cp -r "$repo" "$dir"
 	rm -rf "$dir/vcst_rtdb" "$dir"/formal/results/report_* "$dir"/formal/results/vcf_*.log
 	python3 -I "$mk" "$name" "$dir" || { echo "skipping $name"; continue; }
-	(cd "$dir" && env WM_FV_TIME=30M qsub -V -cwd -q normal -b y -j y \
+	(cd "$dir" && env WM_FV_TIME=30M WM_FV_QUIET=64 qsub -V -cwd -q normal -b y -j y \
 		-o formal/results/vcf_mut.log vcf -f formal/run_fpv.tcl)
 done
 qstat

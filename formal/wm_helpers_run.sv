@@ -1,12 +1,13 @@
 // wm_helpers_run.sv - Second formal-only lemma: the bookkeeping of a whole run (h_run).
 //
-// Needed for the four properties that stay inconclusive at full size, because a run is up to
+// Needed for p_run_ends and the four properties that stay inconclusive at full size, because a run is up to
 // 65,536 pixels long: p_no_extra_write, p_write_count_at_done, p_done_within_16 and
 // p_no_long_quiescence. h_run says, for every state of the controller:
 //   - pixels: the in-flight counter equals the pixels in the pipeline plus the result buffer;
 //   - position: the write position in the image equals the checker's count of accepted writes,
 //     and the read position is exactly the in-flight pixels ahead of it;
 //   - reads: algorithm 1 reads every pixel once, algorithm 2 twice (rd_cnt_q);
+//   - work: the cycles of a run that are not a wait for a grant are limited by its transfers;
 //   - time: the number of cycles since the last request (quiet_q) is at most 21, step by step
 //     through the factor unit and the divider.
 // One step of the clock keeps it true, so it can be proven by induction at every image size.
@@ -14,7 +15,7 @@
 // Flow (run_fpv.tcl, WM_FV_HELPERS):
 //   1. prove     : h_inv (wm_helpers.sv)                      - proven 22 Dec
 //   2. prove_run : h_inv assumed, h_run asserted              - must come out PROVEN
-//   3. assume_run: h_inv and h_run assumed, the four properties and h_run_ends asserted
+//   3. assume_run: h_inv and h_run assumed, the five properties and h_run_ends asserted
 // Step 3 is sound only because steps 1 and 2 are full proofs.
 //
 // Internal signals, so formal only, like wm_helpers.sv. The RTL is not changed.
@@ -32,6 +33,8 @@ module wm_helpers_run (
 	input logic [5:0]  h,
 	input logic [16:0] npix_q,        // wm_sva: pixels of the image
 	input logic [16:0] wr_cnt_q,      // wm_sva: accepted writes
+	input logic [10:0] sva_quiet_q,   // wm_sva: quiet cycles in a row
+	input logic [22:0] work_q,        // wm_sva: cycles of the run not spent waiting for a grant
 	// controller
 	input logic [2:0]  state,
 	input logic [3:0]  in_flight,
@@ -186,7 +189,21 @@ module wm_helpers_run (
 		endcase
 	end
 
-	assign run_inv = state_ok && (rd_valid == acc_q) &&
+	// Work done so far: every cycle that is not a wait has a transfer or is quiet. Quiet cycles: at
+	// most 4 before a pixel is written (drain_q) and 21 per block for the factors (calc_n blocks).
+	logic [2:0]  drain_q;
+	logic [22:0] work_max;
+	logic [10:0] calc_n;
+
+	assign drain_q = (buf_cnt != 4'd0) ? 3'd4 : (state == WritePixel || state == DrainBlock) ? quiet_q[2:0] : 3'd0;
+	assign calc_n  = (state == ReadBlock || state == CalcFactor) ? wblk :
+	                 (state == WriteBlock || state == DrainBlock) ? wblk + 11'd1 :
+	                 (state == DisplayImage) ? nblk : 11'd0;
+	assign work_max = {5'd0, rd_cnt_q} + 23'd5 * {6'd0, wr_cnt_q} + {20'd0, drain_q} + 23'd21 * {12'd0, calc_n} +
+	                  ((state == CalcFactor) ? {17'd0, quiet_q} : 23'd0);
+
+	assign run_inv = state_ok && (sva_quiet_q == {5'd0, quiet_q}) &&
+	                 (!busy || (work_q <= work_max && {1'b0, npix_q} == npix)) && (rd_valid == acc_q) &&
 	                 (busy == (state != Init)) && (done == (state == DisplayImage)) &&
 	                 (!busy || (w != 6'd0 && h != 6'd0));
 
@@ -220,6 +237,8 @@ bind wm_top wm_helpers_run u_run (
 	.h         (cfg_blk_h),
 	.npix_q    (u_sva.npix_q),
 	.wr_cnt_q  (u_sva.wr_cnt_q),
+	.sva_quiet_q (u_sva.quiet_q),
+	.work_q    (u_sva.work_q),
 	.state     (u_controller.state_q),
 	.in_flight (u_controller.in_flight_q),
 	.rd_px     (u_rd_addr_gen.px_q),

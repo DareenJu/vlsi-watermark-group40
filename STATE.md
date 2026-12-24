@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 23 Dec 2026, 16:30)
+# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:30)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -74,13 +74,18 @@ checked in random sim (3M cycles, 0 failures; a wrong version fails). Written up
 - Simulation (VCS, 23 Dec): 16/16 caught, correct RTL passes (logs/planted_bugs.txt). The 3 data bugs
   are seen only by the scoreboard.
 
-## Next (in order)
-1-3. DONE 23 Dec (final regression 14/14, lemma reports, report numbers). Do not change tb/ or rtl/ any more.
-4. Google Doc: paste the draft and the plan tables, both read it, export stageB.pdf to the repo root,
-   commit.
-5. Rerun the VCS regression if `tb/` changed since the last one (`STATUS.md` task 7), commit the results.
-6. `bash make_submission.sh` (check the archive name against Moodle), then run the unpacked copy on
-   micron as it prints. Target 26 Dec, submit 27 Dec.
+## Next (in order) - after the check against the Stage B PDF, 24 Dec
+What changed on 24 Dec: p_no_long_quiescence limit 32 -> 1024 (a slower correct design failed every test); new p_run_ends
+(liveness as a ports-only safety property); reset away from the clock edge; a missing image no longer stops the run;
+archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 14/14
+(docs/evidence/other_design), both lemmas and all run properties inductive at full size (Yosys + Z3).
+1. micron: `git pull`, `verif`, `bash tb/run.sh`, then `bash formal/mutants/run_sim.sh`.
+2. micron: `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
+   `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
+3. Copy the reports into formal/results/, fill the **[final run]** marks of the report.
+4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics
+   (Section 8.1), both read it, export stageB.pdf to the repo root, commit.
+5. `bash make_submission.sh`, run the unpacked copy on micron. Target 26 Dec, submit 27 Dec.
 
 ## Server notes
 - Connect: TAU VPN, then `ssh <TAU username>@micron-x04.eng.tau.ac.il` (full name needed).

@@ -30,6 +30,8 @@
 #     setenv WM_FV_HELPERS prove_run   ... tag run_prove: h_inv assumed, proves only h_run.
 #     setenv WM_FV_HELPERS assume_run  ... tag full_run : h_inv and h_run assumed, proves the four
 #                                          properties and h_run_ends.
+#     setenv WM_FV_HELPERS live        ... tag live_full: both assumed, unbounded liveness with fair
+#                                          grants, every legal size.
 #     Or: bash formal/launch.sh run
 #   Or simply: bash formal/launch.sh helpers   (both at once; step 2 counts only if step 1 is proven)
 #
@@ -84,7 +86,13 @@ if {[info exists ::env(WM_FV_HELPERS)]} {
 		set tag   full_run
 		set files "$files formal/wm_helpers_run.sv"
 		set extra "$extra +define+WM_HLP_ASSUME +define+WM_HLP_RUN_ASSUME"
-		set only  "p_no_extra_write p_write_count_at_done p_done_within_16 p_no_long_quiescence h_run_ends"
+		set only  "p_no_extra_write p_write_count_at_done p_done_within_16 p_no_long_quiescence p_run_ends h_run_ends"
+	} elseif {$::env(WM_FV_HELPERS) eq "live"} {
+		# unbounded liveness, every legal size, request fairness, both lemmas assumed
+		set tag   live_full
+		set files "$files formal/wm_helpers_run.sv formal/wm_live.sv formal/wm_live_bind.sv"
+		set extra "$extra +define+WM_HLP_ASSUME +define+WM_HLP_RUN_ASSUME +define+WM_LIVE_FULL"
+		set only  "p_busy_progress p_liveness_start_done"
 	} else {
 		set tag   helpers_prove
 		set only  "h_inv"
@@ -96,6 +104,11 @@ if {[info exists ::env(WM_FV_TIME)]} {
 if {[info exists ::env(WM_FV_ONLY)]} {
 	set only $::env(WM_FV_ONLY)
 	set tag "${tag}_only_[join $::env(WM_FV_ONLY) _]"
+}
+# WM_FV_QUIET = n: limit of p_no_long_quiescence (default 1024). Planted bugs use 64, so a deadlock is
+# found within the 30-minute runs; our design never needs more than 21 (lemma h_run).
+if {[info exists ::env(WM_FV_QUIET)]} {
+	set extra "$extra +define+WM_QUIET_MAX=$::env(WM_FV_QUIET)"
 }
 puts "run_fpv: tag=$tag limit=$limit files=$files defines=$extra"
 

@@ -1,6 +1,9 @@
 # Stage B report (draft)
 
-Final text for the shared Google Doc; all numbers are from the final runs of 23 Dec 2026. The verification plan tables are in
+**Cover (required by Section 8.1):** Group 40, variant 7. Noor Mahameed, ID [fill in]; Dareen Jubran, ID [fill in].
+Final workspace: `/project/verif/users/dareenjubran/ws/vlsi-watermark-group40` [check that the TA can read it].
+
+Final text for the shared Google Doc; the numbers are from the runs of 23 Dec 2026. Places marked **[final run]** wait for the runs after the changes of 24 Dec. The verification plan tables are in
 `docs/verification_plan.md` and go into the document as they are.
 
 ---
@@ -57,7 +60,8 @@ in formal (attached with `bind`). Each rule of Section 4.2 has at least one prop
 | p_no_req_when_idle | 6 | no request while busy = 0 | yes | yes |
 | p_done_within_16 | 6 | done at most 16 cycles after the last accepted write | yes | yes |
 | p_no_req_at_done | 6 | no request in the done cycle | yes | yes |
-| p_no_long_quiescence | 6 | a busy chip with no request asks again or finishes within 32 cycles (no internal deadlock) | yes | yes |
+| p_no_long_quiescence | 6 | a busy chip is never 1024 cycles in a row without a request or done (no internal deadlock) | yes | yes |
+| p_run_ends | 6 | the cycles of a run that are not spent waiting for a grant are at most 64 per pixel + 4096: every run ends | yes | yes |
 | p_no_x_outputs | 1-5 | after reset the control outputs are never X/Z, nor the address and data of a request | yes | - (2) |
 | p_liveness_start_done | 6 | every accepted start ends with done | watchdog | yes (`wm_live.sv`) |
 | p_done_bounded | 6 | done within N cycles if grants come within K cycles | - | yes (`wm_live.sv`) |
@@ -83,7 +87,7 @@ use only the ports of `wm_top` (B.3). The environment assumptions are rules of t
 - `start` is a one-cycle pulse;
 - liveness task only: every pending read or write request is eventually granted (6.3).
 
-Safety and liveness are separate tasks. The safety task (`tb/wm_sva.sv`, 20 properties in
+Safety and liveness are separate tasks. The safety task (`tb/wm_sva.sv`, 21 properties in
 formal) has no fairness assumption, so its results hold for any grant behaviour. The liveness
 task (`formal/wm_live.sv`) adds the fairness it needs. Further runs restrict the accepted image
 size or the algorithm to study proof convergence; illegal starts stay unrestricted in all runs.
@@ -93,17 +97,24 @@ formal; the result of each run is below.
 
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
-| Safety, without lemmas | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
+| Safety, ports only, no lemma | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
 | Four run properties and h_run_ends, with the second lemma | all legal sizes | 5 (+ lemma) | 5 + lemma | 0 | 0 |
-| **All safety properties, combined** | **all legal sizes** | **20** | **20** | **0** | **0** |
+| **All safety properties, combined** | **all legal sizes** | **21** | **[final run]** | | **0** |
+| Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | **[final run]** | | |
 | Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
 | Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
 | Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
 | Liveness, unbounded | one block, fair grants | 2 | 0 | 2 | 0 |
 | Liveness, bounded | one block, grants within 2 cycles | 1 | 0 | 1 (550) | 0 |
 
-No property was falsified in any run.
+No property was falsified in any run. **[final run: the rows with 20 properties are from the version before
+24 Dec, when p_run_ends did not exist and p_no_long_quiescence had a limit of 32; replace them with the new
+reports: full, small, full_run, live_full]**
+
+**Ports only (B.3).** All properties, including p_run_ends, use only the ports of `wm_top`. The two lemmas
+are not properties of the interface but steps of the proof: they look at internal registers, are used only in
+formal, and are themselves proven. Without them the ports-only result at full size is the first row.
 
 **Proof convergence.** The properties that depend on address progression, on counting the
 writes, or on the end of a run did not converge at full size on their own within the time given. A
@@ -136,9 +147,10 @@ searching deeper cannot settle them. The lemma `h_run` (`formal/wm_helpers_run.s
 the controller exactly: the in-flight counter equals the pixels in the pipeline plus the buffer;
 the write position equals the number of accepted writes; the read position is ahead of it by the
 in-flight pixels; and the time without a request is followed step by step through the factor unit
-and the divider (at most 21 cycles). One clock step preserves it, so it is provable by induction
+and the divider (at most 21 cycles). It also bounds the work of a run by its reads, writes and blocks, which
+proves p_run_ends. One clock step preserves it, so it is provable by induction
 for every image size. As before, VC Formal first proved `h_run` with `h_inv` assumed, and then the four
-properties and `h_run_ends` with both assumed (all proven, the properties non-vacuous). **With this, all 20 safety
+properties and `h_run_ends` with both assumed (all proven, the properties non-vacuous). **With this, all safety
 properties are proven for every legal image size.** The first version of the lemma was refused by the prover, because
 three of its own sums could overflow; that was corrected in the lemma, not in the RTL. As a check
 that it is not trivially true, it fails on four of our planted bugs, and with the bound 20 instead
@@ -152,15 +164,18 @@ The deadline is chosen from the design: about 155 cycles without stalls (longest
 factor unit with a division) plus (128 reads + 64 writes) × 2 cycles of grant wait = 539,
 rounded up to 550. Both stayed inconclusive with no violation; the bounded one was explored to
 the full 550-cycle depth. The bounded form would not replace the unbounded requirement: it
-says nothing about longer stalls. Separately, p_no_long_quiescence checks bounded progress
-when the chip has no request pending (a run cannot stop silently for more than 32 cycles); it
-is a check of internal progress, not a proof of liveness on its own. Together with the second lemma
-it gives an argument for every image size: a run makes at most W·H writes and 2·W·H reads
-(`h_run_ends`), a request is held until it is granted (p_rd_hold, p_wr_hold), and there are never
-more than 21 cycles without a request. If every request is eventually granted, the run must
-therefore reach `done`. This last step is our reasoning on top of the proven properties, not a
-result of the tool. It is about runs without a reset: formal holds rst_n = 1 after the reset state, and a
-reset ends a run on purpose (checked in simulation).
+says nothing about longer stalls. Separately, p_no_long_quiescence checks
+that the chip never stops silently.
+
+**The end of every run, proven at every size.** `p_run_ends` turns liveness into a safety property that the
+tool can prove. It counts the cycles of a run in which the chip is *not* just waiting for a grant, and
+says that this count is limited by the size of the image. If a run never reached `done`, one of two things
+would have to happen: the count grows without end, which p_run_ends excludes; or the chip waits forever for a
+grant, which Section 6.3 excludes, because a request is held until it is granted (p_rd_hold, p_wr_hold) and every
+request is granted in the end. So every accepted start ends with `done`, for every legal size and every grant pattern
+of the spec. This is about runs without a reset: formal holds rst_n = 1 after the reset state, and a reset
+ends a run on purpose (checked in simulation). The limit (64 cycles per pixel + 4096) is far above what our design needs
+(about 8 per pixel), because the spec sets no speed.
 
 **Every pixel exactly once.** The write count alone does not show this: a design could write one
 address twice and skip another. In simulation the scoreboard keeps one bit per pixel. In formal it
@@ -205,6 +220,10 @@ both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 - **A planted bug improved the testbench.** `cfg_err_when_busy` was first missed in simulation:
   the driver sent only legal starts while the chip was busy. It now sends legal and illegal ones.
 
+- **No false alarms on another correct design.** The environment must pass a correct design, and that design
+  need not work like ours. We wrote a second, behavioural `wm_top` that follows the spec in a very different way (one read
+  at a time, blocks and pixels in reverse order, repeated reads, `cfg_err` after 2 cycles, `done` after 16, and
+  300 or 900 cycles of computation per block). It passes 14 of 14 tests (Verilator, `docs/evidence/other_design/`).
 - **Automatic mutation** (`docs/evidence/auto_mutate_results.txt`)**.** Besides the bugs we chose, a script changed one operator or constant of the
   RTL at a random place, 144 times in the code that is in use, and ran the regression on each
   (Verilator). 121 were caught. We reviewed the other 23. For 22 the output does not change, or a
@@ -299,6 +318,15 @@ difference from the exact result is 1. The regression accepted 742 starts:
 368 runs completed and 374 were interrupted by a reset on purpose. It also had 41 refused starts and
 580,736 pixel checks.
 
+### 5.5 Key prints
+
+**[final run: paste the last 20 lines of logs/run_job.log here (the 14 TEST lines, TOTAL, SVA errors, Scoreboard errors), and
+one Verdi waveform of a short run: start, busy, reads, writes, done]**
+
+### 5.6 Schematic view of the design
+
+**[paste the hierarchical and flattened schematics from the Stage A report: the RTL has not changed]**
+
 ---
 
 ## 6. Coverage results
@@ -386,6 +414,8 @@ have reported a fault of these kinds.
 | 6 | An arithmetic error in the divider or in one entry of the e^-q table could pass, because most blocks that use the division are black, where alpha_k has no effect | automatic mutation: single operators and constants of the RTL changed at random | the test `level_sweep` |
 | 7 | The PASS line of a test counted scoreboard errors but not failed assertions: a design with a fault that only an assertion sees could print PASS | external review; confirmed with a design that broke only the write hold rule (9,340 assertion errors and PASS) | assertion failures are counted and fail the test |
 | 8 | Random refused configurations never had an illegal image size, only the directed ones did | external review | separate size distribution for refused configurations |
+| 9 | p_no_long_quiescence allowed only 32 cycles without a request. That fits our design but is not a rule of the spec, so a slower correct design failed every test | the second correct design described in Section 4 | the limit is 1024, and p_run_ends checks that a run ends |
+| 10 | Reset changed at the clock edge; Section 6.4 says that it changes away from it | comparison with the spec | reset changes 3 ns after the edge |
 
 Problems 2 to 8 have the same lesson: all tests passed while they existed. Only the planted bugs, the mutations, a review and
 the coverage report showed that a situation was not being tested.

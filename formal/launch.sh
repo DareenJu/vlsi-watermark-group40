@@ -12,7 +12,8 @@
 #   bash formal/launch.sh helpers     helper invariant: prove h_inv; and with h_inv assumed,
 #                                     the two address properties (2 runs, 6 h each)
 #   bash formal/launch.sh run         second lemma: prove h_run; and with it assumed, the four
-#                                     counting/time properties (2 runs, 6 h each)
+#                                     counting/time properties, p_run_ends, and the unbounded
+#                                     liveness at full size (3 runs, 6 h each)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -54,7 +55,8 @@ case "${1:-}" in
 	helpers) submit helpers_prove WM_FV_HELPERS=prove
 	       submit full_hlp      WM_FV_HELPERS=assume ;;
 	run)   submit run_prove     WM_FV_HELPERS=prove_run
-	       submit full_run      WM_FV_HELPERS=assume_run ;;
+	       submit full_run      WM_FV_HELPERS=assume_run
+	       submit live_full     WM_FV_HELPERS=live ;;
 	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers|run"; exit 1 ;;
 esac
 qstat

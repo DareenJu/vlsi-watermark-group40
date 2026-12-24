@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 23 Dec 2026, 16:30)
+# STATUS - whole project, group 40 (updated 24 Dec 2026, 15:30)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -24,7 +24,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Formal | all 20 safety properties proven at full size; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
-| B | VCS regression, final | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
+| B | VCS regression, 23 Dec (rerun needed, see below) | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
 | B | Code coverage (same run) | total 99.12: line, branch, FSM, assertions 100; condition 98.40; toggle 95.44 | `cov_report/` |
 | B | Golden model comparison | reference model identical on 1,772,608 pixels, chip at most 1 off | `docs/evidence/golden_results.txt` |
 | B | Report text, sections 1-7 | final text, ready for the Google Doc | `docs/stageB_report_draft.md` |
@@ -86,10 +86,12 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
-| 2 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
-| 3 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
-| 4 | Submit on Moodle, 27 Dec | Dareen |
+| 1 | Rerun regression, planted bugs and formal after the changes of 24 Dec (commands in `STATE.md`) | Dareen |
+| 2 | Fill the **[final run]** marks, add waveform or key prints and schematics to the report (required by Section 8.1) | Dareen |
+| 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
+| 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
+| 5 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
+| 6 | Submit on Moodle, 27 Dec | Dareen |
 
 ### Stage C - not started
 - [ ] Read the Stage C instructions on Moodle and list the deliverables here

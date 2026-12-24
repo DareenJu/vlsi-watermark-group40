@@ -91,8 +91,8 @@ Notation: W = 8·blk_w, H = 8·blk_h. "Accepted start" = `start && !busy && lega
 | K19 | Done latency | last write accepted | `done` within 1–16 cycles | every run | SVA `p_done_within_16` |
 | K19b | No request at done | `done` = 1 | `rd_req` = `wr_req` = 0 in that cycle | every run | SVA `p_no_req_at_done` |
 | K20 | Quiet when idle | `busy` = 0 | no `rd_req`, no `wr_req` (so none after done) | between runs, after cfg_err | SVA `p_no_req_when_idle` |
-| K20b | No internal deadlock | busy, not done, no request | a request or done within 32 cycles (longest gap: 21 cycles, the factor unit with a division, proven by the lemma `h_run`) | every run, flat dark/bright blocks for the division | SVA `p_no_long_quiescence` |
-| K21 | Liveness | accepted start | `done` eventually (fair grants assumed) | every run | formal task `formal/wm_live.sv`: `p_liveness_start_done` and `p_busy_progress` (unbounded), `p_done_bounded` (grants within K); in simulation a watchdog timeout |
+| K20b | No internal deadlock | busy, not done, no request | never 1024 cycles in a row like this (the spec sets no speed; our design: at most 21) | every run, flat dark/bright blocks for the division | SVA `p_no_long_quiescence` |
+| K21 | Liveness | accepted start | `done` eventually (fair grants assumed) | every run | SVA `p_run_ends`: the cycles not spent waiting for a grant are at most 64 per pixel + 4096 (simulation and formal); formal task `formal/wm_live.sv`: `p_liveness_start_done` and `p_busy_progress` (unbounded), `p_done_bounded` (grants within K); in simulation a watchdog timeout |
 | K22 | Recovery after reset | reset while busy | the next run passes K1–K21 | C20 | scoreboard drops the aborted run |
 | K23 | No unknown outputs | every cycle after reset | control outputs, and the address and data of a request, are never X or Z | every test (simulation only: formal has no X) | SVA `p_no_x_outputs` |
 

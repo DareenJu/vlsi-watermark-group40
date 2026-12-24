@@ -34,6 +34,9 @@ a new VCS regression and new coverage numbers.
 - The driver changes all nine config inputs on every busy cycle, and `rd_host`/`rd_wm` are random when
   `rd_valid = 0`. Grants: always 1, random, and long low bursts (>= 64 cycles).
 
+- The checks may use only rules of the spec, never the speed or the order of our own design: the grader runs the
+  environment on correct designs too. Test with `docs/evidence/other_design`.
+
 ## Course server
 
 Every new terminal: `verif` first (loads the tools). Shell is tcsh (`>&` for redirection).

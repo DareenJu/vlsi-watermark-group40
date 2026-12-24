@@ -64,9 +64,12 @@ module wm_live (
 	a_start_pulse: assume property (@(posedge clk) disable iff (!rst_n)
 		start |=> !start);
 
-	// Accepted starts use images of one 8 x 8 block (illegal starts stay free).
+	// Accepted starts use images of one 8 x 8 block (illegal starts stay free). WM_LIVE_FULL: every
+	// legal size (used together with the proven lemmas, run_fpv.tcl WM_FV_HELPERS = live).
+`ifndef WM_LIVE_FULL
 	a_one_block: assume property (@(posedge clk) disable iff (!rst_n)
 		start_ok |-> (blk_w == 6'd1 && blk_h == 6'd1));
+`endif
 
 `ifdef WM_LIVE_BOUNDED
 	// ------------------------------------------------------------------------------------

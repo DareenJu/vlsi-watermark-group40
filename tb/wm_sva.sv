@@ -85,6 +85,35 @@ module wm_sva (
 		end
 	end
 
+	// Liveness bookkeeping: quiet_q = busy cycles in a row, up to now, with no request and no done;
+	// work_q = busy cycles of this run in which the chip was not just waiting for a grant.
+`ifndef WM_QUIET_MAX
+	`define WM_QUIET_MAX 1024
+`endif
+	localparam int QUIET_MAX = `WM_QUIET_MAX;
+	logic        waiting;
+	logic [10:0] quiet_q;
+	logic [22:0] work_q;
+
+	assign waiting = (rd_req || wr_req) && !(rd_req && rd_gnt) && !(wr_req && wr_gnt);
+
+	always_ff @(posedge clk or negedge rst_n) begin
+		if (!rst_n) begin
+			quiet_q <= '0;
+			work_q  <= '0;
+		end else begin
+			if (busy && !done && !rd_req && !wr_req)
+				quiet_q <= (quiet_q == 11'(QUIET_MAX)) ? 11'd0 : quiet_q + 11'd1;
+			else
+				quiet_q <= '0;
+
+			if (start_ok)
+				work_q <= '0;
+			else if (busy && !done && !waiting && work_q != '1)
+				work_q <= work_q + 23'd1;
+		end
+	end
+
 	// The write being accepted in this cycle is the last pixel of the image.
 	logic last_wr;
 	assign last_wr = wr_req && wr_gnt && (wr_cnt_q + 17'd1 == npix_q);
@@ -219,13 +248,23 @@ module wm_sva (
 		done |-> (!rd_req && !wr_req))
 		else `SVA_FAIL("SVA rule 6: a request in the done cycle")
 
-	// No internal deadlock: a busy chip that requests nothing (computing the block factors,
-	// draining the pipeline) must request again or finish within 32 cycles. The longest such
-	// gap is the factor computation with a division, about 22 cycles. Together with the
-	// handshake properties and fair grants this makes a run end (liveness, compositionally).
+	// ------------------------------------------------------------------------------------
+	// Liveness of a run (B.3), as two properties a tool can prove and a simulation can check
+	// ------------------------------------------------------------------------------------
+	// Both limits are far above what any reasonable design needs, because the spec sets no speed:
+	// a slower correct chip must pass. (Our design: at most 21 quiet cycles, about 8 per pixel.)
+
+	// No internal deadlock: a busy chip never goes QUIET_MAX cycles with no request and no done.
 	p_no_long_quiescence: assert property (@(posedge clk) disable iff (!rst_n)
-		(busy && !done && !rd_req && !wr_req) |-> ##[1:32] (done || rd_req || wr_req))
-		else `SVA_FAIL("SVA rule 6: busy for more than 32 cycles with no request and no done")
+		quiet_q < 11'(QUIET_MAX))
+		else `SVA_FAIL("SVA rule 6: busy for too long with no request and no done")
+
+	// Every run ends: the cycles of a run that are not spent waiting for a grant are limited by
+	// the image size. Grants always come in the end (spec 6.3), so the waiting is finite too, and
+	// the run must reach done.
+	p_run_ends: assert property (@(posedge clk) disable iff (!rst_n)
+		(busy && !done) |-> (work_q <= {npix_q, 6'd0} + 23'd4096))
+		else `SVA_FAIL("SVA rule 6: the run does not end")
 
 `ifndef WM_FORMAL
 	// Simulation only (formal has no X): after reset, the control outputs are never X/Z,

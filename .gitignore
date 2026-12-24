@@ -31,3 +31,4 @@ vcst_rtdb/
 !formal/results/*.log
 sim_mut/
 *.tar
+*.tar.gz
