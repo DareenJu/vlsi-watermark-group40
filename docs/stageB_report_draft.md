@@ -316,12 +316,31 @@ spec's tolerance).
 **Result:** 14 of 14 tests pass, with 0 assertion errors and 0 scoreboard errors. The largest
 difference from the exact result is 1. The regression accepted 742 starts:
 368 runs completed and 374 were interrupted by a reset on purpose. It also had 41 refused starts and
-580,736 pixel checks.
+580,639 pixel checks.
 
 ### 5.5 Key prints
 
-**[final run: paste the last 20 lines of logs/run_job.log here (the 14 TEST lines, TOTAL, SVA errors, Scoreboard errors), and
-one Verdi waveform of a short run: start, busy, reads, writes, done]**
+End of `logs/test.log`, 24 Dec 2026 (0 assertion errors, 0 scoreboard errors):
+
+```
+TEST back_to_back      PASS  (runs 7, refused 0, pixel checks 1152, largest |diff| 1, errors 0)
+TEST corners           PASS  (runs 24, refused 0, pixel checks 7168, largest |diff| 1, errors 0)
+TEST default_cfg       PASS  (runs 4, refused 0, pixel checks 10112, largest |diff| 1, errors 0)
+TEST exact_cases       PASS  (runs 5, refused 0, pixel checks 24768, largest |diff| 1, errors 0)
+TEST illegal           PASS  (runs 2, refused 41, pixel checks 512, largest |diff| 0, errors 0)
+TEST level_sweep       PASS  (runs 5, refused 0, pixel checks 81920, largest |diff| 1, errors 0)
+TEST random            PASS  (runs 40, refused 0, pixel checks 15616, largest |diff| 1, errors 0)
+TEST random_big        PASS  (runs 6, refused 0, pixel checks 43072, largest |diff| 1, errors 0)
+TEST real_images       PASS  (runs 6, refused 0, pixel checks 147456, largest |diff| 1, errors 0)
+TEST reset_mid_run     PASS  (runs 16, refused 0, pixel checks 3391, largest |diff| 1, errors 0)
+TEST reset_sweep       PASS  (runs 599, refused 0, pixel checks 21088, largest |diff| 1, errors 0)
+TEST sizes             PASS  (runs 14, refused 0, pixel checks 220800, largest |diff| 1, errors 0)
+TEST stalls            PASS  (runs 8, refused 0, pixel checks 2304, largest |diff| 1, errors 0)
+TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |diff| 1, errors 0)
+TOTAL: 14 tests, 14 passed, 0 failed -> PASS
+```
+
+**[optional: one Verdi waveform of a short run: start, busy, reads, writes, done]**
 
 ### 5.6 Schematic view of the design
 
@@ -331,11 +350,11 @@ one Verdi waveform of a short run: start, busy, reads, writes, done]**
 
 ## 6. Coverage results
 
-Final VCS regression, 23 Dec 2026, 14 tests:
+Final VCS regression, 24 Dec 2026, 14 tests:
 
 | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|
-| 99.12 | 100 | 98.40 | 95.44 | 100 | 100 | 100 | 100 |
+| 98.74 | 100 | 96.83 | 94.94 | 100 | 99.39 | 100 | 100 |
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
@@ -388,6 +407,17 @@ and synthesis can remove the constant ones.
 | wm_result_buffer: `push` while full | the controller allows at most 8 pixels between read and write, the depth of the buffer |
 | wm_result_buffer: `pop` while empty | `wr_req` is the buffer's own `valid`, so a write is accepted only when a pixel is there |
 | wm_stats: a pixel after the 64th | the controller reads exactly 64 pixels per statistics pass and clears the unit before the next one |
+
+**Our own checker (`wm_sva`), not the chip**
+
+The report also measures the code of the checker. The two counters that watch for a run that never ends are
+only partly used, because no run of a working chip gets near their limits. The total was 99.12 before these counters were added,
+and the open items of the chip itself are the same as before.
+
+| Not covered in wm_sva | Why |
+|---|---|
+| `quiet_q[10:5]`, and its restart at 1024 | the chip is quiet for at most 21 cycles in a row (lemma `h_run`) |
+| `work_q[22:18]`, and its stop at the maximum value | a 256x256 image needs fewer than 2^18 working cycles |
 
 These guards protect the modules if they are reused with another controller. That the three
 conditions cannot occur was proven from `h_inv` and `h_run` with an open-source prover (Yosys and Z3), at every

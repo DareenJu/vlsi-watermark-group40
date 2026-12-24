@@ -43,13 +43,13 @@ rerun on micron (see "Next"). "20/20" is for the old set of 20 properties; there
   +MAX_RUN_CYCLES, +DEBUG.
 
 ## Results
-**Final VCS regression (23 Dec, 14 tests, in repo): 14/14 PASS, 0 SVA errors, 0 scoreboard errors,
-largest |pixel diff| 1, 742 runs (368 completed, 374 reset on purpose), 580,736 pixel checks; planted bugs
-16/16 with the same testbench.**
+**Final VCS regression (24 Dec, 14 tests, new checker, in repo): 14/14 PASS, 0 SVA errors, 0 scoreboard errors,
+largest |pixel diff| 1, 742 runs (368 completed, 374 reset on purpose), 580,639 pixel checks.** Planted bugs 16/16
+on 23 Dec; rerun with the new checker started 24 Dec 14:58.
 
-Coverage (cov_report/dashboard.txt): **total 99.12** - line 100, cond 98.40, toggle 95.44,
-FSM 100, branch 100, assert 100, functional groups 100. Open items checked: only the unreachable
-ones of report section 6 are left.
+Coverage (cov_report/dashboard.txt): **total 98.74** - line 100, cond 96.83, toggle 94.94,
+FSM 100, branch 99.39, assert 100, functional groups 100. Open items checked: only the unreachable
+ones of report section 6 are left (the drop from 99.12 is only the two new counters of wm_sva).
 - Test 13, `exact_cases`, builds 4 cases that random data had hit only by luck.
 - Audit 23 Dec: 21 random seeds (1-21) and WM_SHARE=0 pass (Verilator); no latches, no
   combinational loops, no multiple drivers (Yosys); fixed-point arithmetic vs exact rule: alg 1 all
@@ -94,7 +94,7 @@ What changed on 24 Dec: p_no_long_quiescence limit 32 -> 1024 (a slower correct 
 (liveness as a ports-only safety property); reset away from the clock edge; a missing image no longer stops the run;
 archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 14/14
 (docs/evidence/other_design), both lemmas and all run properties inductive at full size (Yosys + Z3).
-1. micron: `git pull`, `verif`, `bash tb/run.sh`, then `bash formal/mutants/run_sim.sh`.
+1. DONE 24 Dec: regression. Running since 24 Dec 15:00: planted bugs (tb_mut) and all formal jobs of step 2.
 2. micron: `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
    `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
 3. Copy the reports into formal/results/, fill the **[final run]** marks of the report.

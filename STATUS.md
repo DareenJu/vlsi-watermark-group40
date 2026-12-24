@@ -24,8 +24,8 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Formal | all 20 safety properties proven at full size; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
-| B | VCS regression, 23 Dec (rerun needed, see below) | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
-| B | Code coverage (same run) | total 99.12: line, branch, FSM, assertions 100; condition 98.40; toggle 95.44 | `cov_report/` |
+| B | VCS regression, 24 Dec, new checker | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
+| B | Code coverage (same run) | total 98.74: line, FSM, assertions 100; branch 99.39; condition 96.83; toggle 94.94 | `cov_report/` |
 | B | Golden model comparison | reference model identical on 1,772,608 pixels, chip at most 1 off | `docs/evidence/golden_results.txt` |
 | B | Report text, sections 1-7 | final text, ready for the Google Doc | `docs/stageB_report_draft.md` |
 | B | Submission script | tested in a clean folder, waits for `stageB.pdf` | `make_submission.sh` |
@@ -86,7 +86,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Rerun regression, planted bugs and formal after the changes of 24 Dec (commands in `STATE.md`) | Dareen |
+| 1 | Planted bugs and formal after the changes of 24 Dec: running since 15:00 (commands in `STATE.md`) | Dareen |
 | 2 | Fill the **[final run]** marks, add waveform or key prints and schematics to the report (required by Section 8.1) | Dareen |
 | 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
