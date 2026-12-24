@@ -1,10 +1,25 @@
-# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:30)
+# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:05)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
 ## Deadlines
 - Stage B due **28 Dec 2026**, we submit **27 Dec**. Stage C (synthesis) due 11 Jan.
-- Submission = repo root as a tar: team.txt, stageB.pdf, rtl/, tb/, logs/test.log, cov_report/, formal/.
+- Submission = repo root as `wm_G40_stageB.tar.gz`: team.txt, stageB.pdf, rtl/, tb/, logs/test.log, cov_report/, formal/.
+
+## What the official PDFs require (read 24 Dec; the PDFs are on Moodle, not in the repo)
+- B.3: prove the Section 4.2 rules with VC Formal **and** the liveness "every accepted start ends with done"; the
+  properties use only the ports of wm_top. (Our lemmas look inside, they are proof steps; the report says so.)
+- B.5: graded by how many buggy designs we catch **while passing a correct design** (it may not work like ours), coverage,
+  B.1, B.3, the plan and the document. 8 points off per day late.
+- B.4 + 8.1: tb/, logs/test.log, cov_report/, all formal files and results, stageB.pdf, team.txt (group number, then both
+  IDs). Archive `wm_G40_stageB.tar.gz`. Must run from a clean copy.
+- stageB.pdf: plan (two tables), structure of the environment, bugs found in our own RTL, coverage with every hole
+  explained, formal properties with results; plus names and IDs, final workspace path, waveforms or key prints, schematic view.
+- 6.4: reset changes away from the clock edge. No oral exam. Stages weigh 20 / 20 / 60.
+
+## Read this before trusting the results below
+**The results below are from 23 Dec, before the checker changed on 24 Dec (commit 17bbb7d).** They have to be
+rerun on micron (see "Next"). "20/20" is for the old set of 20 properties; there are 21 now.
 
 ## Split (agreed 11 Dec)
 - **Dareen:** SVA, formal, coverage, verification plan, coverage report.
