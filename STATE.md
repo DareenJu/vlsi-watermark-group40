@@ -1,4 +1,4 @@
-# STATE - Stage B, group 40 (updated 24 Dec 2026, 15:20)
+# STATE - Stage B, group 40 (updated 26 Dec 2026, 03:15)
 
 Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. Details live in the files it points to.
 
@@ -64,7 +64,8 @@ ones of report section 6 are left (the drop from 99.12 is only the two new count
 **Formal (all reports in formal/results/):**
 | Run | Proven | Inconclusive | Falsified |
 |---|---|---|---|
-| One 8x8 block | 19/20 | p_no_long_quiescence (depth 215) | 0 |
+| One 8x8 block, 24 Dec checker | 15/21 | 6 (depth 79-1030) | 0 |
+| Liveness unbounded, full size, both lemmas, 24 Dec | - | both | 0 |
 | 2x2 alg 1 | 16 | 4 | 0 |
 | 2x2 alg 2, 32x1, 1x32 (each alg) | 14 | 6 (depth 77-471) | 0 |
 | Liveness unbounded (wm_live) | - | liveness, busy_progress | 0 |
@@ -73,7 +74,7 @@ ones of report section 6 are left (the drop from 99.12 is only the two new count
 | Addr props alone, full size | - | rd depth 174, wr depth 126 | 0 |
 | Helper lemma h_inv (formal/wm_helpers.sv) | **h_inv proven** | 0 | 0 |
 | Addr props assuming h_inv | **rd + wr proven** (non-vacuous) | 0 | 0 |
-| Second lemma h_run, then 4 run properties + h_run_ends | **all proven** | 0 | 0 |
+| Second lemma h_run, then 5 run properties + h_run_ends, 24 Dec | **all proven** | 0 | 0 |
 | **=> Full size overall** | **20/20** | 0 | 0 |
 **Second lemma h_run (formal/wm_helpers_run.sv), 23 Dec, for the last 4 (p_no_extra_write,
 p_write_count_at_done, p_done_within_16, p_no_long_quiescence): inductive with yosys-smtbmc + z3 on
@@ -95,10 +96,11 @@ What changed on 24 Dec: p_no_long_quiescence limit 32 -> 1024 (a slower correct 
 archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 14/14
 (docs/evidence/other_design), both lemmas and all run properties inductive at full size (Yosys + Z3).
 1. DONE 24 Dec: regression; planted bugs in VCS 16/16; formal helpers_prove (h_inv), run_prove (h_run, 417 s),
-   full_hlp (2/2), full_run (6/6, with p_run_ends): all proven. Still running at 15:15: full, small, live_full, 13 mutants.
+   full_hlp (2/2), full_run (6/6, with p_run_ends): all proven. Seen 26 Dec: formal planted bugs 13/13, small 15/21
+   (6 inconclusive), live_full 2 inconclusive, 0 falsified. Only report_full still has to be read.
 2. Already started, do not start again (kept for reference): `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
    `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
-3. Copy the reports into formal/results/, fill the **[final run]** marks of the report.
+3. Copy full, small, live_full and the 13 mutant reports into formal/results/, fill the two **[final run]** rows.
 4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics
    (Section 8.1), both read it, export stageB.pdf to the repo root, commit.
 5. `bash make_submission.sh`, run the unpacked copy on micron. Target 26 Dec, submit 27 Dec.

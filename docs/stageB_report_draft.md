@@ -3,7 +3,7 @@
 **Cover (required by Section 8.1):** Group 40, variant 7. Noor Mahameed, ID [fill in]; Dareen Jubran, ID [fill in].
 Final workspace: `/project/verif/users/dareenjubran/ws/vlsi-watermark-group40` [check that the TA can read it].
 
-Final text for the shared Google Doc; the numbers are from the runs of 23 Dec 2026. Places marked **[final run]** wait for the runs after the changes of 24 Dec. The verification plan tables are in
+Final text for the shared Google Doc; the numbers are from the runs of 24 Dec 2026. Two places marked **[final run]** wait for report_full (Section 3). The verification plan tables are in
 `docs/verification_plan.md` and go into the document as they are.
 
 ---
@@ -101,16 +101,17 @@ formal; the result of each run is below.
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
 | Five run properties (with p_run_ends) and h_run_ends, with the second lemma | all legal sizes | 6 (+ lemma) | 6 + lemma | 0 | 0 |
 | **All safety properties, combined** | **all legal sizes** | **21** | **[final run]** | | **0** |
-| Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | **[final run]** | | |
-| Safety | one 8×8 block | 20 | 19 | 1: p_no_long_quiescence (215) | 0 |
-| Safety | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
-| Safety | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
+| Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | 0 | 2 | 0 |
+| Safety, no lemma | one 8×8 block | 21 | 15 | 6 (79–1030) | 0 |
+| Safety, no lemma (*) | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
+| Safety, no lemma (*) | 2×2 alg 2; 32×1 and 1×32, each alg | 20 | 14 each | 6 each (77–471) | 0 |
 | Liveness, unbounded | one block, fair grants | 2 | 0 | 2 | 0 |
 | Liveness, bounded | one block, grants within 2 cycles | 1 | 0 | 1 (550) | 0 |
 
-No property was falsified in any run. **[final run: the rows with 20 properties are from the version before
-24 Dec, when p_run_ends did not exist and p_no_long_quiescence had a limit of 32; replace them with the new
-reports: full, small, live_full. The two rows with lemmas are already from 24 Dec.]**
+No property was falsified in any run. (*) These rows were run with an earlier version of the checker, without
+p_run_ends and with a limit of 32 cycles instead of 1024 in p_no_long_quiescence. They only study
+convergence: the proofs at full size cover every smaller size too. **[final run: only the first row (report_full)
+and the combined row are open]**
 
 **Ports only (B.3).** All properties, including p_run_ends, use only the ports of `wm_top`. The two lemmas
 are not properties of the interface but steps of the proof: they look at internal registers, are used only in
@@ -119,7 +120,8 @@ formal, and are themselves proven. Without them the ports-only result at full si
 **Proof convergence.** The properties that depend on address progression, on counting the
 writes, or on the end of a run did not converge at full size on their own within the time given. A
 maximum-size image has 65,536 pixels, so a run is far longer than the depth the tool reaches.
-On one block all but one are proven. We closed all six at full size with two lemmas.
+Even on one block six of the 21 did not converge in two hours (with the earlier checker, only one of 20), so a
+smaller image does not solve the problem. We closed all seven at full size with two lemmas.
 
 **Address properties proven at full size with a helper lemma.** Run alone, the two address
 properties reached depth 174 (read) and 126 (write) without a violation (`report_full_only_*.txt`; 80 when all properties run together), which is shorter than
@@ -209,7 +211,8 @@ data bugs that leave the protocol correct and only change pixel values.
 | edge_ge | edge rule >= instead of > | - | caught | scoreboard |
 | alpha_i_not_latched | alg 1 uses the live alpha_i input | - | caught | scoreboard |
 
-Formal catches 13 of 13 protocol bugs and simulation catches 16 of 16. The unchanged RTL passes
+Formal catches 13 of 13 protocol bugs (30 minutes per bug, full size; in these runs p_no_long_quiescence uses
+a limit of 64 cycles instead of 1024, so that a deadlock is found at a depth the tool reaches) and simulation catches 16 of 16. The unchanged RTL passes
 both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 
 - **The two methods complement each other.** The data bugs are not formal targets, because the

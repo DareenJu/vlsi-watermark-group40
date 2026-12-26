@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 24 Dec 2026, 15:20)
+# STATUS - whole project, group 40 (updated 26 Dec 2026, 03:15)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -21,7 +21,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Verification plan | coverage plan C1-C28, checker plan K1-K23 | `docs/verification_plan.md` |
 | B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` |
 | B | Functional coverage | all groups 100% | `tb/wm_cov.sv` |
-| B | Formal | all 20 safety properties proven at full size; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
+| B | Formal | full-size proofs incl. `p_run_ends` (every run ends), 24 Dec; the 14 properties without a lemma: 24 Dec run to be read; unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
 | B | VCS regression, 24 Dec, new checker | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
@@ -86,7 +86,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Formal after the changes of 24 Dec: both lemmas and all 7 properties that need them proven; still running: full, small, live_full, 13 planted bugs (commands in `STATE.md`) | Dareen |
+| 1 | Formal after the changes of 24 Dec: both lemmas and all 7 properties that need them proven; planted bugs 13/13. Left: read `report_full`, copy the last reports into `formal/results/` | Dareen |
 | 2 | Fill the **[final run]** marks, add waveform or key prints and schematics to the report (required by Section 8.1) | Dareen |
 | 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
 | 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
