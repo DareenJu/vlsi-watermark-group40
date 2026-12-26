@@ -102,6 +102,8 @@ archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 
 2. Already started, do not start again (kept for reference): `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
    `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
 3. Copy full, small, live_full and the 13 mutant reports into formal/results/ (Dareen, on micron). The report text is final.
+   Optional, 26 Dec: `bash formal/launch.sh all` = one run with all 21 properties and both lemmas -> report_full_all.txt.
+   Expect 21 proven; then add its row to the report table (Section 3). Nothing depends on it.
 4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics
    (Section 8.1), both read it, export stageB.pdf to the repo root, commit.
 5. `bash make_submission.sh`, run the unpacked copy on micron. Target 26 Dec, submit 27 Dec.

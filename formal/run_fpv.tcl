@@ -30,6 +30,7 @@
 #     setenv WM_FV_HELPERS prove_run   ... tag run_prove: h_inv assumed, proves only h_run.
 #     setenv WM_FV_HELPERS assume_run  ... tag full_run : h_inv and h_run assumed, proves the four
 #                                          properties and h_run_ends.
+#     setenv WM_FV_HELPERS assume_all  ... tag full_all : both assumed, all 21 safety properties.
 #     setenv WM_FV_HELPERS live        ... tag live_full: both assumed, unbounded liveness with fair
 #                                          grants, every legal size.
 #     Or: bash formal/launch.sh run
@@ -87,6 +88,18 @@ if {[info exists ::env(WM_FV_HELPERS)]} {
 		set files "$files formal/wm_helpers_run.sv"
 		set extra "$extra +define+WM_HLP_ASSUME +define+WM_HLP_RUN_ASSUME"
 		set only  "p_no_extra_write p_write_count_at_done p_done_within_16 p_no_long_quiescence p_run_ends h_run_ends"
+	} elseif {$::env(WM_FV_HELPERS) eq "assume_all"} {
+		# all 21 safety properties in one run, every legal size, both (proven) lemmas assumed
+		set tag   full_all
+		set files "$files formal/wm_helpers_run.sv"
+		set extra "$extra +define+WM_HLP_ASSUME +define+WM_HLP_RUN_ASSUME"
+		set only  [list \
+			p_legal_start_busy p_busy_rise_only_after_start p_illegal_start_err p_illegal_no_busy_no_req \
+			p_cfg_err_only_after_bad_start p_cfg_err_pulse p_start_while_busy_ignored p_rd_addr_in_image \
+			p_wr_addr_in_image p_rd_hold p_wr_hold p_no_extra_write \
+			p_write_count_at_done p_done_pulse p_busy_at_done p_busy_fall_only_after_done \
+			p_no_req_when_idle p_done_within_16 p_no_req_at_done p_no_long_quiescence \
+			p_run_ends]
 	} elseif {$::env(WM_FV_HELPERS) eq "live"} {
 		# unbounded liveness, every legal size, request fairness, both lemmas assumed
 		set tag   live_full

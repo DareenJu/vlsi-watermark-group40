@@ -14,6 +14,8 @@
 #   bash formal/launch.sh run         second lemma: prove h_run; and with it assumed, the four
 #                                     counting/time properties, p_run_ends, and the unbounded
 #                                     liveness at full size (3 runs, 6 h each)
+#   bash formal/launch.sh all         all 21 safety properties at full size in one run, with both
+#                                     lemmas assumed (they are proven by `helpers` and `run`)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -57,6 +59,7 @@ case "${1:-}" in
 	run)   submit run_prove     WM_FV_HELPERS=prove_run
 	       submit full_run      WM_FV_HELPERS=assume_run
 	       submit live_full     WM_FV_HELPERS=live ;;
-	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers|run"; exit 1 ;;
+	all)   submit full_all      WM_FV_HELPERS=assume_all ;;
+	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers|run|all"; exit 1 ;;
 esac
 qstat
