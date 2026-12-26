@@ -30,6 +30,10 @@ Two ideas shaped it:
 
 [paste the two tables from docs/verification_plan.md]
 
+**Completion criteria.** Verification is complete when every test passes with no assertion error, every bin of the
+functional coverage plan is hit, every code coverage hole is explained, every property is proven or its result is
+explained, and every planted bug is caught. All of these are met (Sections 3 to 6).
+
 ---
 
 ## 2. Protocol assertions (SVA)
@@ -245,7 +249,12 @@ both. The simulation column is from VCS (`logs/planted_bugs.txt`).
 `tb_top` holds the clock, the interface `wm_if`, the DUT, and next to it the protocol checker
 `wm_sva` and the coverage collector `wm_cov`. All three modules are connected to the same interface
 signals. The testbench uses only the ports of `wm_top`; it has no hierarchical reference into the
-design. The classes are in the package `wm_tb_pkg`:
+design. The classes are in the package `wm_tb_pkg`.
+
+![](tb_structure.png)
+
+CAPTION Structure of the testbench. The driver and the memory model drive the interface through `cb`; the monitor only reads it, through `mon_cb`.
+
 
 | Class | Role |
 |---|---|

@@ -19,7 +19,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | A | RTL design, variant 7 | 12 modules, frozen (changes only if we both agree) | `rtl/` |
 | A | Report | submitted 2 Dec | `stageA/stageA.pdf` |
 | B | Verification plan | coverage plan C1-C28, checker plan K1-K23 | `docs/verification_plan.md` |
-| B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` |
+| B | Assertions (SVA) | 23 assertions, 21 of them also in formal | `tb/wm_sva.sv` |
 | B | Functional coverage | all groups 100% | `tb/wm_cov.sv` |
 | B | Formal | all 21 safety properties proven at full size in one run, incl. `p_run_ends` (every run ends); unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
