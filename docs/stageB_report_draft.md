@@ -3,7 +3,7 @@
 **Cover (required by Section 8.1):** Group 40, variant 7. Noor Mahameed, ID [fill in]; Dareen Jubran, ID [fill in].
 Final workspace: `/project/verif/users/dareenjubran/ws/vlsi-watermark-group40` [check that the TA can read it].
 
-Final text for the shared Google Doc; the numbers are from the runs of 24 Dec 2026. Two places marked **[final run]** wait for report_full (Section 3). The verification plan tables are in
+Final text for the shared Google Doc; the numbers are from the runs of 24 Dec 2026. The verification plan tables are in
 `docs/verification_plan.md` and go into the document as they are.
 
 ---
@@ -97,10 +97,10 @@ formal; the result of each run is below.
 
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
-| Safety, ports only, no lemma | all legal sizes | 20 | 14 | 6 (80–22148) | 0 |
+| Safety, ports only, no lemma | all legal sizes | 21 | 14 | 7 (80–21114) | 0 |
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
 | Five run properties (with p_run_ends) and h_run_ends, with the second lemma | all legal sizes | 6 (+ lemma) | 6 + lemma | 0 | 0 |
-| **All safety properties, combined** | **all legal sizes** | **21** | **[final run]** | | **0** |
+| **All safety properties, combined** | **all legal sizes** | **21** | **21** | **0** | **0** |
 | Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | 0 | 2 | 0 |
 | Safety, no lemma | one 8×8 block | 21 | 15 | 6 (79–1030) | 0 |
 | Safety, no lemma (*) | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
@@ -110,8 +110,8 @@ formal; the result of each run is below.
 
 No property was falsified in any run. (*) These rows were run with an earlier version of the checker, without
 p_run_ends and with a limit of 32 cycles instead of 1024 in p_no_long_quiescence. They only study
-convergence: the proofs at full size cover every smaller size too. **[final run: only the first row (report_full)
-and the combined row are open]**
+convergence: the proofs at full size cover every smaller size too. The combined row
+adds up the first three: the 14 properties proven without a lemma, and the other 7 with the lemmas.
 
 **Ports only (B.3).** All properties, including p_run_ends, use only the ports of `wm_top`. The two lemmas
 are not properties of the interface but steps of the proof: they look at internal registers, are used only in

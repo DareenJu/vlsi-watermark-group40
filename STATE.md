@@ -18,8 +18,8 @@ Whole-project status: `STATUS.md`. This file: Stage B details, for a new chat. D
 - 6.4: reset changes away from the clock edge. No oral exam. Stages weigh 20 / 20 / 60.
 
 ## Read this before trusting the results below
-**The formal results below are from 23 Dec, before the checker changed on 24 Dec (commit 17bbb7d).** They have to be
-rerun on micron (see "Next"). "20/20" is for the old set of 20 properties; there are 21 now.
+All results are from the 24 Dec checker (commit 17bbb7d), except the formal size sweep (2x2, 32x1, 1x32), the
+one-block liveness runs and the address properties run alone. Those are only a comparison. "20/20" is the old set; there are 21 now.
 
 ## Split (agreed 11 Dec)
 - **Dareen:** SVA, formal, coverage, verification plan, coverage report.
@@ -70,12 +70,12 @@ ones of report section 6 are left (the drop from 99.12 is only the two new count
 | 2x2 alg 2, 32x1, 1x32 (each alg) | 14 | 6 (depth 77-471) | 0 |
 | Liveness unbounded (wm_live) | - | liveness, busy_progress | 0 |
 | Bounded liveness K=2, N=550 | - | p_done_bounded, depth 550 | 0 |
-| Full size (20 props, all together) | 14 | 6 (depth 80-22148) | 0 |
+| Full size, no lemma, 24 Dec checker | 14/21 | 7 (depth 80-21114), the 7 that the lemmas prove | 0 |
 | Addr props alone, full size | - | rd depth 174, wr depth 126 | 0 |
 | Helper lemma h_inv (formal/wm_helpers.sv) | **h_inv proven** | 0 | 0 |
 | Addr props assuming h_inv | **rd + wr proven** (non-vacuous) | 0 | 0 |
 | Second lemma h_run, then 5 run properties + h_run_ends, 24 Dec | **all proven** | 0 | 0 |
-| **=> Full size overall** | **20/20** | 0 | 0 |
+| **=> Full size overall, 24 Dec checker** | **21/21** | 0 | 0 |
 **Second lemma h_run (formal/wm_helpers_run.sv), 23 Dec, for the last 4 (p_no_extra_write,
 p_write_count_at_done, p_done_within_16, p_no_long_quiescence): inductive with yosys-smtbmc + z3 on
 the real control logic at full size (statistics values left free, pixel arithmetic cut), and holds in
@@ -97,10 +97,11 @@ archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 
 (docs/evidence/other_design), both lemmas and all run properties inductive at full size (Yosys + Z3).
 1. DONE 24 Dec: regression; planted bugs in VCS 16/16; formal helpers_prove (h_inv), run_prove (h_run, 417 s),
    full_hlp (2/2), full_run (6/6, with p_run_ends): all proven. Seen 26 Dec: formal planted bugs 13/13, small 15/21
-   (6 inconclusive), live_full 2 inconclusive, 0 falsified. Only report_full still has to be read.
+   (6 inconclusive), live_full 2 inconclusive, 0 falsified. full 14/21, the other 7 proven
+   with the lemmas => 21/21 at full size.
 2. Already started, do not start again (kept for reference): `module load VCFORMAL`, `bash formal/launch.sh helpers`, `... run` (3 jobs), `... full`, `... small`,
    `bash formal/mutants/run_formal.sh`. live_full may stay inconclusive; p_run_ends is the proof.
-3. Copy full, small, live_full and the 13 mutant reports into formal/results/, fill the two **[final run]** rows.
+3. Copy full, small, live_full and the 13 mutant reports into formal/results/ (Dareen, on micron). The report text is final.
 4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics
    (Section 8.1), both read it, export stageB.pdf to the repo root, commit.
 5. `bash make_submission.sh`, run the unpacked copy on micron. Target 26 Dec, submit 27 Dec.
