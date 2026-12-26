@@ -25,7 +25,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
 | B | VCS regression, 24 Dec, new checker | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
-| B | Code coverage (same run) | total 98.74: line, FSM, assertions 100; branch 99.39; condition 96.83; toggle 94.94 | `cov_report/` |
+| B | Code coverage (same run) | chip 99.07; with our checker 98.74: line, FSM, assertions 100; branch 99.39; condition 96.83; toggle 94.94 | `cov_report/` |
 | B | Golden model comparison | reference model identical on 1,772,608 pixels, chip at most 1 off | `docs/evidence/golden_results.txt` |
 | B | Report text, sections 1-7 | final text, ready for the Google Doc | `docs/stageB_report_draft.md` |
 | B | Submission script | tested in a clean folder, waits for `stageB.pdf` | `make_submission.sh` |

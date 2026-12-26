@@ -355,9 +355,13 @@ TOTAL: 14 tests, 14 passed, 0 failed -> PASS
 
 Final VCS regression, 24 Dec 2026, 14 tests:
 
-| Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
-|---|---|---|---|---|---|---|---|
-| 98.74 | 100 | 96.83 | 94.94 | 100 | 99.39 | 100 | 100 |
+| | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
+|---|---|---|---|---|---|---|---|---|
+| **The chip (`tb_top.dut`)** | **99.07** | 100 | 98.17 | 95.35 | 100 | 100 | 100 | 100 |
+| The chip and our own checker `wm_sva` (dashboard total) | 98.74 | 100 | 96.83 | 94.94 | 100 | 99.39 | 100 | 100 |
+
+The first row takes the code coverage of the `dut` line in `cov_report/hierarchy.txt`, with the same assertions and
+functional groups; its total is the average of the seven numbers, as in the dashboard.
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
