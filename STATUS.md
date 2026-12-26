@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 26 Dec 2026, 14:40)
+# STATUS - whole project, group 40 (updated 26 Dec 2026, 15:00)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -86,12 +86,11 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 
 | # | Task | Who |
 |---|---|---|
-| 1 | Copy the last formal reports into `formal/results/` and push (the results are all read and good) | Dareen |
-| 2 | Add waveform or key prints and schematics to the report (required by Section 8.1) | Dareen |
-| 3 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
-| 4 | Put the report in the shared Google Doc, both approve it, export `stageB.pdf` to the repo root | both |
-| 5 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
-| 6 | Submit on Moodle, 27 Dec | Dareen |
+| 1 | Upload the report (Word file, complete) to the shared Google Doc | Dareen |
+| 2 | Read the testbench (`tb/`) and the report draft; send corrections by 26 Dec | Noor |
+| 3 | Both approve the Google Doc, export `stageB.pdf` to the repo root | both |
+| 4 | `bash make_submission.sh`, check the archive name on Moodle, test the unpacked copy on micron | Dareen |
+| 5 | Submit on Moodle, 27 Dec | Dareen |
 
 ### Stage C - not started
 - [ ] Read the Stage C instructions on Moodle and list the deliverables here
