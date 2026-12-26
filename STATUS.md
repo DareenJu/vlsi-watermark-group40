@@ -93,7 +93,8 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | 5 | Submit on Moodle, 27 Dec | Dareen |
 
 ### Stage C - not started
-- [ ] Read the Stage C instructions on Moodle and list the deliverables here
+- [ ] Read the Stage C instructions (`Stage C.pdf` on Moodle, 60 points, 8 tasks) and list the deliverables here.
+      Its final PDF also has to include Stage A and Stage B.
 - [ ] Agree who does what (no split yet)
 - [ ] Everything else
 
