@@ -97,10 +97,10 @@ formal; the result of each run is below.
 
 | Task | Scope | Properties | Proven | Inconclusive (depth) | Falsified |
 |---|---|---|---|---|---|
+| **All safety properties in one run, with both lemmas** | **all legal sizes** | **21** | **21** | **0** | **0** |
 | Safety, ports only, no lemma | all legal sizes | 21 | 14 | 7 (80–21114) | 0 |
 | Address properties, with helper lemma | all legal sizes | 2 (+ lemma) | 2 + lemma | 0 | 0 |
 | Five run properties (with p_run_ends) and h_run_ends, with the second lemma | all legal sizes | 6 (+ lemma) | 6 + lemma | 0 | 0 |
-| **All safety properties, combined** | **all legal sizes** | **21** | **21** | **0** | **0** |
 | Liveness, unbounded, with both lemmas | all legal sizes, fair grants | 2 | 0 | 2 | 0 |
 | Safety, no lemma | one 8×8 block | 21 | 15 | 6 (79–1030) | 0 |
 | Safety, no lemma (*) | 2×2 blocks, alg 1 | 20 | 16 | 4 | 0 |
@@ -110,12 +110,12 @@ formal; the result of each run is below.
 
 No property was falsified in any run. (*) These rows were run with an earlier version of the checker, without
 p_run_ends and with a limit of 32 cycles instead of 1024 in p_no_long_quiescence. They only study
-convergence: the proofs at full size cover every smaller size too. The combined row
-adds up the first three: the 14 properties proven without a lemma, and the other 7 with the lemmas.
+convergence: the proofs at full size cover every smaller size too. The first row
+is the main result (`report_full_all.txt`); it counts because both lemmas are proven themselves (rows 3 and 4).
 
 **Ports only (B.3).** All properties, including p_run_ends, use only the ports of `wm_top`. The two lemmas
 are not properties of the interface but steps of the proof: they look at internal registers, are used only in
-formal, and are themselves proven. Without them the ports-only result at full size is the first row.
+formal, and are themselves proven. Without them the ports-only result at full size is the second row.
 
 **Proof convergence.** The properties that depend on address progression, on counting the
 writes, or on the end of a run did not converge at full size on their own within the time given. A

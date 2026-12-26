@@ -1,4 +1,4 @@
-# STATUS - whole project, group 40 (updated 26 Dec 2026, 03:15)
+# STATUS - whole project, group 40 (updated 26 Dec 2026, 14:40)
 
 **Read this first.** Noor, Dareen, and any AI assistant either of us uses (Claude or other): read
 this file before doing anything in the repo, and update it when something here changes.
@@ -21,7 +21,7 @@ Technical details and server notes: `STATE.md`. Rules and working agreements: `C
 | B | Verification plan | coverage plan C1-C28, checker plan K1-K23 | `docs/verification_plan.md` |
 | B | Assertions (SVA) | 22 safety properties | `tb/wm_sva.sv` |
 | B | Functional coverage | all groups 100% | `tb/wm_cov.sv` |
-| B | Formal | all 21 safety properties proven at full size, incl. `p_run_ends` (every run ends); unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
+| B | Formal | all 21 safety properties proven at full size in one run, incl. `p_run_ends` (every run ends); unbounded liveness inconclusive; 0 falsified | `formal/`, `formal/results/` |
 | B | Testbench | class-based, SV reference model, scoreboard, 14 tests | `tb/` |
 | B | Planted bugs | formal 13/13 protocol bugs, VCS simulation 16/16 | `docs/planted_bugs.md`, `logs/planted_bugs.txt` |
 | B | VCS regression, 24 Dec, new checker | 14/14 PASS, 0 errors, largest pixel difference 1 | `logs/test.log` |
