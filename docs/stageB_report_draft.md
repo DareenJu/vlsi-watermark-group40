@@ -366,11 +366,15 @@ Final VCS regression, 24 Dec 2026, 14 tests:
 
 | | Total | Line | Condition | Toggle | FSM | Branch | Assertions | Functional groups |
 |---|---|---|---|---|---|---|---|---|
-| **The chip (`tb_top.dut`)** | **99.07** | 100 | 98.17 | 95.35 | 100 | 100 | 100 | 100 |
-| The chip and our own checker `wm_sva` (dashboard total) | 98.74 | 100 | 96.83 | 94.94 | 100 | 99.39 | 100 | 100 |
+| **The chip (`tb_top.dut`)** | **98.70** | 100 | 98.17 | 95.35 | 100 | 100 | - | - |
+| Whole report: the chip, our checker `wm_sva` and the functional groups | 98.74 | 100 | 96.83 | 94.94 | 100 | 99.39 | 100 | 100 |
 
-The first row takes the code coverage of the `dut` line in `cov_report/hierarchy.txt`, with the same assertions and
-functional groups; its total is the average of the seven numbers, as in the dashboard.
+The first row is the `dut` line of the hierarchy, the second is the dashboard, both in `cov_report/`. The chip row has
+no assertions or functional groups, because these are in `wm_sva` and `wm_cov`.
+
+![](cov_verdi.png)
+
+CAPTION The same coverage data in Verdi. Its `tb_top` score, 98.53, is the average without the functional groups (100); with them it is the 98.74 of the dashboard.
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
