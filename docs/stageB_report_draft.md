@@ -181,7 +181,16 @@ grant, which Section 6.3 excludes, because a request is held until it is granted
 request is granted in the end. So every accepted start ends with `done`, for every legal size and every grant pattern
 of the spec. This is about runs without a reset: formal holds rst_n = 1 after the reset state, and a reset
 ends a run on purpose (checked in simulation). The limit (64 cycles per pixel + 4096) is far above what our design needs
-(about 8 per pixel), because the spec sets no speed.
+(about 8 per pixel), because the spec sets no speed. It is also far above the slowest speeds in Table A1 of Stage A
+(partial credit), so a slower correct design passes:
+
+| | Slowest in Table A1 | Limit of p_run_ends |
+|---|---|---|
+| Algorithm 1 (N pixels) | 4·N + 32 cycles | 64·N + 4096 cycles |
+| Algorithm 2 (B blocks) | 320·B + 32 cycles | 4096·B + 4096 cycles |
+
+In the same way, the 1024 quiet cycles of p_no_long_quiescence are more than three whole blocks at the slowest
+speed of Algorithm 2.
 
 **Every pixel exactly once.** The write count alone does not show this: a design could write one
 address twice and skip another. In simulation the scoreboard keeps one bit per pixel. In formal it
@@ -480,8 +489,8 @@ have reported a fault of these kinds.
 | 4 | `reset_sweep` used a checkerboard to force a division, but its mean is almost 0.5, so sigma = 8160/8192 = 0.996 is below E ≈ 1 and nothing is divided. A reset during a division happened only by luck | the FSM transition from the division state to idle was not covered | a flat black block: sigma = 1 > E = 0.779 always divides |
 | 5 | Some corner cases of the factor unit and of the image size were covered only when the random data happened to hit them | they were covered in one regression and open in the next | the directed test `exact_cases` |
 | 6 | An arithmetic error in the divider or in one entry of the e^-q table could pass, because most blocks that use the division are black, where alpha_k has no effect | automatic mutation: single operators and constants of the RTL changed at random | the test `level_sweep` |
-| 7 | The PASS line of a test counted scoreboard errors but not failed assertions: a design with a fault that only an assertion sees could print PASS | external review; confirmed with a design that broke only the write hold rule (9,340 assertion errors and PASS) | assertion failures are counted and fail the test |
-| 8 | Random refused configurations never had an illegal image size, only the directed ones did | external review | separate size distribution for refused configurations |
+| 7 | The PASS line of a test counted scoreboard errors but not failed assertions: a design with a fault that only an assertion sees could print PASS | review with an AI tool; confirmed with a design that broke only the write hold rule (9,340 assertion errors and PASS) | assertion failures are counted and fail the test |
+| 8 | Random refused configurations never had an illegal image size, only the directed ones did | review with an AI tool | separate size distribution for refused configurations |
 | 9 | p_no_long_quiescence allowed only 32 cycles without a request. That fits our design but is not a rule of the spec, so a slower correct design failed every test | the second correct design described in Section 4 | the limit is 1024, and p_run_ends checks that a run ends |
 | 10 | Reset changed at the clock edge; Section 6.4 says that it changes away from it | comparison with the spec | reset changes 3 ns after the edge |
 
