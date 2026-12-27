@@ -382,7 +382,9 @@ no assertions or functional groups, because these are in `wm_sva` and `wm_cov`.
 
 ![](cov_verdi.png)
 
-CAPTION The same coverage data in Verdi. Its `tb_top` score, 98.53, is the average without the functional groups (100); with them it is the 98.74 of the dashboard.
+![](cov_verdi_zoom.png)
+
+CAPTION The same coverage data in Verdi: the full screen, and the table enlarged. Its `tb_top` score, 98.53, is the average without the functional groups (100); with them it is the 98.74 of the dashboard.
 
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
