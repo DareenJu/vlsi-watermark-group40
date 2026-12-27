@@ -386,6 +386,14 @@ no assertions or functional groups, because these are in `wm_sva` and `wm_cov`.
 
 CAPTION The same coverage data in Verdi: the full screen, and the table enlarged. Its `tb_top` score, 98.53, is the average without the functional groups (100); with them it is the 98.74 of the dashboard.
 
+![](cov_verdi_groups.png)
+
+CAPTION Functional coverage in Verdi: all 120 bins of the 11 groups are covered (U is uncovered, C is covered, X is excluded).
+
+![](cov_verdi_modules.png)
+
+CAPTION Coverage of each module. Line, FSM and branch are 100 in every module of the design. The open toggle and condition items (red) are explained below, module by module; `wm_sva` is our own checker.
+
 The first regression reached 94.40, with 71.43 on FSM transitions and 95.71 on the functional groups.
 The report showed which situations were missing, and we added tests for them: a reset in every
 state of both state machines, a start in the first idle cycle after done and one after a long gap,
