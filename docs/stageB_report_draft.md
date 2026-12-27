@@ -330,7 +330,7 @@ difference from the exact result is 1. The regression accepted 742 starts:
 368 runs completed and 374 were interrupted by a reset on purpose. It also had 41 refused starts and
 580,639 pixel checks.
 
-### 5.5 Key prints
+### 5.5 Key prints and waveforms
 
 End of `logs/test.log`, 24 Dec 2026 (0 assertion errors, 0 scoreboard errors):
 
@@ -352,7 +352,15 @@ TEST start_while_busy  PASS  (runs 6, refused 0, pixel checks 1280, largest |dif
 TOTAL: 14 tests, 14 passed, 0 failed -> PASS
 ```
 
-**[optional: one Verdi waveform of a short run: start, busy, reads, writes, done]**
+**Waveforms.** Two views in Verdi of the test `back_to_back`, which starts seven runs without a reset between them.
+
+![](wave_all_runs.png)
+
+CAPTION All seven runs: one `start` and one `done` per run. Runs 1, 4 and 5 use Algorithm 1 and read and write without a break. Runs 2, 3, 6 and 7 use Algorithm 2: each block is read twice, first for its statistics and then for its pixels, so the writes come in bursts. The last run starts after a gap.
+
+![](wave_next_start.png)
+
+CAPTION The end of run 1 and the start of run 2. The last pixel of the 256 is written (address ff), `done` is high for one cycle, `busy` falls, and the next `start` is accepted in the first idle cycle.
 
 ### 5.6 Schematic view of the design
 
