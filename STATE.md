@@ -105,6 +105,9 @@ archive name wm_G40_stageB.tar.gz. Checked here: 14/14, a second correct design 
    DONE 26 Dec: `bash formal/launch.sh all` = one run, all 21 properties, both lemmas: 21/21 proven, 0 inconclusive
    (report_full_all.txt); it is the main row of the report table. All reports are in formal/results/ (a1084fe).
    26 Dec: Dareen has the whole report as a Word file (plan tables, schematics, IDs inside; not in the repo).
+   28 Dec: new liveness proof `bash formal/launch.sh livechain` (formal/wm_live_step.sv): live_chain (24 steps, free ports)
+   and live_last (last step on wm_top). All steps proven here by induction (Yosys + Z3, counting form); waiting for VC Formal.
+   If proven: copy report_live_chain*, report_live_last* into formal/results/, add to report Section 3. If not: report stays as it is.
 4. Google Doc: report + plan tables + names and IDs + workspace path + waveform or key prints + schematics
    (Section 8.1), both read it, export stageB.pdf to the repo root, commit.
 5. `bash make_submission.sh`, run the unpacked copy on micron. Target 26 Dec, submit 27 Dec.

@@ -38,6 +38,8 @@
 #
 # Results go to formal/results/report_<tag>.txt and report_<tag>_verbose.txt.
 
+set top   wm_top
+set rtl   "-f rtl/rtl.f"
 set files "tb/wm_sva.sv formal/wm_sva_bind.sv"
 set extra "+define+WM_FORMAL"
 
@@ -47,6 +49,18 @@ if {[info exists ::env(WM_FV_LIVE)]} {
 	set limit 4H
 	if {$live eq "fair"} {
 		set tag   live_fair
+		set extra ""
+	} elseif {$live eq "chain"} {
+		# Unbounded liveness from the proven properties, 24 small steps (formal/wm_live_step.sv)
+		set tag   live_chain
+		set top   wm_live_chain
+		set rtl   ""
+		set files "formal/wm_live_step.sv"
+		set extra ""
+	} elseif {$live eq "last"} {
+		# The last step of that chain on the real chip
+		set tag   live_last
+		set files "formal/wm_live_step.sv formal/wm_live_step_bind.sv"
 		set extra ""
 	} else {
 		set tag   live_k$live
@@ -134,8 +148,8 @@ if {[catch {set_fml_var fml_effort high} msg]} {
 }
 
 # Read the RTL and the checker with its bind file; -assert svaext allows s_eventually.
-read_file -top wm_top -format sverilog -sva \
-	-vcs "-assert svaext $extra +incdir+. -f rtl/rtl.f $files"
+read_file -top $top -format sverilog -sva \
+	-vcs "-assert svaext $extra +incdir+. $rtl $files"
 
 # One clock, asynchronous active-low reset (spec 6.4)
 create_clock clk -period 100

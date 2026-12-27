@@ -16,6 +16,8 @@
 #                                     liveness at full size (3 runs, 6 h each)
 #   bash formal/launch.sh all         all 21 safety properties at full size in one run, with both
 #                                     lemmas assumed (they are proven by `helpers` and `run`)
+#   bash formal/launch.sh livechain   unbounded liveness, every size, from the proven properties:
+#                                     the 24-step chain, and its last step on the chip (2 runs)
 #
 # Each run gets its own copy of the repo next to it (../wm_fv_<tag>), so runs can go at the
 # same time without fighting over vcst_rtdb. The jobs run on the cluster: closing the
@@ -60,6 +62,8 @@ case "${1:-}" in
 	       submit full_run      WM_FV_HELPERS=assume_run
 	       submit live_full     WM_FV_HELPERS=live ;;
 	all)   submit full_all      WM_FV_HELPERS=assume_all ;;
-	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers|run|all"; exit 1 ;;
+	livechain) submit live_chain WM_FV_LIVE=chain
+	       submit live_last  WM_FV_LIVE=last ;;
+	*)     echo "usage: bash formal/launch.sh live|full|small|sizes|addr|helpers|run|all|livechain"; exit 1 ;;
 esac
 qstat
