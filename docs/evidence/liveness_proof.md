@@ -1,8 +1,8 @@
 # The liveness proof: "every accepted start ends with done" (B.3)
 
 Files: `formal/wm_live_step.sv` (the proof), `formal/wm_live_step_bind.sv`, `formal/run_fpv.tcl`, `formal/launch.sh`.
-Run: `bash formal/launch.sh livechain`. **Status, 28 Dec: submitted to VC Formal, no result yet.** This file explains the
-argument; only the VC Formal reports decide whether it counts.
+Run: `bash formal/launch.sh livechain`. **Status, 28 Dec: not closed. VC Formal proved 11 of the 24 steps in 4 hours; the other 13,
+including the last one, are inconclusive (none falsified). It is not part of the submission.**
 
 ## 1. The steps
 Definitions, all from ports: `waiting` = there is a request and no request is granted in this cycle; `work_q` = working
