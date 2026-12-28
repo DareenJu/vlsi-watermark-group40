@@ -181,16 +181,16 @@ grant, which Section 6.3 excludes, because a request is held until it is granted
 request is granted in the end. So every accepted start ends with `done`, for every legal size and every grant pattern
 of the spec. This is about runs without a reset: formal holds rst_n = 1 after the reset state, and a reset
 ends a run on purpose (checked in simulation). The limit (64 cycles per pixel + 4096) is far above what our design needs
-(about 8 per pixel), because the spec sets no speed. It is also far above the slowest speeds in Table A1 of Stage A
-(partial credit), so a slower correct design passes:
+(about 8 per pixel), because the spec sets no speed: it is a generous watchdog threshold, not a rule of the spec. For comparison, Table A1 of
+Stage A gives these total times, with grants always available, for partial credit:
 
 | | Slowest in Table A1 | Limit of p_run_ends |
 |---|---|---|
 | Algorithm 1 (N pixels) | 4·N + 32 cycles | 64·N + 4096 cycles |
 | Algorithm 2 (B blocks) | 320·B + 32 cycles | 4096·B + 4096 cycles |
 
-In the same way, the 1024 quiet cycles of p_no_long_quiescence are more than three whole blocks at the slowest
-speed of Algorithm 2.
+The limit of p_no_long_quiescence (1024 cycles in a row without a request) is a watchdog threshold of the same kind. Table A1
+says nothing about it directly; we chose it far above the 21 cycles of our design.
 
 **Every pixel exactly once.** The write count alone does not show this: a design could write one
 address twice and skip another. In simulation the scoreboard keeps one bit per pixel. In formal it
